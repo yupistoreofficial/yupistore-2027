@@ -1,0 +1,29 @@
+// YupiStore 2027
+
+const SUPABASE_URL = "ISI_PROJECT_URL";
+const SUPABASE_KEY = "ISI_PUBLISHABLE_KEY";
+
+// Daftar kategori toko
+const categories = [
+  "Diamond",
+  "Coin",
+  "Voucher",
+  "FarmPass",
+  "Set/Alat Upgrade",
+  "Badas/Bahan Dasar"
+];
+
+// Menampilkan kategori
+const categoryContainer = document.getElementById("categories");
+
+if (categoryContainer) {
+  categoryContainer.innerHTML = "";
+
+  categories.forEach(category => {
+    const item = document.createElement("p");
+    item.textContent = category;
+    categoryContainer.appendChild(item);
+  });
+}
+
+console.log("YupiStore siap dijalankan!");
