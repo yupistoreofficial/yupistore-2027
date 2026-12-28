@@ -18,3 +18,63 @@ header {
   border-radius: 20px;
   margin-bottom: 25px;
 }
+
+header h1 {
+  color: #D98299;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+header p {
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+}
+
+section {
+  background: #FFFFFF;
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #F5DCE2;
+}
+
+section h2 {
+  color: #D98299;
+  margin-bottom: 15px;
+}
+
+#categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+#categories p {
+  background: #F5DCE2;
+  padding: 18px 10px;
+  border-radius: 15px;
+  text-align: center;
+  color: #79523D;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #D98299;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  header h1 {
+    font-size: 27px;
+  }
+}
