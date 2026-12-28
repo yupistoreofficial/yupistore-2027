@@ -1,7 +1,7 @@
 // YupiStore 2027
 
-const SUPABASE_URL = "ISI_PROJECT_URL";
-const SUPABASE_KEY = "ISI_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://contoh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_contoh";
 
 // Daftar kategori toko
 const categories = [
