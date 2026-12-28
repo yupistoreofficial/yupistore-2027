@@ -1,29 +1,42 @@
 // YupiStore 2027
 
-const SUPABASE_URL = "https://contoh.supabase.co";
-const SUPABASE_KEY = "sb_publishable_contoh";
+const SUPABASE_URL = "URL_PROYEK_KAMU";
+const SUPABASE_KEY = "PUBLISHABLE_KEY_KAMU";
 
-// Daftar kategori toko
-const categories = [
-  "Diamond",
-  "Coin",
-  "Voucher",
-  "FarmPass",
-  "Set/Alat Upgrade",
-  "Badas/Bahan Dasar"
-];
+// Membuat koneksi Supabase
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-// Menampilkan kategori
-const categoryContainer = document.getElementById("categories");
+// Mengambil kategori dari database
+async function loadCategories() {
+  const container = document.getElementById("categories");
 
-if (categoryContainer) {
-  categoryContainer.innerHTML = "";
+  if (!container) return;
 
-  categories.forEach(category => {
+  container.textContent = "Memuat kategori...";
+
+  const { data, error } = await db
+    .from("categories")
+    .select("name")
+    .order("sort_order");
+
+  if (error) {
+    container.textContent = "Kategori belum dapat dimuat.";
+    console.error("Supabase error:", error.message);
+    return;
+  }
+
+  container.innerHTML = "";
+
+  data.forEach(category => {
     const item = document.createElement("p");
-    item.textContent = category;
-    categoryContainer.appendChild(item);
+    item.textContent = category.name;
+    container.appendChild(item);
   });
 }
+
+loadCategories();
 
 console.log("YupiStore siap dijalankan!");
