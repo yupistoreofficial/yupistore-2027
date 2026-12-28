@@ -1,48 +1,4 @@
-// YupiStore 2027
 
-const SUPABASE_URL = "URL_PROYEK_KAMU";
-const SUPABASE_KEY = "PUBLISHABLE_KEY_KAMU";
-
-// Membuat koneksi Supabase
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-// Mengambil kategori dari database
-async function loadCategories() {
-  const container = document.getElementById("categories");
-
-  if (!container) return;
-
-  container.textContent = "Memuat kategori...";
-
-  const { data, error } = await db
-    .from("categories")
-    .select("name")
-    .order("sort_order");
-
-  if (error) {
-    container.textContent = "Kategori belum dapat dimuat.";
-    console.error("Supabase error:", error.message);
-    return;
-  }
-
-  container.innerHTML = "";
-
-  data.forEach(category => {
-    const item = document.createElement("p");
-    item.textContent = category.name;
-    container.appendChild(item);
-  });
-}
-
-loadCategories();
-
-console.log("YupiStore siap dijalankan!");
-
-
-// Mengambil dan menampilkan produk dari Supabase
 async function loadProducts() {
   const container = document.getElementById("products");
   const message = document.getElementById("product-message");
@@ -54,13 +10,12 @@ async function loadProducts() {
 
   const { data, error } = await db
     .from("products")
-    .select("name, description, image_url, price, stock, label, is_active")
-    .eq("is_active", true)
-    .order("created_at", { ascending: false });
+    .select("id, category_id, name, description, subcategory, server, price, stock, image, is_active")
+    .eq("is_active", true);
 
   if (error) {
     message.textContent = "Produk belum dapat dimuat.";
-    console.error("Product error:", error.message);
+    console.error(error.message);
     return;
   }
 
@@ -75,26 +30,28 @@ async function loadProducts() {
     const card = document.createElement("div");
     card.className = "product-card";
 
-    if (product.image_url) {
-      const image = document.createElement("img");
-      image.src = product.image_url;
-      image.alt = product.name;
-      card.appendChild(image);
+    if (product.image) {
+      const img = document.createElement("img");
+      img.src = product.image;
+      img.alt = product.name;
+      card.appendChild(img);
     }
 
     const name = document.createElement("h3");
     name.textContent = product.name;
     card.appendChild(name);
 
-    if (product.label) {
-      const label = document.createElement("p");
-      label.textContent = product.label;
-      card.appendChild(label);
-    }
+    const description = document.createElement("p");
+    description.textContent = product.description || "";
+    card.appendChild(description);
+
+    const server = document.createElement("p");
+    server.textContent = product.server || "";
+    card.appendChild(server);
 
     const price = document.createElement("p");
-    price.textContent =
-      "Rp " + Number(product.price).toLocaleString("id-ID");
+    price.textContent = "Rp " +
+      Number(product.price).toLocaleString("id-ID");
     card.appendChild(price);
 
     const stock = document.createElement("p");
@@ -106,4 +63,3 @@ async function loadProducts() {
 }
 
 loadProducts();
-
