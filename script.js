@@ -318,10 +318,81 @@ document.getElementById("cart-toggle").onclick = () => {
   section.hidden = !section.hidden;
 };
 
-// CHECKOUT SEMENTARA
+
+// =================================
+// YUPISTORE WHATSAPP CHECKOUT
+// =================================
+
+// GANTI DENGAN NOMOR WHATSAPP ADMIN
+const ADMIN_WHATSAPP = "08xxxxxxxxxx";
+
+// BUKA FORM CHECKOUT
 document.getElementById("checkout-button").onclick = () => {
-  alert("Fitur checkout sedang dalam tahap pengembangan.");
+  if (cart.length === 0) {
+    alert("Keranjang kamu masih kosong.");
+    return;
+  }
+
+  const form = document.getElementById("checkout-form");
+  form.hidden = false;
+  form.scrollIntoView({ behavior: "smooth" });
 };
+
+// KIRIM PESAN KE WHATSAPP
+document.getElementById("checkout-form").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (cart.length === 0) {
+    alert("Keranjang kamu masih kosong.");
+    return;
+  }
+
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const note = document.getElementById("customer-note").value.trim();
+
+  let total = 0;
+
+  let message = 
+    "🛍️ *PESANAN BARU YUPISTORE*\n\n" +
+    "Nama: " + name + "\n" +
+    "WhatsApp: " + phone + "\n\n" +
+    "*DETAIL PESANAN*\n";
+
+  cart.forEach(item => {
+    const subtotal = Number(item.price) * item.quantity;
+    total += subtotal;
+
+    message +=
+      "\n• " + item.name +
+      "\n  Jumlah: " + item.quantity +
+      "\n  Harga: " + formatPrice(subtotal) + "\n";
+  });
+
+  message +=
+    "\n*TOTAL: " + formatPrice(total) + "*" +
+    "\n\nCatatan: " + (note || "-") +
+    "\n\nTerima kasih telah berbelanja di YupiStore ♡";
+
+  const adminNumber = ADMIN_WHATSAPP.replace(/\D/g, "");
+  const internationalNumber = adminNumber.startsWith("0")
+    ? "62" + adminNumber.slice(1)
+    : adminNumber;
+
+  if (!/^62\d{8,13}$/.test(internationalNumber)) {
+    alert("Nomor WhatsApp admin belum diatur dengan benar.");
+    return;
+  }
+
+  const whatsappURL = "085188166197";
+    "https://wa.me/" +
+    internationalNumber +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+});
+
 
 renderCart();
 
