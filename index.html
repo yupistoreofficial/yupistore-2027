@@ -41,6 +41,40 @@
       <button id="checkout-button" type="button">
         Lanjut Checkout
       </button>
+      
+<form id="checkout-form" hidden>
+
+  <h3>Data Pemesan ♡</h3>
+
+  <label for="customer-name">Nama Pembeli</label>
+  <input
+    type="text"
+    id="customer-name"
+    placeholder="Masukkan nama kamu"
+    required
+  >
+
+  <label for="customer-phone">Nomor WhatsApp</label>
+  <input
+    type="tel"
+    id="customer-phone"
+    placeholder="08xxxxxxxxxx"
+    required
+  >
+
+  <label for="customer-note">Catatan Pesanan</label>
+  <textarea
+    id="customer-note"
+    placeholder="Catatan tambahan (opsional)"
+    rows="3"
+  ></textarea>
+
+  <button type="submit" id="send-order">
+    Kirim Pesanan ke WhatsApp
+  </button>
+
+</form>
+
     </section>
 
     <section>
