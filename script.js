@@ -132,6 +132,13 @@ function renderProducts() {
   filteredProducts.forEach(product => {
     const card = document.createElement("div");
     card.className = "product-card";
+    // LABEL PRODUK
+if (product.label) {
+  const badge = document.createElement("span");
+  badge.className = "product-label";
+  badge.textContent = product.label;
+  card.appendChild(badge);
+}
 
     if (product.image_url) {
       const img = document.createElement("img");
