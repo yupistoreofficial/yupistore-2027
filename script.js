@@ -1,21 +1,68 @@
 
+// YUPISTORE 2027
+
+const SUPABASE_URL =
+  "https://uzwnihsvmyfcymcjdbtd.supabase.co";
+
+// Masukkan Publishable Key milikmu di sini.
+// Gunakan sb_publishable_, JANGAN gunakan sb_secret_.
+const SUPABASE_KEY = "sb_publishable_X6X68pSHwx4nx6BLyiIjWg_XWSfdqg0;
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// FORMAT HARGA
+function formatPrice(price) {
+  return "Rp " + Number(price || 0).toLocaleString("id-ID");
+}
+
+// MEMUAT KATEGORI
+async function loadCategories() {
+  const container = document.getElementById("categories");
+  if (!container) return;
+
+  container.textContent = "Memuat kategori...";
+
+  const { data, error } = await db
+    .from("categories")
+    .select("name")
+    .order("sort_order");
+
+  if (error) {
+    container.textContent = "Kategori gagal dimuat.";
+    console.error("Category error:", error);
+    return;
+  }
+
+  container.innerHTML = "";
+
+  data.forEach(category => {
+    const item = document.createElement("p");
+    item.textContent = category.name;
+    container.appendChild(item);
+  });
+}
+
+// MEMUAT PRODUK
 async function loadProducts() {
   const container = document.getElementById("products");
   const message = document.getElementById("product-message");
 
-  if (!container) return;
+  if (!container || !message) return;
 
   message.textContent = "Memuat produk...";
   container.innerHTML = "";
 
   const { data, error } = await db
     .from("products")
-    .select("id, category_id, name, description, subcategory, server, price, stock, image, is_active")
+    .select("id, name, description, subcategory, server, price, stock, image_url, is_active, label")
     .eq("is_active", true);
 
   if (error) {
-    message.textContent = "Produk belum dapat dimuat.";
-    console.error(error.message);
+    message.textContent = "Produk gagal dimuat.";
+    console.error("Product error:", error);
     return;
   }
 
@@ -30,9 +77,9 @@ async function loadProducts() {
     const card = document.createElement("div");
     card.className = "product-card";
 
-    if (product.image) {
+    if (product.image_url) {
       const img = document.createElement("img");
-      img.src = product.image;
+      img.src = product.image_url;
       img.alt = product.name;
       card.appendChild(img);
     }
@@ -41,17 +88,23 @@ async function loadProducts() {
     name.textContent = product.name;
     card.appendChild(name);
 
-    const description = document.createElement("p");
-    description.textContent = product.description || "";
-    card.appendChild(description);
+    if (product.description) {
+      const description = document.createElement("p");
+      description.textContent = product.description;
+      card.appendChild(description);
+    }
 
-    const server = document.createElement("p");
-    server.textContent = product.server || "";
-    card.appendChild(server);
+    if (product.subcategory || product.server) {
+      const detail = document.createElement("p");
+      detail.textContent = [
+        product.subcategory,
+        product.server
+      ].filter(Boolean).join(" • ");
+      card.appendChild(detail);
+    }
 
     const price = document.createElement("p");
-    price.textContent = "Rp " +
-      Number(product.price).toLocaleString("id-ID");
+    price.textContent = formatPrice(product.price);
     card.appendChild(price);
 
     const stock = document.createElement("p");
@@ -62,4 +115,12 @@ async function loadProducts() {
   });
 }
 
-loadProducts();
+// JALANKAN WEBSITE
+async function startYupiStore() {
+  await Promise.all([
+    loadCategories(),
+    loadProducts()
+  ]);
+}
+
+startYupiStore();
