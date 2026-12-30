@@ -91,6 +91,46 @@ const dashboard = document.getElementById("admin-dashboard");
 const footer = document.querySelector("footer");
 const message = document.getElementById("login-message");
 
+  async function loadProducts() {
+  const list = document.getElementById("product-list");
+
+  list.textContent = "Memuat produk...";
+
+  const { data, error } = await db
+    .from("products")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "Gagal memuat produk: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.textContent = "Belum ada produk.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(product => {
+    const item = document.createElement("div");
+
+    item.style.padding = "14px";
+    item.style.marginBottom = "10px";
+    item.style.background = "#F5DCE2";
+    item.style.borderRadius = "12px";
+
+    item.innerHTML = `
+      <strong>${product.name}</strong>
+      <p>Harga: Rp ${Number(product.price).toLocaleString("id-ID")}</p>
+      <p>Stok: ${product.stock}</p>
+      <p>Status: ${product.is_active ? "Aktif" : "Nonaktif"}</p>
+    `;
+
+    list.appendChild(item);
+  });
+  }
 async function verifyAdmin() {
   const { data: { session } } = await db.auth.getSession();
 
@@ -107,6 +147,7 @@ async function verifyAdmin() {
   dashboard.hidden = false;
   footer.hidden = false;
 
+    await loadProducts();
   return true;
 }
 
