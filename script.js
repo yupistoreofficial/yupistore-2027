@@ -165,11 +165,24 @@ function renderProducts() {
     price.textContent = formatPrice(product.price);
     card.appendChild(price);
 
-    const stock = document.createElement("p");
-    stock.textContent = "Stok: " + product.stock;
-    card.appendChild(stock);
+    
+const stock = document.createElement("p");
+stock.textContent = "Stok: " + product.stock;
+card.appendChild(stock);
 
-    container.appendChild(card);
+// TOMBOL TAMBAH KE KERANJANG
+const addButton = document.createElement("button");
+addButton.textContent = "Tambah ke Keranjang";
+addButton.className = "add-to-cart";
+
+addButton.onclick = () => {
+  addToCart(product.id);
+};
+
+card.appendChild(addButton);
+
+container.appendChild(card);
+
   });
 }
 
