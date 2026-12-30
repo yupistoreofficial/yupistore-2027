@@ -4,10 +4,8 @@
 const SUPABASE_URL =
   "https://uzwnihsvmyfcymcjdbtd.supabase.co";
 
-// Masukkan Publishable Key milikmu di sini.
-// Gunakan sb_publishable_, JANGAN gunakan sb_secret_.
-const SUPABASE_KEY = 
-  "sb_publishable_Xo9eeL2wHIToflULctOOIQ_j7BIfchd";
+const SUPABASE_KEY =
+  "MASUKKAN_PUBLISHABLE_KEY_MILIKMU";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -19,62 +17,119 @@ function formatPrice(price) {
   return "Rp " + Number(price || 0).toLocaleString("id-ID");
 }
 
+// STATUS FILTER
+let selectedCategory = "all";
+let allProducts = [];
+
 // MEMUAT KATEGORI
 async function loadCategories() {
   const container = document.getElementById("categories");
   if (!container) return;
 
-  container.textContent = "Memuat kategori...";
+  container.innerHTML = "Memuat kategori...";
 
   const { data, error } = await db
     .from("categories")
-    .select("name")
+    .select("id, name")
     .order("sort_order");
 
   if (error) {
     container.textContent = "Kategori gagal dimuat.";
-    console.error("Category error:", error);
+    console.error(error);
     return;
   }
 
   container.innerHTML = "";
 
+  // TOMBOL SEMUA PRODUK
+  const allButton = document.createElement("button");
+  allButton.textContent = "Semua Produk";
+  allButton.className = "category-button active";
+
+  allButton.onclick = () => {
+    selectedCategory = "all";
+    updateCategoryButtons(container, allButton);
+    renderProducts();
+  };
+
+  container.appendChild(allButton);
+
+  // TOMBOL SETIAP KATEGORI
   data.forEach(category => {
-    const item = document.createElement("p");
-    item.textContent = category.name;
-    container.appendChild(item);
+    const button = document.createElement("button");
+
+    button.textContent = category.name;
+    button.className = "category-button";
+
+    button.onclick = () => {
+      selectedCategory = category.id;
+      updateCategoryButtons(container, button);
+      renderProducts();
+    };
+
+    container.appendChild(button);
   });
 }
 
-// MEMUAT PRODUK
+// UPDATE TAMPILAN KATEGORI
+function updateCategoryButtons(container, activeButton) {
+  container.querySelectorAll("button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  activeButton.classList.add("active");
+}
+
+// MEMUAT PRODUK DARI SUPABASE
 async function loadProducts() {
+  const message = document.getElementById("product-message");
+
+  if (message) {
+    message.textContent = "Memuat produk...";
+  }
+
+  const { data, error } = await db
+    .from("products")
+    .select("id, category_id, name, description, subcategory, server, price, stock, image_url, is_active, label")
+    .eq("is_active", true);
+
+  if (error) {
+    if (message) {
+      message.textContent = "Error: " + error.message;
+    }
+    console.error(error);
+    return;
+  }
+
+  allProducts = data || [];
+  renderProducts();
+}
+
+// MENAMPILKAN PRODUK
+function renderProducts() {
   const container = document.getElementById("products");
   const message = document.getElementById("product-message");
 
   if (!container || !message) return;
 
-  message.textContent = "Memuat produk...";
   container.innerHTML = "";
 
-  const { data, error } = await db
-    .from("products")
-    .select("id, name, description, subcategory, server, price, stock, image_url, is_active, label")
-    .eq("is_active", true);
+  let filteredProducts = allProducts;
 
-  if (error) {
-  message.textContent = "Error: " + error.message;
-  console.error("Product error:", error);
-  return;
+  if (selectedCategory !== "all") {
+    filteredProducts = allProducts.filter(product =>
+      product.category_id === selectedCategory
+    );
   }
 
-  if (!data || data.length === 0) {
-    message.textContent = "Belum ada produk tersedia.";
+  if (filteredProducts.length === 0) {
+    message.textContent = "Belum ada produk di kategori ini.";
     return;
   }
 
   message.textContent = "";
 
-  data.forEach(product => {
+  filteredProducts.forEach(product => {
     const card = document.createElement("div");
     card.className = "product-card";
 
@@ -101,10 +156,12 @@ async function loadProducts() {
         product.subcategory,
         product.server
       ].filter(Boolean).join(" • ");
+
       card.appendChild(detail);
     }
 
     const price = document.createElement("p");
+    price.className = "price";
     price.textContent = formatPrice(product.price);
     card.appendChild(price);
 
