@@ -173,6 +173,40 @@ async function loadCategories() {
   });
 }
 
+  // MEMUAT DETAIL ITEM PESANAN
+async function loadOrderItems(orderId, container) {
+  const { data, error } = await db
+    .from("order_items")
+    .select("product_name, quantity, unit_price, subtotal")
+    .eq("order_id", orderId);
+
+  if (error) {
+    container.textContent =
+      "Gagal memuat detail: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.textContent = "Belum ada detail produk.";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  data.forEach(product => {
+    const row = document.createElement("p");
+
+    row.textContent =
+      product.product_name +
+      " × " + product.quantity +
+      " | Rp " +
+      Number(product.unit_price).toLocaleString("id-ID") +
+      " | Subtotal: Rp " +
+      Number(product.subtotal).toLocaleString("id-ID");
+
+    container.appendChild(row);
+  });
+}
   // MEMUAT PESANAN
 async function loadOrders() {
   const list = document.getElementById("order-list");
