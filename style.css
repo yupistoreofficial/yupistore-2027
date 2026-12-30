@@ -296,3 +296,67 @@ footer {
 }
 
 
+/* YUPISTORE PREMIUM PRODUCT CARD */
+
+#products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.product-card {
+  background: #FFF8ED;
+  border: 1px solid #EBD9D8;
+  border-radius: 20px;
+  padding: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 16px rgba(121, 82, 61, 0.08);
+  transition: 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 20px rgba(121, 82, 61, 0.13);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 15px;
+  background: #F5DCE2;
+  margin-bottom: 12px;
+}
+
+.product-card h3 {
+  color: #79523D;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.product-card p {
+  color: #987A6B;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.product-card p:nth-of-type(2) {
+  color: #D98299;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+@media (max-width: 380px) {
+  #products {
+    gap: 10px;
+  }
+
+  .product-card {
+    padding: 9px;
+  }
+}
+
+
+
