@@ -62,9 +62,9 @@ async function loadProducts() {
     .eq("is_active", true);
 
   if (error) {
-    message.textContent = "Produk gagal dimuat.";
-    console.error("Product error:", error);
-    return;
+  message.textContent = "Error: " + error.message;
+  console.error("Product error:", error);
+  return;
   }
 
   if (!data || data.length === 0) {
