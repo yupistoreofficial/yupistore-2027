@@ -249,3 +249,50 @@ footer {
   }
 }
 
+
+/* YUPISTORE - PREMIUM CATEGORY CARDS */
+
+#categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+#categories p {
+  background: linear-gradient(
+    145deg,
+    #FFF8ED,
+    #F5DCE2
+  );
+  border: 1px solid #EBCBD3;
+  border-radius: 18px;
+  padding: 20px 12px;
+  margin: 0;
+  color: #79523D;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 5px 14px rgba(121, 82, 61, 0.07);
+  transition: 0.25s ease;
+}
+
+#categories p:hover {
+  transform: translateY(-4px);
+  background: #F5DCE2;
+  box-shadow: 0 8px 18px rgba(121, 82, 61, 0.12);
+}
+
+@media (max-width: 380px) {
+  #categories {
+    gap: 10px;
+  }
+
+  #categories p {
+    font-size: 13px;
+    padding: 17px 8px;
+  }
+}
+
+
