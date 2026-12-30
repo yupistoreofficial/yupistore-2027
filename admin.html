@@ -173,6 +173,55 @@ async function loadCategories() {
   });
 }
 
+  // MEMUAT PESANAN
+async function loadOrders() {
+  const list = document.getElementById("order-list");
+
+  list.textContent = "Memuat pesanan...";
+
+  const { data, error } = await db
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "Gagal memuat pesanan: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.textContent = "Belum ada pesanan masuk.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(order => {
+    const item = document.createElement("div");
+
+    item.style.padding = "14px";
+    item.style.marginBottom = "10px";
+    item.style.background = "#F5DCE2";
+    item.style.borderRadius = "12px";
+
+    const number = document.createElement("strong");
+    number.textContent = "Pesanan: " + order.order_number;
+
+    const customer = document.createElement("p");
+    customer.textContent = "Nama: " + order.customer_name;
+
+    const total = document.createElement("p");
+    total.textContent = "Total: Rp " +
+      Number(order.total).toLocaleString("id-ID");
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + order.status;
+
+    item.append(number, customer, total, status);
+
+    list.appendChild(item);
+  });
+}
 // MEMUAT PRODUK
 async function loadProducts() {
   const list = document.getElementById("product-list");
