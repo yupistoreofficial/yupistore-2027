@@ -324,7 +324,7 @@ document.getElementById("cart-toggle").onclick = () => {
 // =================================
 
 // GANTI DENGAN NOMOR WHATSAPP ADMIN
-const ADMIN_WHATSAPP = "08xxxxxxxxxx";
+const ADMIN_WHATSAPP = "085188166197";
 
 // BUKA FORM CHECKOUT
 document.getElementById("checkout-button").onclick = () => {
