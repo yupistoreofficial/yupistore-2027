@@ -384,11 +384,13 @@ document.getElementById("checkout-form").addEventListener("submit", function(eve
     return;
   }
 
-  const whatsappURL = "085188166197";
-    "https://wa.me/" +
-    internationalNumber +
-    "?text=" +
-    encodeURIComponent(message);
+  const whatsappURL =
+  "https://wa.me/" +
+  internationalNumber +
+  "?text=" +
+  encodeURIComponent(message);
+
+window.open(whatsappURL, "_blank");
 
   window.open(whatsappURL, "_blank");
 });
