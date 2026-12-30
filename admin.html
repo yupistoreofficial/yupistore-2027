@@ -77,8 +77,13 @@
       <label for="new-stock">Stok</label>
       <input type="number" id="new-stock" min="0" required>
 
-      <label for="new-label">Label Produk</label>
-      <input type="text" id="new-label">
+      <label>Label Produk</label>
+<select id="new-label">
+  <option value="">Tanpa Label</option>
+  <option value="TERLARIS">TERLARIS</option>
+  <option value="FAVORIT">FAVORIT</option>
+  <option value="PRODUK BARU">PRODUK BARU</option>
+</select>
 
       <button type="submit" id="save-product-button">
         Simpan Produk ♡
