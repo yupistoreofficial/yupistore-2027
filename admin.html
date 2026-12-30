@@ -252,10 +252,11 @@ if (!allowedLabels.includes(newLabel.trim().toUpperCase())) {
       const { error } = await db
         .from("products")
         .update({
-          name: newName.trim(),
-          price: Number(newPrice),
-          stock: Number(newStock)
-        })
+  name: newName.trim(),
+  price: Number(newPrice),
+  stock: Number(newStock),
+  label: newLabel.trim().toUpperCase() || null
+})
         .eq("id", product.id);
 
       if (error) {
