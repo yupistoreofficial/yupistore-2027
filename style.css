@@ -1,5 +1,7 @@
 
-/* YupiStore 2027 - Main Design */
+/* =================================
+   YUPISTORE 2027 — PREMIUM STYLE
+================================= */
 
 :root {
   --pink: #D98299;
@@ -12,351 +14,231 @@
 }
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
+  font-family: "Nunito", Arial, sans-serif;
   background: var(--cream);
   color: var(--cocoa);
-  font-family: "Nunito", Arial, sans-serif;
-  padding: 20px;
   line-height: 1.6;
 }
 
+/* HEADER */
+
 header {
-  max-width: 1100px;
-  margin: 0 auto 30px;
-  padding: 45px 20px;
   text-align: center;
+  padding: 32px 16px 26px;
   background: linear-gradient(
     135deg,
     #F5DCE2,
-    #FFF0E8
+    #FFF8ED
   );
-  border: 2px solid #EBC5D0;
-  border-radius: 28px;
-  box-shadow: 0 8px 25px rgba(121, 82, 61, 0.08);
+  border-bottom: 1px solid #EED5D9;
 }
 
 header h1 {
-  color: var(--pink);
   font-family: Georgia, serif;
-  font-size: 42px;
+  font-size: 36px;
+  color: var(--cocoa);
   letter-spacing: 1px;
-  margin-bottom: 8px;
 }
 
 header p {
-  color: var(--cocoa);
+  color: #A66D7B;
   font-size: 13px;
-  letter-spacing: 3px;
-  font-weight: bold;
+  letter-spacing: 2px;
+  margin-top: 4px;
 }
 
+/* MAIN */
+
 main {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1050px;
   margin: auto;
+  padding: 20px 16px 40px;
 }
 
 section {
-  background: var(--white);
-  padding: 30px;
-  border-radius: 24px;
-  margin-bottom: 25px;
-  border: 1px solid #F0DDE0;
-  box-shadow: 0 5px 18px rgba(121, 82, 61, 0.05);
+  margin-bottom: 32px;
 }
 
 section h2 {
-  color: var(--pink);
   font-family: Georgia, serif;
-  font-size: 25px;
-  margin-bottom: 18px;
+  font-size: 23px;
+  margin-bottom: 16px;
+  color: var(--cocoa);
 }
 
-#welcome {
+/* WELCOME */
+
+.welcome {
+  text-align: center;
+  padding: 30px 18px;
+  border-radius: 22px;
   background: linear-gradient(
     135deg,
-    #FFFFFF,
-    #FCEBF0
+    #F5DCE2,
+    #FFF8ED,
+    #DCEAF0
   );
-  text-align: center;
-  padding: 40px 25px;
+  border: 1px solid #F0D8DE;
 }
 
-#welcome h2 {
-  font-size: 30px;
+.welcome p:first-child {
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
+
+.welcome h2 {
+  font-size: 25px;
+  margin: 8px 0;
+}
+
+.welcome p:last-child {
+  font-size: 13px;
+  color: #947665;
+}
+
+/* CATEGORY */
 
 #categories {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(145px, 1fr)
-  );
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-#categories p {
-  background: var(--pink-soft);
+#categories > * {
+  padding: 17px 10px;
+  text-align: center;
+  border-radius: 16px;
+  background: var(--white);
+  border: 1px solid #F0DDE0;
+  box-shadow: 0 4px 12px rgba(121, 82, 61, 0.06);
   color: var(--cocoa);
-  padding: 22px 12px;
-  border-radius: 18px;
-  text-align: center;
   font-weight: bold;
-  border: 1px solid #EBC5D0;
-  transition: 0.25s ease;
+  transition: 0.2s ease;
 }
 
-#categories p:nth-child(2) {
-  background: var(--blue);
-  border-color: #C5DDE6;
+#categories > *:nth-child(4n + 1) {
+  background: #F8E5E9;
 }
 
-#categories p:nth-child(3) {
-  background: #F8E8CF;
-  border-color: #EBD8B8;
+#categories > *:nth-child(4n + 2) {
+  background: #F5F0E5;
 }
 
-#categories p:nth-child(4) {
-  background: #E7EDE1;
-  border-color: #D0DCC7;
+#categories > *:nth-child(4n + 3) {
+  background: #EAF0E5;
 }
 
-#categories p:nth-child(5) {
-  background: #F5DCE2;
+#categories > *:nth-child(4n) {
+  background: #EAF2F5;
 }
 
-#categories p:nth-child(6) {
-  background: #FFF0E0;
-  border-color: #F0D8BD;
+#categories > *:hover {
+  transform: translateY(-3px);
 }
 
-#categories p:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 7px 15px rgba(121, 82, 61, 0.10);
-}
+/* PRODUCT MESSAGE */
 
-footer {
-  max-width: 1100px;
-  margin: auto;
-  padding: 30px 15px;
+#product-message {
+  padding: 18px;
   text-align: center;
-  color: var(--pink);
+  background: #FFFFFF;
+  border: 1px dashed #E6B8C4;
+  border-radius: 16px;
+  color: #A66D7B;
   font-size: 14px;
 }
 
-@media (max-width: 600px) {
-  body {
-    padding: 12px;
-  }
-
-  header {
-    padding: 35px 15px;
-    border-radius: 22px;
-  }
-
-  header h1 {
-    font-size: 34px;
-  }
-
-  section {
-    padding: 22px 16px;
-  }
-
-  section h2 {
-    font-size: 22px;
-  }
-
-  #welcome h2 {
-    font-size: 26px;
-  }
-
-  #categories {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  #categories p {
-    padding: 18px 8px;
-    font-size: 14px;
-  }
-}
-
-
-/* YupiStore Product Catalog */
-
-#products {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(145px, 1fr)
-  );
-  gap: 16px;
-}
-
-.product-card {
-  background: #FFF8ED;
-  border: 1px solid #F0DDE0;
-  border-radius: 20px;
-  padding: 14px;
-  overflow: hidden;
-  transition: 0.25s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 18px rgba(121, 82, 61, 0.10);
-}
-
-.product-card img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 15px;
-  margin-bottom: 12px;
-  background: #F5DCE2;
-}
-
-.product-card h3 {
-  color: #79523D;
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-
-.product-card p {
-  color: #79523D;
-  font-size: 13px;
-  margin-bottom: 5px;
-}
-
-.product-card p:nth-of-type(2) {
-  color: #D98299;
-  font-weight: bold;
-  font-size: 16px;
-}
-
-@media (max-width: 600px) {
-  #products {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  .product-card {
-    padding: 10px;
-  }
-}
-
-
-/* YUPISTORE - PREMIUM CATEGORY CARDS */
-
-#categories {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 20px;
-}
-
-#categories p {
-  background: linear-gradient(
-    145deg,
-    #FFF8ED,
-    #F5DCE2
-  );
-  border: 1px solid #EBCBD3;
-  border-radius: 18px;
-  padding: 20px 12px;
-  margin: 0;
-  color: #79523D;
-  font-family: 'Nunito', sans-serif;
-  font-size: 15px;
-  font-weight: 800;
-  text-align: center;
-  box-shadow: 0 5px 14px rgba(121, 82, 61, 0.07);
-  transition: 0.25s ease;
-}
-
-#categories p:hover {
-  transform: translateY(-4px);
-  background: #F5DCE2;
-  box-shadow: 0 8px 18px rgba(121, 82, 61, 0.12);
-}
-
-@media (max-width: 380px) {
-  #categories {
-    gap: 10px;
-  }
-
-  #categories p {
-    font-size: 13px;
-    padding: 17px 8px;
-  }
-}
-
-
-/* YUPISTORE PREMIUM PRODUCT CARD */
+/* PRODUCT GRID */
 
 #products {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-  margin-top: 20px;
+  gap: 14px;
 }
 
+/* PRODUCT CARD */
+
 .product-card {
-  background: #FFF8ED;
-  border: 1px solid #EBD9D8;
-  border-radius: 20px;
-  padding: 12px;
   overflow: hidden;
-  box-shadow: 0 5px 16px rgba(121, 82, 61, 0.08);
-  transition: 0.25s ease;
+  background: var(--white);
+  border: 1px solid #F0DDE0;
+  border-radius: 17px;
+  box-shadow: 0 5px 16px rgba(121, 82, 61, 0.07);
+  transition: 0.2s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 9px 20px rgba(121, 82, 61, 0.13);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(121, 82, 61, 0.12);
 }
 
 .product-card img {
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 15px;
   background: #F5DCE2;
-  margin-bottom: 12px;
 }
 
 .product-card h3 {
-  color: #79523D;
-  font-size: 16px;
-  font-weight: 800;
-  margin-bottom: 7px;
+  font-size: 14px;
+  padding: 11px 11px 2px;
+  color: var(--cocoa);
 }
 
 .product-card p {
-  color: #987A6B;
+  padding: 0 11px 12px;
   font-size: 12px;
-  margin-bottom: 6px;
+  color: #A17F70;
 }
 
-.product-card p:nth-of-type(2) {
-  color: #D98299;
+.product-card .price {
+  color: var(--pink);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: bold;
 }
 
-@media (max-width: 380px) {
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 22px 12px;
+  background: #F5DCE2;
+  color: #A66D7B;
+  font-size: 12px;
+  border-top: 1px solid #EED5D9;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 31px;
+  }
+
+  .welcome h2 {
+    font-size: 21px;
+  }
+
+  section h2 {
+    font-size: 21px;
+  }
+
+  #categories,
   #products {
     gap: 10px;
   }
 
-  .product-card {
-    padding: 9px;
+  .product-card h3 {
+    font-size: 13px;
   }
 }
-
-
-
