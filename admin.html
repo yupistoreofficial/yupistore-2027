@@ -158,15 +158,6 @@ async function loadCategories() {
 // MEMUAT PRODUK
 async function loadProducts() {
   const list = document.getElementById("product-list");
-
-  list.textContent = "Memuat produk...";
-
-  const { data, error } = await db
-    .from("products")
-    .select("*")
-
-async function loadProducts() {
-  const list = document.getElementById("product-list");
   list.textContent = "Memuat produk...";
 
   const { data, error } = await db
