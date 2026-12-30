@@ -249,11 +249,26 @@ async function loadOrders() {
       Number(order.total).toLocaleString("id-ID");
 
     const status = document.createElement("p");
-    status.textContent = "Status: " + order.status;
+status.textContent = "Status: " + order.status;
 
-    item.append(number, customer, total, status);
+const detailTitle = document.createElement("strong");
+detailTitle.textContent = "Detail Produk:";
 
-    list.appendChild(item);
+const detailList = document.createElement("div");
+detailList.textContent = "Memuat detail produk...";
+
+item.append(
+  number,
+  customer,
+  total,
+  status,
+  detailTitle,
+  detailList
+);
+
+list.appendChild(item);
+
+loadOrderItems(order.id, detailList);
   });
 }
 // MEMUAT PRODUK
