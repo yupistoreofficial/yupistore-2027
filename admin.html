@@ -282,7 +282,6 @@ loadOrderItems(order.id, detailList);
   // MEMUAT MANAJEMEN STOK
 async function loadStock() {
   const list = document.getElementById("stock-list");
-
   list.textContent = "Memuat data stok...";
 
   const { data, error } = await db
@@ -304,7 +303,6 @@ async function loadStock() {
 
   data.forEach(product => {
     const item = document.createElement("div");
-
     item.style.padding = "14px";
     item.style.marginBottom = "10px";
     item.style.background = "#F5DCE2";
@@ -330,7 +328,42 @@ async function loadStock() {
       status.textContent = "Status: AMAN";
     }
 
-    item.append(name, price, stock, status);
+    const editButton = document.createElement("button");
+    editButton.textContent = "Ubah Stok";
+
+    editButton.onclick = async () => {
+      const newStock = prompt(
+        "Masukkan jumlah stok baru:",
+        product.stock
+      );
+
+      if (newStock === null) return;
+
+      if (
+        newStock.trim() === "" ||
+        !Number.isInteger(Number(newStock)) ||
+        Number(newStock) < 0
+      ) {
+        alert("Jumlah stok tidak valid.");
+        return;
+      }
+
+      const { error } = await db
+        .from("products")
+        .update({ stock: Number(newStock) })
+        .eq("id", product.id);
+
+      if (error) {
+        alert("Gagal mengubah stok: " + error.message);
+        return;
+      }
+
+      alert("Stok berhasil diperbarui!");
+      await loadStock();
+      await loadProducts();
+    };
+
+    item.append(name, price, stock, status, editButton);
     list.appendChild(item);
   });
 }
@@ -447,7 +480,135 @@ alert("Berhasil! Label tersimpan: " + (updatedProduct.label || "Tanpa Label"));
     };
 
     const deleteButton = document.createElement("button");
+// MEMUAT PRODUK
+async function loadProducts() {
+  const list = document.getElementById("product-list");
+  list.textContent = "Memuat produk...";
+
+  const { data, error } = await db
+    .from("products")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "Gagal memuat produk: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.textContent = "Belum ada produk.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(product => {
+    const item = document.createElement("div");
+    item.style.padding = "14px";
+    item.style.marginBottom = "10px";
+    item.style.background = "#F5DCE2";
+    item.style.borderRadius = "12px";
+
+    if (product.image_url) {
+      const image = document.createElement("img");
+      image.src = product.image_url;
+      image.alt = product.name;
+      image.style.width = "100px";
+      image.style.height = "100px";
+      image.style.objectFit = "cover";
+      image.style.borderRadius = "12px";
+      image.style.display = "block";
+      image.style.marginBottom = "10px";
+      item.appendChild(image);
+    }
+
+    const name = document.createElement("strong");
+    name.textContent = product.name;
+
+    const price = document.createElement("p");
+    price.textContent = "Harga: Rp " +
+      Number(product.price).toLocaleString("id-ID");
+
+    const stock = document.createElement("p");
+    stock.textContent = "Stok: " + product.stock;
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+
+    editButton.onclick = async () => {
+      const newName = prompt("Nama produk:", product.name);
+      if (newName === null) return;
+
+      const newPrice = prompt("Harga produk:", product.price);
+      if (newPrice === null) return;
+
+      const newStock = prompt("Stok produk:", product.stock);
+      if (newStock === null) return;
+
+      const newLabel = prompt(
+        "Label produk (TERLARIS / FAVORIT / PRODUK BARU). Kosongkan jika tanpa label:",
+        product.label || ""
+      );
+
+      if (newLabel === null) return;
+
+      const allowedLabels = [
+        "",
+        "TERLARIS",
+        "FAVORIT",
+        "PRODUK BARU"
+      ];
+
+      if (!allowedLabels.includes(newLabel.trim().toUpperCase())) {
+        alert("Label tidak valid.");
+        return;
+      }
+
+      if (
+        !newName.trim() ||
+        !Number.isFinite(Number(newPrice)) ||
+        !Number.isInteger(Number(newStock)) ||
+        Number(newPrice) < 0 ||
+        Number(newStock) < 0
+      ) {
+        alert("Data produk tidak valid.");
+        return;
+      }
+
+      const { data: updatedProduct, error } = await db
+        .from("products")
+        .update({
+          name: newName.trim(),
+          price: Number(newPrice),
+          stock: Number(newStock),
+          label: newLabel.trim().toUpperCase() || null
+        })
+        .eq("id", product.id)
+        .select("id, name, label")
+        .maybeSingle();
+
+      if (error) {
+        alert("Gagal mengedit: " + error.message);
+        return;
+      }
+
+      if (!updatedProduct) {
+        alert("Produk tidak berubah. Periksa izin akses database.");
+        return;
+      }
+
+      alert(
+        "Produk berhasil diperbarui! Label: " +
+        (updatedProduct.label || "Tanpa Label")
+      );
+
+      await loadProducts();
+      await loadStock();
+    };
+
+    const deleteButton = document.createElement("button");
     deleteButton.textContent = "Hapus";
+
     deleteButton.onclick = async () => {
       if (!confirm("Yakin ingin menghapus produk ini?")) return;
 
@@ -463,44 +624,13 @@ alert("Berhasil! Label tersimpan: " + (updatedProduct.label || "Tanpa Label"));
 
       alert("Produk berhasil dihapus!");
       await loadProducts();
+      await loadStock();
     };
 
-    const editButton = document.createElement("button");
-editButton.textContent = "Ubah Stok";
-
-editButton.onclick = async () => {
-  const newStock = prompt(
-    "Masukkan jumlah stok baru:",
-    product.stock
-  );
-
-  if (newStock === null) return;
-
-  if (!Number.isInteger(Number(newStock)) || Number(newStock) < 0) {
-    alert("Jumlah stok tidak valid.");
-    return;
-  }
-
-  const { error } = await db
-    .from("products")
-    .update({ stock: Number(newStock) })
-    .eq("id", product.id);
-
-  if (error) {
-    alert("Gagal mengubah stok: " + error.message);
-    return;
-  }
-
-  alert("Stok berhasil diperbarui!");
-  await loadStock();
-  await loadProducts();
-};
-
-item.append(name, price, stock, status, editButton);
-list.appendChild(item);
+    item.append(name, price, stock, editButton, deleteButton);
+    list.appendChild(item);
   });
 }
-
 
 // TAMBAH PRODUK
 document.getElementById("add-product-form")
