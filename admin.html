@@ -755,6 +755,7 @@ loginForm.addEventListener("submit", async function(event) {
     email,
     password
   });
+  console.log("HASIL LOGIN:", error);
 
   if (error) {
     loginMessage.textContent = "Login gagal. Periksa email dan password.";
