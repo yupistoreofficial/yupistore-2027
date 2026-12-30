@@ -227,6 +227,18 @@ name.textContent = product.name;
 
       const newStock = prompt("Stok produk:", product.stock);
       if (newStock === null) return;
+      const newLabel = prompt(
+  "Label produk (TERLARIS / FAVORIT / PRODUK BARU). Kosongkan jika tanpa label:",
+  product.label || ""
+);
+if (newLabel === null) return;
+
+const allowedLabels = ["", "TERLARIS", "FAVORIT", "PRODUK BARU"];
+
+if (!allowedLabels.includes(newLabel.trim().toUpperCase())) {
+  alert("Label tidak valid.");
+  return;
+}
 
       if (!newName.trim() ||
           !Number.isFinite(Number(newPrice)) ||
