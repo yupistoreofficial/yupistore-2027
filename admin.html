@@ -465,8 +465,39 @@ alert("Berhasil! Label tersimpan: " + (updatedProduct.label || "Tanpa Label"));
       await loadProducts();
     };
 
-    item.append(name, price, stock, editButton, deleteButton);
-    list.appendChild(item);
+    const editButton = document.createElement("button");
+editButton.textContent = "Ubah Stok";
+
+editButton.onclick = async () => {
+  const newStock = prompt(
+    "Masukkan jumlah stok baru:",
+    product.stock
+  );
+
+  if (newStock === null) return;
+
+  if (!Number.isInteger(Number(newStock)) || Number(newStock) < 0) {
+    alert("Jumlah stok tidak valid.");
+    return;
+  }
+
+  const { error } = await db
+    .from("products")
+    .update({ stock: Number(newStock) })
+    .eq("id", product.id);
+
+  if (error) {
+    alert("Gagal mengubah stok: " + error.message);
+    return;
+  }
+
+  alert("Stok berhasil diperbarui!");
+  await loadStock();
+  await loadProducts();
+};
+
+item.append(name, price, stock, status, editButton);
+list.appendChild(item);
   });
 }
 
