@@ -164,6 +164,14 @@ async function loadProducts() {
   const { data, error } = await db
     .from("products")
     .select("*")
+
+async function loadProducts() {
+  const list = document.getElementById("product-list");
+  list.textContent = "Memuat produk...";
+
+  const { data, error } = await db
+    .from("products")
+    .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -180,7 +188,6 @@ async function loadProducts() {
 
   data.forEach(product => {
     const item = document.createElement("div");
-
     item.style.padding = "14px";
     item.style.marginBottom = "10px";
     item.style.background = "#F5DCE2";
@@ -190,21 +197,75 @@ async function loadProducts() {
     name.textContent = product.name;
 
     const price = document.createElement("p");
-    price.textContent =
-      "Harga: Rp " +
+    price.textContent = "Harga: Rp " +
       Number(product.price).toLocaleString("id-ID");
 
     const stock = document.createElement("p");
     stock.textContent = "Stok: " + product.stock;
 
-    const status = document.createElement("p");
-    status.textContent =
-      "Status: " + (product.is_active ? "Aktif" : "Nonaktif");
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+    editButton.onclick = async () => {
+      const newName = prompt("Nama produk:", product.name);
+      if (newName === null) return;
 
-    item.append(name, price, stock, status);
+      const newPrice = prompt("Harga produk:", product.price);
+      if (newPrice === null) return;
+
+      const newStock = prompt("Stok produk:", product.stock);
+      if (newStock === null) return;
+
+      if (!newName.trim() ||
+          !Number.isFinite(Number(newPrice)) ||
+          !Number.isInteger(Number(newStock)) ||
+          Number(newPrice) < 0 ||
+          Number(newStock) < 0) {
+        alert("Data produk tidak valid.");
+        return;
+      }
+
+      const { error } = await db
+        .from("products")
+        .update({
+          name: newName.trim(),
+          price: Number(newPrice),
+          stock: Number(newStock)
+        })
+        .eq("id", product.id);
+
+      if (error) {
+        alert("Gagal mengedit: " + error.message);
+        return;
+      }
+
+      alert("Produk berhasil diperbarui!");
+      await loadProducts();
+    };
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Hapus";
+    deleteButton.onclick = async () => {
+      if (!confirm("Yakin ingin menghapus produk ini?")) return;
+
+      const { error } = await db
+        .from("products")
+        .delete()
+        .eq("id", product.id);
+
+      if (error) {
+        alert("Gagal menghapus: " + error.message);
+        return;
+      }
+
+      alert("Produk berhasil dihapus!");
+      await loadProducts();
+    };
+
+    item.append(name, price, stock, editButton, deleteButton);
     list.appendChild(item);
   });
 }
+
 
 // TAMBAH PRODUK
 document.getElementById("add-product-form")
