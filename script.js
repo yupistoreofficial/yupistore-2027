@@ -6,7 +6,7 @@ const SUPABASE_URL =
 
 // Masukkan Publishable Key milikmu di sini.
 // Gunakan sb_publishable_, JANGAN gunakan sb_secret_.
-const SUPABASE_KEY = "sb_publishable_X6X68pSHwx4nx6BLyiIjWg_XWSfdqg0;
+const SUPABASE_KEY = "sb_publishable_X6X68pSHwx4nx6BLyiIjWg_XWSfdqg0";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
