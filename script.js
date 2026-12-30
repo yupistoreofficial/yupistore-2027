@@ -391,10 +391,6 @@ document.getElementById("checkout-form").addEventListener("submit", function(eve
   encodeURIComponent(message);
 
 window.location.href = whatsappURL;
-
-window.open(whatsappURL, "_blank");
-
-  window.open(whatsappURL, "_blank");
 });
 
 
