@@ -13,27 +13,51 @@
   <header>
     <h1>YupiStore ♡</h1>
     <p>Shop • Enjoy • Be Happy</p>
+
+    <button id="cart-toggle" type="button">
+      🛒 Keranjang (<span id="cart-count">0</span>)
+    </button>
   </header>
 
   <main>
+
     <section class="welcome">
       <p>Welcome to YupiStore ♡</p>
       <h2>Temukan kebutuhan farm favoritmu!</h2>
       <p>Belanja mudah, nyaman, dan menyenangkan.</p>
     </section>
 
-    <section>
-  <h2>Kategori Produk</h2>
-  <div id="categories"></div>
-</section>
+    <section id="cart-section" hidden>
+      <h2>Keranjang Belanja 🛒</h2>
 
-<section id="product-section">
-  <h2>Produk Pilihan</h2>
-  <p id="product-message">
-    Produk pilihan YupiStore akan segera hadir!
-  </p>
-  <div id="products"></div>
-</section>
+      <div id="cart-items"></div>
+
+      <p id="cart-empty">
+        Keranjang kamu masih kosong.
+      </p>
+
+      <h3>Total: <span id="cart-total">Rp 0</span></h3>
+
+      <button id="checkout-button" type="button">
+        Lanjut Checkout
+      </button>
+    </section>
+
+    <section>
+      <h2>Kategori Produk</h2>
+      <div id="categories"></div>
+    </section>
+
+    <section id="product-section">
+      <h2>Produk Pilihan</h2>
+
+      <p id="product-message">
+        Produk pilihan YupiStore akan segera hadir!
+      </p>
+
+      <div id="products"></div>
+    </section>
+
   </main>
 
   <footer>
@@ -42,5 +66,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
+
 </body>
 </html>
