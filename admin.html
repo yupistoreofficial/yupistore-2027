@@ -249,22 +249,29 @@ if (!allowedLabels.includes(newLabel.trim().toUpperCase())) {
         return;
       }
 
-      const { error } = await db
-        .from("products")
-        .update({
-  name: newName.trim(),
-  price: Number(newPrice),
-  stock: Number(newStock),
-  label: newLabel.trim().toUpperCase() || null
-})
-        .eq("id", product.id);
+      const { data: updatedProduct, error } = await db
+  .from("products")
+  .update({
+    name: newName.trim(),
+    price: Number(newPrice),
+    stock: Number(newStock),
+    label: newLabel.trim().toUpperCase() || null
+  })
+  .eq("id", product.id)
+  .select("id, name, label")
+  .maybeSingle();
 
       if (error) {
         alert("Gagal mengedit: " + error.message);
         return;
       }
 
-      alert("Produk berhasil diperbarui!");
+      if (!updatedProduct) {
+  alert("Produk tidak berubah. Periksa izin akses database.");
+  return;
+}
+
+alert("Berhasil! Label tersimpan: " + (updatedProduct.label || "Tanpa Label"));
       await loadProducts();
     };
 
