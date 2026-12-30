@@ -315,3 +315,67 @@ footer {
   font-size: 12px;
 }
 
+
+/* =================================
+   YUPISTORE CHECKOUT FORM
+================================= */
+
+#checkout-form {
+  margin-top: 20px;
+  padding: 20px;
+  background: #FFF8ED;
+  border: 1px solid #F0DDE0;
+  border-radius: 18px;
+}
+
+#checkout-form[hidden] {
+  display: none;
+}
+
+#checkout-form h3 {
+  font-family: Georgia, serif;
+  color: var(--cocoa);
+  margin-bottom: 18px;
+}
+
+#checkout-form label {
+  display: block;
+  margin: 13px 0 6px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--cocoa);
+}
+
+#checkout-form input,
+#checkout-form textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #E8C7CF;
+  border-radius: 11px;
+  background: white;
+  color: var(--cocoa);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+#checkout-form input:focus,
+#checkout-form textarea:focus {
+  border-color: var(--pink);
+}
+
+#send-order {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: var(--pink);
+  color: white;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
