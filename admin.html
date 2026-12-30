@@ -52,7 +52,40 @@
   <h2>Kelola Produk</h2>
   <p>Daftar produk YupiStore</p>
 
-  <div id="product-list">
+<h3>♡ Tambah Produk Baru</h3>
+
+<form id="add-product-form">
+  <label>Nama Produk</label>
+  <input type="text" id="new-name" placeholder="Nama produk" required>
+
+  <label>Kategori</label>
+  <select id="new-category" required>
+    <option value="">Pilih kategori</option>
+  </select>
+
+  <label>Deskripsi</label>
+  <textarea id="new-description" placeholder="Deskripsi produk"></textarea>
+
+  <label>Server</label>
+  <input type="text" id="new-server" placeholder="Contoh: Indonesia">
+
+  <label>Harga</label>
+  <input type="number" id="new-price" min="0" placeholder="Harga" required>
+
+  <label>Stok</label>
+  <input type="number" id="new-stock" min="0" placeholder="Jumlah stok" required>
+
+  <label>Label Produk</label>
+  <input type="text" id="new-label" placeholder="Contoh: Best Seller">
+
+  <button type="submit">Simpan Produk ♡</button>
+</form>
+
+<p id="add-product-message"></p>
+
+<div id="product-list">
+  Memuat produk...
+</div>
     Memuat produk...
   </div>
   </section>
