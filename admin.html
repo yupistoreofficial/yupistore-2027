@@ -748,41 +748,33 @@ loginForm.addEventListener("submit", async function(event) {
   button.disabled = true;
   loginMessage.textContent = "Sedang login...";
 
-  const email = document.getElementById("admin-email").value;
-  const password = document.getElementById("admin-password").value;
+  try {
+    const email = document.getElementById("admin-email").value;
+    const password = document.getElementById("admin-password").value;
 
-  const { error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-  console.log("HASIL LOGIN:", error);
+    const { error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
 
-  if (error) {
-    loginMessage.textContent = "Login gagal. Periksa email dan password.";
+    if (error) {
+      loginMessage.textContent = "Login gagal: " + error.message;
+      return;
+    }
+
+    const success = await verifyAdmin();
+
+    if (!success) {
+      loginMessage.textContent = "Akun ini tidak memiliki akses admin.";
+    }
+
+  } catch (err) {
+    loginMessage.textContent =
+      "Kesalahan: " + (err.message || String(err));
+
+  } finally {
     button.disabled = false;
-    return;
   }
-
-  const success = await verifyAdmin();
-
-  if (!success) {
-    loginMessage.textContent = "Akun ini tidak memiliki akses admin.";
-    button.disabled = false;
-  }
-});
-
-// LOGOUT
-document.getElementById("logout-button")
-.addEventListener("click", async function() {
-  await db.auth.signOut();
-
-  dashboard.hidden = true;
-  footer.hidden = true;
-  loginSection.hidden = false;
-
-  loginForm.reset();
-  loginMessage.textContent = "";
-  document.getElementById("login-button").disabled = false;
 });
 
   document.getElementById("refresh-orders")
