@@ -182,3 +182,133 @@ async function startYupiStore() {
 }
 
 startYupiStore();
+
+
+// =================================
+// YUPISTORE SHOPPING CART
+// =================================
+
+let cart = [];
+
+function addToCart(productId) {
+  const product = allProducts.find(
+    item => item.id === productId
+  );
+
+  if (!product) return;
+
+  if (Number(product.stock) <= 0) {
+    alert("Maaf, stok produk sedang habis.");
+    return;
+  }
+
+  const existing = cart.find(
+    item => item.id === productId
+  );
+
+  if (existing) {
+    if (existing.quantity >= Number(product.stock)) {
+      alert("Jumlah melebihi stok tersedia.");
+      return;
+    }
+    existing.quantity++;
+  } else {
+    cart.push({
+      ...product,
+      quantity: 1
+    });
+  }
+
+  renderCart();
+}
+
+function renderCart() {
+  const items = document.getElementById("cart-items");
+  const count = document.getElementById("cart-count");
+  const totalElement = document.getElementById("cart-total");
+  const empty = document.getElementById("cart-empty");
+
+  if (!items || !count || !totalElement) return;
+
+  items.innerHTML = "";
+
+  let total = 0;
+  let totalItems = 0;
+
+  cart.forEach(item => {
+    total += Number(item.price) * item.quantity;
+    totalItems += item.quantity;
+
+    const row = document.createElement("div");
+
+    const name = document.createElement("p");
+    name.textContent = item.name;
+
+    const price = document.createElement("p");
+    price.textContent = formatPrice(item.price);
+
+    const quantity = document.createElement("p");
+    quantity.textContent = "Jumlah: " + item.quantity;
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.onclick = () => changeQuantity(item.id, -1);
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.onclick = () => changeQuantity(item.id, 1);
+
+    const remove = document.createElement("button");
+    remove.textContent = "Hapus";
+    remove.onclick = () => removeFromCart(item.id);
+
+    row.append(name, price, minus, quantity, plus, remove);
+    items.appendChild(row);
+  });
+
+  count.textContent = totalItems;
+  totalElement.textContent = formatPrice(total);
+
+  if (empty) {
+    empty.hidden = cart.length > 0;
+  }
+}
+
+function changeQuantity(productId, amount) {
+  const item = cart.find(product => product.id === productId);
+  if (!item) return;
+
+  const newQuantity = item.quantity + amount;
+
+  if (newQuantity <= 0) {
+    removeFromCart(productId);
+    return;
+  }
+
+  if (newQuantity > Number(item.stock)) {
+    alert("Jumlah melebihi stok tersedia.");
+    return;
+  }
+
+  item.quantity = newQuantity;
+  renderCart();
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(item => item.id !== productId);
+  renderCart();
+}
+
+// BUKA DAN TUTUP KERANJANG
+document.getElementById("cart-toggle").onclick = () => {
+  const section = document.getElementById("cart-section");
+  section.hidden = !section.hidden;
+};
+
+// CHECKOUT SEMENTARA
+document.getElementById("checkout-button").onclick = () => {
+  alert("Fitur checkout sedang dalam tahap pengembangan.");
+};
+
+renderCart();
+
