@@ -242,3 +242,76 @@ footer {
     font-size: 13px;
   }
 }
+
+
+/* =================================
+   YUPISTORE SHOPPING CART
+================================= */
+
+#cart-toggle,
+#checkout-button,
+.add-to-cart {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  background: var(--pink);
+  color: white;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#cart-toggle {
+  margin-top: 14px;
+}
+
+#cart-toggle:hover,
+#checkout-button:hover,
+.add-to-cart:hover {
+  background: var(--cocoa);
+}
+
+#cart-section {
+  padding: 20px;
+  background: white;
+  border: 1px solid #F0DDE0;
+  border-radius: 18px;
+  box-shadow: 0 5px 16px rgba(121, 82, 61, 0.07);
+}
+
+#cart-section[hidden] {
+  display: none;
+}
+
+#cart-items > div {
+  padding: 14px 0;
+  border-bottom: 1px solid #F0DDE0;
+}
+
+#cart-items button {
+  margin: 5px 4px 0 0;
+  padding: 7px 12px;
+  border: 1px solid #E8C7CF;
+  border-radius: 8px;
+  background: var(--pink-soft);
+  color: var(--cocoa);
+  cursor: pointer;
+}
+
+#cart-total {
+  color: var(--pink);
+}
+
+#checkout-button {
+  margin-top: 14px;
+  width: 100%;
+}
+
+.add-to-cart {
+  display: block;
+  width: calc(100% - 22px);
+  margin: 0 11px 13px;
+  font-size: 12px;
+}
+
