@@ -277,20 +277,62 @@ document.getElementById("add-product-form")
   button.disabled = true;
   message.textContent = "Menyimpan produk...";
 
-  const product = {
-    name: document.getElementById("new-name").value.trim(),
-    category_id: document.getElementById("new-category").value,
-    description: document.getElementById("new-description").value.trim(),
-    server: document.getElementById("new-server").value.trim(),
-    price: Number(document.getElementById("new-price").value),
-    stock: Number(document.getElementById("new-stock").value),
-    label: document.getElementById("new-label").value.trim() || null,
-    is_active: true
-  };
+  
+const imageFile = document.getElementById("new-image").files[0];
 
-  const { error } = await db
-    .from("products")
-    .insert(product);
+let imageUrl = null;
+
+// UPLOAD FOTO
+if (imageFile) {
+  if (!imageFile.type.startsWith("image/")) {
+    message.textContent = "File harus berupa gambar.";
+    button.disabled = false;
+    return;
+  }
+
+  if (imageFile.size > 5 * 1024 * 1024) {
+    message.textContent = "Ukuran foto maksimal 5 MB.";
+    button.disabled = false;
+    return;
+  }
+
+  const extension = imageFile.name.split(".").pop().toLowerCase();
+  const filePath = "products/" + crypto.randomUUID() + "." + extension;
+
+  const { error: uploadError } = await db.storage
+    .from("product-images")
+    .upload(filePath, imageFile);
+
+  if (uploadError) {
+    message.textContent = "Gagal upload foto: " + uploadError.message;
+    button.disabled = false;
+    return;
+  }
+
+  const { data: publicData } = db.storage
+    .from("product-images")
+    .getPublicUrl(filePath);
+
+  imageUrl = publicData.publicUrl;
+}
+
+// SIMPAN DATA PRODUK
+const product = {
+  name: document.getElementById("new-name").value.trim(),
+  category_id: document.getElementById("new-category").value,
+  description: document.getElementById("new-description").value.trim(),
+  server: document.getElementById("new-server").value.trim(),
+  price: Number(document.getElementById("new-price").value),
+  stock: Number(document.getElementById("new-stock").value),
+  label: document.getElementById("new-label").value.trim() || null,
+  image_url: imageUrl,
+  is_active: true
+};
+
+const { error } = await db
+  .from("products")
+  .insert(product);
+
 
   button.disabled = false;
 
