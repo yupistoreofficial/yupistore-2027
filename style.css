@@ -379,3 +379,61 @@ footer {
 }
 
 
+/* YUPISTORE ADMIN DASHBOARD */
+
+#admin-menu .admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+#admin-menu .admin-grid a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  padding: 18px;
+  background: var(--pink-soft);
+  color: var(--cocoa);
+  border: 1px solid #EBC5D0;
+  border-radius: 18px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+#admin-menu .admin-grid a:hover {
+  background: var(--pink);
+  color: white;
+  transform: translateY(-3px);
+}
+
+#products,
+#orders,
+#stock,
+#settings {
+  border-radius: 20px;
+  margin-top: 22px;
+  padding: 24px;
+  background: var(--cream);
+  border: 1px solid #EBDDD2;
+}
+
+#products h2,
+#orders h2,
+#stock h2,
+#settings h2 {
+  color: var(--cocoa);
+  margin-bottom: 12px;
+}
+
+@media (max-width: 500px) {
+  #admin-menu .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
