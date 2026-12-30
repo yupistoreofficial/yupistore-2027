@@ -279,6 +279,61 @@ list.appendChild(item);
 loadOrderItems(order.id, detailList);
   });
 }
+  // MEMUAT MANAJEMEN STOK
+async function loadStock() {
+  const list = document.getElementById("stock-list");
+
+  list.textContent = "Memuat data stok...";
+
+  const { data, error } = await db
+    .from("products")
+    .select("id, name, price, stock")
+    .order("name");
+
+  if (error) {
+    list.textContent = "Gagal memuat stok: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.textContent = "Belum ada produk.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(product => {
+    const item = document.createElement("div");
+
+    item.style.padding = "14px";
+    item.style.marginBottom = "10px";
+    item.style.background = "#F5DCE2";
+    item.style.borderRadius = "12px";
+
+    const name = document.createElement("strong");
+    name.textContent = product.name;
+
+    const price = document.createElement("p");
+    price.textContent = "Harga: Rp " +
+      Number(product.price).toLocaleString("id-ID");
+
+    const stock = document.createElement("p");
+    stock.textContent = "Stok: " + product.stock;
+
+    const status = document.createElement("p");
+
+    if (product.stock <= 0) {
+      status.textContent = "Status: HABIS";
+    } else if (product.stock <= 5) {
+      status.textContent = "Status: HAMPIR HABIS";
+    } else {
+      status.textContent = "Status: AMAN";
+    }
+
+    item.append(name, price, stock, status);
+    list.appendChild(item);
+  });
+}
 // MEMUAT PRODUK
 async function loadProducts() {
   const list = document.getElementById("product-list");
