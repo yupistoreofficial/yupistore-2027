@@ -5,7 +5,7 @@ const SUPABASE_URL =
   "https://uzwnihsvmyfcymcjdbtd.supabase.co";
 
 const SUPABASE_KEY =
-  "MASUKKAN_PUBLISHABLE_KEY_MILIKMU";
+  "sb_publishable_Xo9eeL2wHIToflULctOOIQ_j7BIfchd";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
