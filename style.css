@@ -1698,6 +1698,54 @@ button:focus-visible,
   font-weight: 700;
 }
 
+/* =================================
+   YUPISTORE — CART FINAL POLISH
+================================= */
+
+#cart-section {
+  background: #FFF8ED;
+  border: 1px solid #EBD5D8;
+  border-radius: 22px;
+  padding: 24px;
+}
+
+#cart-section h2,
+#cart-section h3 {
+  color: #79523D;
+  font-weight: 900;
+}
+
+#cart-empty {
+  color: #A16F78;
+  text-align: center;
+  padding: 20px;
+  background: #FDF1F3;
+  border-radius: 15px;
+}
+
+#cart-total {
+  color: #C66F88;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+#cart-items > div {
+  background: #FFFFFF;
+  border: 1px solid #EBD5D8;
+  border-radius: 15px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+#cart-items button {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 13px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+}
+
 
 
    
