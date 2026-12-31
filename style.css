@@ -1291,6 +1291,11 @@ footer {
 }
 }
 
+.welcome-decoration .welcome-sheep {
+  outline: none !important;
+  border: none !important;
+}
+
    
    
 
