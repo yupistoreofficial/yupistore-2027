@@ -1928,29 +1928,32 @@ main > section > h2::after {
 
 /* CART ACTIONS — ONE LINE */
 
-.cart-item-actions {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
+#cart-items .cart-item .cart-item-actions {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 5px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
 }
 
-.cart-item-actions button {
-  flex-shrink: 0;
-  padding: 9px 12px;
+#cart-items .cart-item .cart-item-actions button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 7px 9px !important;
 }
 
-.cart-quantity {
-  flex: 1;
-  text-align: center;
-  white-space: nowrap;
-  font-size: 12px;
+#cart-items .cart-item .cart-quantity {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  padding: 0 2px !important;
 }
 
-.cart-remove {
-  margin-left: auto;
+#cart-items .cart-item .cart-remove {
+  margin-left: 2px !important;
 }
 
 @media (max-width: 380px) {
