@@ -180,6 +180,9 @@ const stock = document.createElement("p");
 stock.className = "product-stock";
 
 const isOutOfStock = Number(product.stock) <= 0;
+    if (isOutOfStock) {
+  card.classList.add("out-of-stock");
+    }
 
 stock.textContent = isOutOfStock
   ? "♡ Stok habis"
