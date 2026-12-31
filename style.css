@@ -256,14 +256,22 @@ section h2::after {
 
 /* FOOTER */
 
+
 footer {
   text-align: center;
-  padding: 22px 12px;
-  background: #F5DCE2;
-  color: #A66D7B;
+  padding: 30px 16px;
+  background: linear-gradient(
+    135deg,
+    #F5DCE2,
+    #FFF3ED
+  );
+  color: #986575;
   font-size: 12px;
+  line-height: 1.8;
   border-top: 1px solid #EED5D9;
+  margin-top: 35px;
 }
+
 
 /* MOBILE */
 
