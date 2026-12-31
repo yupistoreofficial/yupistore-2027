@@ -683,6 +683,71 @@ footer {
   }
 }
 
+/* =================================
+   YUPISTORE — PREMIUM CATEGORY
+================================= */
+
+#categories {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 18px;
+}
+
+#categories > * {
+  min-height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 12px;
+  border-radius: 20px;
+  border: 1px solid #EBD5D8;
+  box-shadow: 0 5px 15px rgba(121, 82, 61, 0.07);
+  font-size: 14px;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+#categories > *:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 20px rgba(121, 82, 61, 0.12);
+}
+
+#categories > *:nth-child(6n + 1) {
+  background: #F8E5E9;
+}
+
+#categories > *:nth-child(6n + 2) {
+  background: #F5F0E5;
+}
+
+#categories > *:nth-child(6n + 3) {
+  background: #EAF0E5;
+}
+
+#categories > *:nth-child(6n + 4) {
+  background: #EAF2F5;
+}
+
+#categories > *:nth-child(6n + 5) {
+  background: #FBEBDD;
+}
+
+#categories > *:nth-child(6n) {
+  background: #F4E9E0;
+}
+
+@media (max-width: 480px) {
+  #categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  #categories > * {
+    min-height: 85px;
+    font-size: 13px;
+  }
+}
+
 
 
 
