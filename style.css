@@ -1994,6 +1994,30 @@ main > section > h2::after {
   padding: 8px 10px !important;
 }
 
+/* CART BUTTONS — COMPACT SPACING */
+
+#cart-items .cart-item .cart-item-actions {
+  grid-template-columns: 34px auto 34px auto !important;
+  justify-content: start !important;
+  gap: 6px !important;
+}
+
+#cart-items .cart-item .cart-item-actions button {
+  padding: 8px 10px !important;
+  min-width: 34px !important;
+}
+
+#cart-items .cart-item .cart-quantity {
+  flex: none !important;
+  padding: 0 3px;
+  font-size: 12px;
+}
+
+#cart-items .cart-item .cart-remove {
+  margin-left: 2px !important;
+  padding: 8px 10px !important;
+}
+
 
 
    
