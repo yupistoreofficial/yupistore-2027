@@ -825,6 +825,21 @@ footer {
   }
 }
 
+/* FIX BENTURAN STYLE STOREFRONT */
+
+#product-section .welcome {
+  text-align: left;
+}
+
+#product-section #products {
+  margin-top: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 
 
 
