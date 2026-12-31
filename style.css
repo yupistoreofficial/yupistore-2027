@@ -1443,6 +1443,69 @@ footer {
   transform: translateY(-2px);
 }
 
+/* =================================
+   YUPISTORE — PREMIUM ORDER FORM
+================================= */
+
+#checkout-form {
+  margin-top: 22px;
+  padding: 22px;
+  background: #FFFFFF;
+  border: 1px solid #EBD5D8;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(121, 82, 61, 0.06);
+}
+
+#checkout-form h3 {
+  margin-bottom: 18px;
+  color: #79523D;
+}
+
+#checkout-form label {
+  display: block;
+  margin: 14px 0 7px;
+  color: #79523D;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#checkout-form input,
+#checkout-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #EBD5D8;
+  border-radius: 12px;
+  background: #FFF8ED;
+  color: #79523D;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+#checkout-form input:focus,
+#checkout-form textarea:focus {
+  border-color: #D98299;
+  box-shadow: 0 0 0 3px rgba(217, 130, 153, 0.12);
+}
+
+#send-order {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #A9B69A;
+  color: #FFFFFF;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#send-order:hover {
+  background: #899B79;
+}
+
 
 
    
