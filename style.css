@@ -990,6 +990,20 @@ footer {
   color: #C66F88;
 }
 
+   #product-section .product-card.out-of-stock {
+  opacity: 0.75;
+  border: 1px solid #E8DDE0;
+}
+
+#product-section .product-card.out-of-stock img {
+  filter: grayscale(35%);
+}
+
+#product-section .product-card.out-of-stock .product-stock {
+  color: #C66F88;
+  font-weight: 800;
+}
+
 
 
 
