@@ -701,6 +701,7 @@ footer {
   box-shadow: 0 4px 12px rgba(121, 82, 61, 0.12);
 }
 
+
 /* PREMIUM HERO BANNER */
 
 .welcome {
@@ -724,11 +725,30 @@ footer {
   box-shadow: 0 8px 24px rgba(121, 82, 61, 0.08);
 }
 
+.welcome::before {
+  content: "🌷";
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  font-size: 25px;
+  opacity: 0.75;
+}
+
+.welcome::after {
+  content: "🌿";
+  position: absolute;
+  right: 15px;
+  bottom: 12px;
+  font-size: 27px;
+  opacity: 0.8;
+}
+
 .welcome-content {
   max-width: 600px;
   position: relative;
   z-index: 1;
 }
+
 
 .welcome-tag {
   display: inline-block;
