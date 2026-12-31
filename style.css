@@ -1926,6 +1926,48 @@ main > section > h2::after {
   font-weight: 800;
 }
 
+/* CART ACTIONS — ONE LINE */
+
+.cart-item-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.cart-item-actions button {
+  flex-shrink: 0;
+  padding: 9px 12px;
+}
+
+.cart-quantity {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.cart-remove {
+  margin-left: auto;
+}
+
+@media (max-width: 380px) {
+  .cart-item-actions {
+    gap: 5px;
+  }
+
+  .cart-item-actions button {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+
+  .cart-quantity {
+    font-size: 11px;
+  }
+}
+
 
 
    
