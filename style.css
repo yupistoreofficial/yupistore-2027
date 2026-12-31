@@ -1594,6 +1594,38 @@ main > section > h2 {
 
 }
 
+/* =================================
+   YUPISTORE — BUTTON FINISHING
+================================= */
+
+button,
+.welcome-button {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  transition: all 0.25s ease;
+}
+
+.welcome-button {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 30px;
+  background: #D98299;
+  color: #FFFFFF;
+  text-decoration: none;
+  box-shadow: 0 5px 13px rgba(217, 130, 153, 0.2);
+}
+
+.welcome-button:hover {
+  background: #B96F83;
+  transform: translateY(-2px);
+}
+
+button:focus-visible,
+.welcome-button:focus-visible {
+  outline: 3px solid #A9B69A;
+  outline-offset: 3px;
+}
+
 
 
    
