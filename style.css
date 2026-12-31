@@ -1745,6 +1745,26 @@ button:focus-visible,
   font-weight: 800;
   cursor: pointer;
 }
+/* =================================
+   YUPISTORE — MESSAGE STYLE
+================================= */
+
+#product-message,
+#cart-empty {
+  padding: 18px;
+  margin: 15px 0;
+  text-align: center;
+  color: #A16F78;
+  background: #FDF1F3;
+  border: 1px dashed #DDB8C1;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#product-message:empty {
+  display: none;
+}
 
 
 
