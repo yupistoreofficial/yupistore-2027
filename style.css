@@ -804,12 +804,34 @@ footer {
 }
 
 .welcome-decoration {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  font-size: 48px;
+  gap: 12px;
+  min-width: 180px;
+  padding: 20px;
   flex-shrink: 0;
+}
+
+.welcome-sheep {
+  font-size: 100px;
+  filter: drop-shadow(0 6px 5px rgba(121, 82, 61, 0.12));
+  animation: sheep-float 3s ease-in-out infinite;
+}
+
+.welcome-flower,
+.welcome-leaf {
+  font-size: 32px;
+}
+
+@keyframes sheep-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
 }
 
 .welcome-sheep {
