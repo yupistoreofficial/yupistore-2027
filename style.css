@@ -1205,90 +1205,87 @@ footer {
 }
 
    
-/* YUPISTORE FARM MASCOT */
+
+/* =================================
+   YUPISTORE — WOLLI FARM MASCOT
+================================= */
+
+.welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
 
 .welcome-decoration {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-width: 180px;
-  padding: 20px;
-  z-index: 1;
+  flex: 0 0 auto;
+  min-width: 220px;
+  padding: 15px;
+  overflow: visible;
 }
 
 .welcome-decoration .welcome-sheep {
   display: inline-block;
-  font-size: 100px;
-  line-height: 1;
-  animation: sheep-float 2s ease-in-out infinite;
-  filter: drop-shadow(0 6px 5px rgba(121, 82, 61, 0.12));
-}
-
-@keyframes sheep-float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-@media (max-width: 600px) {
-  .welcome-decoration {
-    min-width: auto;
-    padding: 8px;
-  }
-
-  .welcome-sheep {
-    font-size: 72px;
-  }
-
-  .welcome-flower,
-  .welcome-leaf {
-    font-size: 25px;
-  }
-
-   .welcome {
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  text-align: center;
-  margin: 18px 12px;
-  padding: 38px 20px;
-  border-radius: 22px;
-}
-
-.welcome-content {
-  width: 100%;
-}
-
-   .welcome-decoration {
-  min-width: auto;
-  padding: 8px;
-}
-
-.welcome-sheep {
-  font-size: 76px;
-}
-
-.welcome-flower,
-.welcome-leaf {
-  font-size: 25px;
-}
-
-   .welcome-decoration .welcome-sheep {
   font-size: 120px !important;
+  line-height: 1;
   min-width: 120px;
-  display: inline-block;
-  animation: sheep-float 2s ease-in-out infinite !important;
+  animation: wolli-bounce 2s ease-in-out infinite !important;
+  filter: drop-shadow(0 7px 6px rgba(121, 82, 61, 0.15));
+  outline: none !important;
+  border: none !important;
 }
 
 .welcome-decoration .welcome-flower,
 .welcome-decoration .welcome-leaf {
-  font-size: 25px !important;
+  display: inline-block;
+  font-size: 30px;
+  outline: none;
+  border: none;
 }
+
+@keyframes wolli-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .welcome {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 38px 20px;
+  }
+
+  .welcome-content {
+    width: 100%;
+  }
+
+  .welcome-decoration {
+    min-width: 0;
+    width: 100%;
+    padding: 8px;
+  }
+
+  .welcome-decoration .welcome-sheep {
+    font-size: 110px !important;
+    min-width: 110px;
+  }
+
+  .welcome-decoration .welcome-flower,
+  .welcome-decoration .welcome-leaf {
+    font-size: 25px;
+  }
 }
 
 .welcome-decoration .welcome-sheep {
