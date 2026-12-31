@@ -982,7 +982,12 @@ footer {
   background: #79523D;
 }
 
+
 @media (max-width: 480px) {
+  main {
+    padding: 16px 12px;
+  }
+
   #product-section #products {
     gap: 12px;
   }
@@ -993,12 +998,32 @@ footer {
 
   #product-section .product-card h3 {
     font-size: 13px;
+    min-height: 46px;
   }
 
   #product-section .product-card .price {
     font-size: 15px;
   }
+
+  .welcome {
+    padding: 28px 16px;
+    border-radius: 22px;
+  }
+
+  .welcome h2 {
+    font-size: 23px;
+  }
+
+  #categories {
+    gap: 10px;
+  }
+
+  #categories > * {
+    padding: 15px 8px;
+    font-size: 12px;
+  }
 }
+
 
 /* FIX BENTURAN STYLE STOREFRONT */
 
