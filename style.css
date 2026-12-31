@@ -79,12 +79,28 @@ section {
   margin-bottom: 32px;
 }
 
+
 section h2 {
   font-family: Georgia, serif;
-  font-size: 23px;
-  margin-bottom: 16px;
-  color: var(--cocoa);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin-bottom: 20px;
+  color: #79523D;
+  position: relative;
+  padding-bottom: 10px;
 }
+
+section h2::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 3px;
+  margin-top: 9px;
+  background: #D98299;
+  border-radius: 10px;
+}
+
 
 /* WELCOME */
 
