@@ -793,28 +793,61 @@ footer {
   transition: 0.25s ease;
 }
 
+/* =================================
+   YUPISTORE — PREMIUM PRODUCT CARD
+================================= */
+
+#product-section {
+  margin-top: 35px;
+}
+
+#product-section > h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+  color: #79523D;
+}
+
+#product-section #products {
+  gap: 18px;
+}
+
+#product-section .product-card {
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid #EAD5D9;
+  background: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(121, 82, 61, 0.08);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
 #product-section .product-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 24px rgba(121, 82, 61, 0.13);
 }
 
 #product-section .product-card img {
+  width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  display: block;
 }
 
 #product-section .product-card h3 {
   padding: 14px 13px 5px;
   font-size: 15px;
   line-height: 1.5;
+  color: #79523D;
 }
 
 #product-section .product-card p {
   padding: 2px 13px 12px;
+  color: #8B776B;
 }
 
 #product-section .product-card .price {
   font-size: 18px;
+  font-weight: 800;
   color: #C66F88;
 }
 
@@ -822,9 +855,15 @@ footer {
   width: calc(100% - 26px);
   margin: 0 13px 15px;
   padding: 12px;
-  border-radius: 12px;
+  border: none;
+  border-radius: 14px;
   background: #D98299;
+  color: #FFFFFF;
+  font-family: 'Nunito', sans-serif;
   font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
 #product-section .product-card .add-to-cart:hover {
@@ -834,6 +873,10 @@ footer {
 @media (max-width: 480px) {
   #product-section #products {
     gap: 12px;
+  }
+
+  #product-section .product-card {
+    border-radius: 17px;
   }
 
   #product-section .product-card h3 {
