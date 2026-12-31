@@ -102,6 +102,10 @@ async function loadProducts() {
   }
 
   allProducts = data || [];
+
+  console.log("JUMLAH PRODUK:", allProducts.length);
+console.log("DATA PRODUK:", allProducts);
+  
   renderProducts();
 }
 
