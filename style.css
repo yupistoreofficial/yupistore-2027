@@ -1664,6 +1664,26 @@ button:focus-visible,
   filter: brightness(0.96);
 }
 
+/* =================================
+   YUPISTORE — CART ITEM STYLE
+================================= */
+
+#cart-items > div {
+  padding: 14px;
+  margin-bottom: 10px;
+  background: #FFFFFF;
+  border: 1px solid #EBD5D8;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px rgba(121, 82, 61, 0.05);
+  color: #79523D;
+}
+
+#cart-items p {
+  color: #79523D;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
 
 
    
