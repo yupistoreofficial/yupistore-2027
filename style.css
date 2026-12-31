@@ -1684,6 +1684,20 @@ button:focus-visible,
   line-height: 1.6;
 }
 
+/* YUPISTORE — EMPTY CART */
+
+#cart-empty {
+  padding: 22px 15px;
+  margin: 15px 0;
+  text-align: center;
+  color: #A16F78;
+  background: #FDF1F3;
+  border: 1px dashed #DDB8C1;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
 
 
    
