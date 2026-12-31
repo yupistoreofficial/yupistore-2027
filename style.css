@@ -1525,6 +1525,40 @@ footer p {
   font-weight: 800;
   letter-spacing: 0.5px;
 }
+/* =================================
+   YUPISTORE — PAGE LAYOUT
+================================= */
+
+main {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 28px 22px;
+}
+
+main > section {
+  margin-bottom: 30px;
+}
+
+main > section > h2 {
+  margin-bottom: 20px;
+  color: #79523D;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 20px 15px;
+  }
+
+  main > section {
+    margin-bottom: 24px;
+  }
+
+  main > section > h2 {
+    font-size: 19px;
+  }
+}
 
 
 
