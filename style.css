@@ -1766,6 +1766,26 @@ button:focus-visible,
   display: none;
 }
 
+/* =================================
+   YUPISTORE — CATEGORY INTERACTION
+================================= */
+
+#categories > * {
+  cursor: pointer;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+#categories > *:active {
+  transform: scale(0.96);
+}
+
+#categories > .active,
+#categories > *.active {
+  border: 2px solid #D98299;
+  box-shadow: 0 5px 14px rgba(217, 130, 153, 0.2);
+}
+
 
 
    
