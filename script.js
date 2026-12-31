@@ -175,22 +175,36 @@ if (product.label) {
     
 const stock = document.createElement("p");
 stock.textContent = "♡ Stok tersedia: " + product.stock;
+// INFORMASI STOK
+const stock = document.createElement("p");
 stock.className = "product-stock";
+
+const isOutOfStock = Number(product.stock) <= 0;
+
+stock.textContent = isOutOfStock
+  ? "♡ Stok habis"
+  : "♡ Stok tersedia: " + product.stock;
+
+card.appendChild(stock);
+
 // TOMBOL TAMBAH KE KERANJANG
 const addButton = document.createElement("button");
-addButton.textContent = "Tambah ke Keranjang";
 addButton.className = "add-to-cart";
 
-addButton.onclick = () => {
-  addToCart(product.id);
-};
+if (isOutOfStock) {
+  addButton.textContent = "Stok Habis";
+  addButton.disabled = true;
+} else {
+  addButton.textContent = "Tambah ke Keranjang";
+
+  addButton.onclick = () => {
+    addToCart(product.id);
+  };
+}
 
 card.appendChild(addButton);
 
 container.appendChild(card);
-
-  });
-}
 
 // JALANKAN WEBSITE
 async function startYupiStore() {
