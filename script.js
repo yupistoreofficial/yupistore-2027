@@ -172,46 +172,115 @@ if (product.label) {
     }
 
     const price = document.createElement("p");
+
+// MENAMPILKAN PRODUK
+function renderProducts() {
+  const container = document.getElementById("products");
+  const message = document.getElementById("product-message");
+
+  if (!container || !message) return;
+
+  container.innerHTML = "";
+
+  let filteredProducts = allProducts;
+
+  if (selectedCategory !== "all") {
+    filteredProducts = allProducts.filter(product =>
+      product.category_id === selectedCategory
+    );
+  }
+
+  if (filteredProducts.length === 0) {
+    message.textContent = "Belum ada produk di kategori ini.";
+    return;
+  }
+
+  message.textContent = "";
+
+  filteredProducts.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+
+    // LABEL PRODUK
+    if (product.label) {
+      const badge = document.createElement("span");
+      badge.className = "product-label";
+      badge.textContent = product.label;
+      card.appendChild(badge);
+    }
+
+    // GAMBAR PRODUK
+    if (product.image_url) {
+      const img = document.createElement("img");
+      img.src = product.image_url;
+      img.alt = product.name;
+      card.appendChild(img);
+    }
+
+    // NAMA PRODUK
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+    card.appendChild(name);
+
+    // DESKRIPSI
+    if (product.description) {
+      const description = document.createElement("p");
+      description.textContent = product.description;
+      card.appendChild(description);
+    }
+
+    // SUBKATEGORI DAN SERVER
+    if (product.subcategory || product.server) {
+      const detail = document.createElement("p");
+      detail.textContent = [
+        product.subcategory,
+        product.server
+      ].filter(Boolean).join(" • ");
+
+      card.appendChild(detail);
+    }
+
+    // HARGA
+    const price = document.createElement("p");
     price.className = "price";
     price.textContent = formatPrice(product.price);
     card.appendChild(price);
 
-    
-const stock = document.createElement("p");
-stock.textContent = "♡ Stok tersedia: " + product.stock;
-// INFORMASI STOK
-const stock = document.createElement("p");
-stock.className = "product-stock";
+    // INFORMASI STOK
+    const stock = document.createElement("p");
+    stock.className = "product-stock";
 
-const isOutOfStock = Number(product.stock) <= 0;
+    const isOutOfStock = Number(product.stock) <= 0;
+
     if (isOutOfStock) {
-  card.classList.add("out-of-stock");
+      card.classList.add("out-of-stock");
+      stock.textContent = "♡ Stok habis";
+    } else {
+      stock.textContent = "♡ Stok tersedia: " + product.stock;
     }
 
-stock.textContent = isOutOfStock
-  ? "♡ Stok habis"
-  : "♡ Stok tersedia: " + product.stock;
+    card.appendChild(stock);
 
-card.appendChild(stock);
+    // TOMBOL KERANJANG
+    const addButton = document.createElement("button");
+    addButton.className = "add-to-cart";
 
-// TOMBOL TAMBAH KE KERANJANG
-const addButton = document.createElement("button");
-addButton.className = "add-to-cart";
+    if (isOutOfStock) {
+      addButton.textContent = "Stok Habis";
+      addButton.disabled = true;
+    } else {
+      addButton.textContent = "Tambah ke Keranjang";
 
-if (isOutOfStock) {
-  addButton.textContent = "Stok Habis";
-  addButton.disabled = true;
-} else {
-  addButton.textContent = "Tambah ke Keranjang";
+      addButton.onclick = () => {
+        addToCart(product.id);
+      };
+    }
 
-  addButton.onclick = () => {
-    addToCart(product.id);
-  };
+    card.appendChild(addButton);
+
+    container.appendChild(card);
+  });
 }
-
-card.appendChild(addButton);
-
-container.appendChild(card);
 
 // JALANKAN WEBSITE
 async function startYupiStore() {
