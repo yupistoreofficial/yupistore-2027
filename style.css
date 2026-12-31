@@ -1626,6 +1626,44 @@ button:focus-visible,
   outline-offset: 3px;
 }
 
+/* =================================
+   YUPISTORE — CART ACTION BUTTONS
+================================= */
+
+#cart-items button {
+  border: none;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* TOMBOL TAMBAH */
+#cart-items button:first-of-type {
+  background: #D98299;
+  color: #FFFFFF;
+}
+
+/* TOMBOL KURANG */
+#cart-items button:nth-of-type(2) {
+  background: #F5DCE2;
+  color: #79523D;
+}
+
+/* TOMBOL HAPUS */
+#cart-items button:last-of-type {
+  background: #F4E9E0;
+  color: #A45F5F;
+}
+
+#cart-items button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.96);
+}
+
 
 
    
