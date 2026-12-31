@@ -28,16 +28,20 @@ body {
 
 /* HEADER */
 
+
 header {
   text-align: center;
-  padding: 32px 16px 26px;
+  padding: 28px 16px 24px;
   background: linear-gradient(
     135deg,
-    #F5DCE2,
-    #FFF8ED
+    #F3D5DC 0%,
+    #FBE9E8 55%,
+    #FFF8ED 100%
   );
   border-bottom: 1px solid #EED5D9;
+  box-shadow: 0 3px 12px rgba(121, 82, 61, 0.05);
 }
+
 
 header h1 {
   font-family: Georgia, serif;
