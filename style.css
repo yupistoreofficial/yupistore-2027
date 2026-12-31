@@ -1506,6 +1506,26 @@ footer {
   background: #899B79;
 }
 
+/* =================================
+   YUPISTORE — PREMIUM FOOTER
+================================= */
+
+footer {
+  margin-top: 45px;
+  padding: 28px 16px;
+  text-align: center;
+  background: #F5DCE2;
+  border-top: 1px solid #EBD5D8;
+}
+
+footer p {
+  margin: 0;
+  color: #79523D;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
 
 
    
