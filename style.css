@@ -373,12 +373,28 @@ footer {
   width: 100%;
 }
 
+
 .add-to-cart {
   display: block;
-  width: calc(100% - 22px);
-  margin: 0 11px 13px;
+  width: calc(100% - 24px);
+  margin: 4px 12px 14px;
+  padding: 12px 10px;
   font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border: none;
+  border-radius: 20px;
+  background: #D98299;
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(217, 130, 153, 0.2);
+  transition: all 0.2s ease;
 }
+
+.add-to-cart:hover {
+  background: #B96F83;
+  transform: translateY(-2px);
+}
+
 
 
 /* =================================
