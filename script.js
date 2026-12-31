@@ -174,9 +174,8 @@ if (product.label) {
 
     
 const stock = document.createElement("p");
-stock.textContent = "Stok: " + product.stock;
-card.appendChild(stock);
-
+stock.textContent = "♡ Stok tersedia: " + product.stock;
+stock.className = "product-stock";
 // TOMBOL TAMBAH KE KERANJANG
 const addButton = document.createElement("button");
 addButton.textContent = "Tambah ke Keranjang";
