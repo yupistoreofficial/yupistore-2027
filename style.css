@@ -1278,6 +1278,18 @@ footer {
 .welcome-leaf {
   font-size: 25px;
 }
+
+   .welcome-decoration .welcome-sheep {
+  font-size: 120px !important;
+  min-width: 120px;
+  display: inline-block;
+  animation: sheep-float 2s ease-in-out infinite !important;
+}
+
+.welcome-decoration .welcome-flower,
+.welcome-decoration .welcome-leaf {
+  font-size: 25px !important;
+}
 }
 
    
