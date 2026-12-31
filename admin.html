@@ -279,18 +279,18 @@ list.appendChild(item);
 loadOrderItems(order.id, detailList);
   });
 }
-  // MEMUAT MANAJEMEN STOK
-async function loadStock() {
-  const list = document.getElementById("stock-list");
-  list.textContent = "Memuat data stok...";
+  // MEMUAT PRODUK
+async function loadProducts() {
+  const list = document.getElementById("product-list");
+  list.textContent = "Memuat produk...";
 
   const { data, error } = await db
     .from("products")
-    .select("id, name, price, stock")
-    .order("name");
+    .select("*")
+    .order("created_at", { ascending: false });
 
   if (error) {
-    list.textContent = "Gagal memuat stok: " + error.message;
+    list.textContent = "Gagal memuat produk: " + error.message;
     return;
   }
 
@@ -308,6 +308,19 @@ async function loadStock() {
     item.style.background = "#F5DCE2";
     item.style.borderRadius = "12px";
 
+    if (product.image_url) {
+      const image = document.createElement("img");
+      image.src = product.image_url;
+      image.alt = product.name;
+      image.style.width = "100px";
+      image.style.height = "100px";
+      image.style.objectFit = "cover";
+      image.style.borderRadius = "12px";
+      image.style.display = "block";
+      image.style.marginBottom = "10px";
+      item.appendChild(image);
+    }
+
     const name = document.createElement("strong");
     name.textContent = product.name;
 
@@ -318,52 +331,83 @@ async function loadStock() {
     const stock = document.createElement("p");
     stock.textContent = "Stok: " + product.stock;
 
-    const status = document.createElement("p");
-
-    if (product.stock <= 0) {
-      status.textContent = "Status: HABIS";
-    } else if (product.stock <= 5) {
-      status.textContent = "Status: HAMPIR HABIS";
-    } else {
-      status.textContent = "Status: AMAN";
-    }
-
     const editButton = document.createElement("button");
-    editButton.textContent = "Ubah Stok";
+    editButton.textContent = "Edit";
 
     editButton.onclick = async () => {
-      const newStock = prompt(
-        "Masukkan jumlah stok baru:",
-        product.stock
-      );
+      const newName = prompt("Nama produk:", product.name);
+      if (newName === null) return;
 
+      const newPrice = prompt("Harga:", product.price);
+      if (newPrice === null) return;
+
+      const newStock = prompt("Stok:", product.stock);
       if (newStock === null) return;
 
+      const newLabel = prompt(
+        "Label (TERLARIS / FAVORIT / PRODUK BARU):",
+        product.label || ""
+      );
+
+      if (newLabel === null) return;
+
+      const label = newLabel.trim().toUpperCase();
+      const allowed = ["", "TERLARIS", "FAVORIT", "PRODUK BARU"];
+
       if (
-        newStock.trim() === "" ||
+        !newName.trim() ||
+        !allowed.includes(label) ||
+        !Number.isFinite(Number(newPrice)) ||
         !Number.isInteger(Number(newStock)) ||
+        Number(newPrice) < 0 ||
         Number(newStock) < 0
       ) {
-        alert("Jumlah stok tidak valid.");
+        alert("Data produk tidak valid.");
         return;
       }
 
       const { error } = await db
         .from("products")
-        .update({ stock: Number(newStock) })
+        .update({
+          name: newName.trim(),
+          price: Number(newPrice),
+          stock: Number(newStock),
+          label: label || null
+        })
         .eq("id", product.id);
 
       if (error) {
-        alert("Gagal mengubah stok: " + error.message);
+        alert("Gagal mengedit: " + error.message);
         return;
       }
 
-      alert("Stok berhasil diperbarui!");
-      await loadStock();
+      alert("Produk berhasil diperbarui!");
       await loadProducts();
+      await loadStock();
     };
 
-    item.append(name, price, stock, status, editButton);
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Hapus";
+
+    deleteButton.onclick = async () => {
+      if (!confirm("Yakin ingin menghapus produk ini?")) return;
+
+      const { error } = await db
+        .from("products")
+        .delete()
+        .eq("id", product.id);
+
+      if (error) {
+        alert("Gagal menghapus: " + error.message);
+        return;
+      }
+
+      alert("Produk berhasil dihapus!");
+      await loadProducts();
+      await loadStock();
+    };
+
+    item.append(name, price, stock, editButton, deleteButton);
     list.appendChild(item);
   });
 }
