@@ -1293,6 +1293,83 @@ footer {
   border: none !important;
 }
 
+
+/* =================================
+   YUPISTORE 2027 — PRODUCT CARD
+   PREMIUM FINAL STYLE
+================================= */
+
+#product-section .product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #EAD5D9;
+  border-radius: 22px;
+  box-shadow: 0 5px 16px rgba(121, 82, 61, 0.07);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+#product-section .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(121, 82, 61, 0.12);
+}
+
+#product-section .product-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: #F5DCE2;
+}
+
+#product-section .product-card h3 {
+  padding: 14px 13px 5px;
+  color: #79523D;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+#product-section .product-card .price {
+  padding: 3px 13px 12px;
+  color: #C66F88;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+#product-section .product-card .add-to-cart {
+  width: calc(100% - 26px);
+  margin: auto 13px 14px;
+  padding: 12px;
+  border: none;
+  border-radius: 15px;
+  background: #D98299;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#product-section .product-card .add-to-cart:hover {
+  background: #B96F83;
+}
+
+@media (max-width: 480px) {
+  #product-section .product-card {
+    border-radius: 18px;
+  }
+
+  #product-section .product-card h3 {
+    font-size: 13px;
+  }
+
+  #product-section .product-card .price {
+    font-size: 16px;
+  }
+}
+
+
    
    
 
