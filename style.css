@@ -429,10 +429,10 @@ footer {
   transform: translateY(-3px);
 }
 
-#products,
-#orders,
-#stock,
-#settings {
+#admin-dashboard #products,
+#admin-dashboard #orders,
+#admin-dashboard #stock,
+#admin-dashboard #settings {
   border-radius: 20px;
   margin-top: 22px;
   padding: 24px;
