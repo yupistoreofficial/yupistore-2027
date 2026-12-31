@@ -552,6 +552,45 @@ footer {
   letter-spacing: 0.5px;
 }
 
+/* YupiStore Premium Header */
+
+.main-header {
+  background: #FFF8ED;
+  padding: 28px 20px;
+  text-align: center;
+  border-bottom: 2px solid #F5DCE2;
+}
+
+.header-brand h1 {
+  color: #79523D;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.header-brand h1 span {
+  color: #D98299;
+}
+
+.header-brand p {
+  color: #A16F78;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  margin-top: 6px;
+}
+
+#cart-toggle {
+  margin-top: 18px;
+  padding: 11px 22px;
+  background: #D98299;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(121, 82, 61, 0.12);
+}
+
 
 
 
