@@ -1224,6 +1224,7 @@ footer {
   line-height: 1;
   animation: sheep-float 2s ease-in-out infinite;
   filter: drop-shadow(0 6px 5px rgba(121, 82, 61, 0.12));
+   outline: 3px solid red;
 }
 
 @keyframes sheep-float {
