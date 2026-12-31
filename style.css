@@ -1968,6 +1968,32 @@ main > section > h2::after {
   }
 }
 
+#cart-items .cart-item .cart-item-actions {
+  display: grid !important;
+  grid-template-columns: 38px minmax(85px, 1fr) 38px auto !important;
+  align-items: center !important;
+  gap: 7px !important;
+  width: 100% !important;
+}
+
+#cart-items .cart-item .cart-item-actions button {
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+}
+
+#cart-items .cart-item .cart-quantity {
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+#cart-items .cart-item .cart-remove {
+  padding: 8px 10px !important;
+}
+
 
 
    
