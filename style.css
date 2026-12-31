@@ -1786,6 +1786,33 @@ button:focus-visible,
   box-shadow: 0 5px 14px rgba(217, 130, 153, 0.2);
 }
 
+/* =================================
+   YUPISTORE — OUT OF STOCK
+================================= */
+
+.product-card.out-of-stock {
+  opacity: 0.75;
+  border-color: #E5C8C8;
+}
+
+.product-card.out-of-stock::after {
+  content: "♡ STOK HABIS";
+  display: block;
+  margin: 10px 13px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #F5DCE2;
+  color: #A45F5F;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.product-card.out-of-stock .add-to-cart {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 
 
    
