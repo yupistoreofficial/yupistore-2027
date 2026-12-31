@@ -1419,6 +1419,30 @@ footer {
   }
 }
 
+/* YUPISTORE — CHECKOUT BUTTON */
+
+#checkout-button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 16px;
+  background: #D98299;
+  color: #FFFFFF;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(217, 130, 153, 0.2);
+  transition: 0.25s ease;
+}
+
+#checkout-button:hover {
+  background: #B96F83;
+  transform: translateY(-2px);
+}
+
 
 
    
