@@ -672,19 +672,29 @@ footer {
   letter-spacing: 0.4px;
 }
 
-/* YupiStore Premium Header */
+/* =================================
+   YUPISTORE — PREMIUM HEADER
+================================= */
 
 .main-header {
-  background: #FFF8ED;
-  padding: 28px 20px;
+  position: relative;
+  padding: 30px 20px 26px;
   text-align: center;
-  border-bottom: 2px solid #F5DCE2;
+  background: linear-gradient(
+    135deg,
+    #F5DCE2,
+    #FFF8ED 55%,
+    #F8E8E8
+  );
+  border-bottom: 1px solid #EBD5D8;
+  box-shadow: 0 4px 14px rgba(121, 82, 61, 0.06);
 }
 
 .header-brand h1 {
+  margin: 0;
   color: #79523D;
   font-size: 32px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 1px;
 }
 
@@ -693,22 +703,25 @@ footer {
 }
 
 .header-brand p {
+  margin-top: 7px;
   color: #A16F78;
   font-size: 13px;
   letter-spacing: 1.5px;
-  margin-top: 6px;
+  font-weight: 600;
 }
 
-#cart-toggle {
-  margin-top: 18px;
-  padding: 11px 22px;
-  background: #D98299;
-  color: white;
-  border: none;
-  border-radius: 25px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(121, 82, 61, 0.12);
+@media (max-width: 480px) {
+  .main-header {
+    padding: 25px 15px 22px;
+  }
+
+  .header-brand h1 {
+    font-size: 27px;
+  }
+
+  .header-brand p {
+    font-size: 11px;
+  }
 }
 
 
