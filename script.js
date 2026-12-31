@@ -296,29 +296,40 @@ function renderCart() {
     totalItems += item.quantity;
 
     const row = document.createElement("div");
+    row.className = "cart-item";
 
-    const name = document.createElement("p");
+    const name = document.createElement("h3");
+    name.className = "cart-item-name";
     name.textContent = item.name;
 
     const price = document.createElement("p");
+    price.className = "cart-item-price";
     price.textContent = formatPrice(item.price);
 
-    const quantity = document.createElement("p");
-    quantity.textContent = "Jumlah: " + item.quantity;
+    const actions = document.createElement("div");
+    actions.className = "cart-item-actions";
 
     const minus = document.createElement("button");
+    minus.className = "cart-minus";
     minus.textContent = "−";
     minus.onclick = () => changeQuantity(item.id, -1);
 
+    const quantity = document.createElement("span");
+    quantity.className = "cart-quantity";
+    quantity.textContent = "Jumlah: " + item.quantity;
+
     const plus = document.createElement("button");
+    plus.className = "cart-plus";
     plus.textContent = "+";
     plus.onclick = () => changeQuantity(item.id, 1);
 
     const remove = document.createElement("button");
+    remove.className = "cart-remove";
     remove.textContent = "Hapus";
     remove.onclick = () => removeFromCart(item.id);
 
-    row.append(name, price, minus, quantity, plus, remove);
+    actions.append(minus, quantity, plus, remove);
+    row.append(name, price, actions);
     items.appendChild(row);
   });
 
