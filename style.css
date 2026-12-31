@@ -1168,6 +1168,57 @@ footer {
     font-size: 24px;
   }
 }
+
+   
+/* YUPISTORE FARM MASCOT */
+
+.welcome-decoration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 180px;
+  padding: 20px;
+  z-index: 1;
+}
+
+.welcome-sheep {
+  font-size: 85px;
+  filter: drop-shadow(0 6px 5px rgba(121, 82, 61, 0.12));
+  animation: sheep-float 3s ease-in-out infinite;
+}
+
+.welcome-flower,
+.welcome-leaf {
+  font-size: 30px;
+}
+
+@keyframes sheep-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome-decoration {
+    min-width: auto;
+    padding: 8px;
+  }
+
+  .welcome-sheep {
+    font-size: 72px;
+  }
+
+  .welcome-flower,
+  .welcome-leaf {
+    font-size: 25px;
+  }
+}
+
    
    
 
