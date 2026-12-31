@@ -311,29 +311,35 @@ footer {
 
 
 /* =================================
-   YUPISTORE SHOPPING CART
+   YUPISTORE — PREMIUM CART BUTTON
 ================================= */
 
-
 #cart-toggle {
-  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 12px 22px;
-  border: 1px solid #D98299;
+  margin: 15px auto;
+  border: none;
   border-radius: 30px;
-  background: #FFFFFF;
-  color: #A85F75;
-  font-family: inherit;
+  background: #D98299;
+  color: #FFFFFF;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
+  box-shadow: 0 5px 13px rgba(217, 130, 153, 0.22);
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(121, 82, 61, 0.08);
-  transition: 0.2s ease;
+  transition: 0.25s ease;
 }
 
 #cart-toggle:hover {
-  background: #D98299;
-  color: #FFFFFF;
+  background: #B96F83;
   transform: translateY(-2px);
+  box-shadow: 0 8px 17px rgba(217, 130, 153, 0.28);
+}
+
+#cart-toggle:active {
+  transform: scale(0.97);
 }
 
 
