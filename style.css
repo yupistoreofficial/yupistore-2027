@@ -1847,6 +1847,23 @@ button:focus-visible,
   line-height: 1.6;
 }
 
+/* YUPISTORE — SECTION TITLES */
+
+main > section > h2 {
+  position: relative;
+  padding-bottom: 12px;
+}
+
+main > section > h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 9px;
+  border-radius: 10px;
+  background: #D98299;
+}
+
 
 
    
