@@ -1864,6 +1864,68 @@ main > section > h2::after {
   background: #D98299;
 }
 
+/* YUPISTORE — CART ITEM LAYOUT */
+
+.cart-item {
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #FFFFFF;
+  border: 1px solid #EBD5D8;
+  border-radius: 17px;
+}
+
+.cart-item-name {
+  margin-bottom: 5px;
+  color: #79523D;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.cart-item-price {
+  margin-bottom: 14px;
+  color: #C66F88;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.cart-item-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.cart-item-actions button {
+  padding: 8px 13px;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cart-minus {
+  background: #F5DCE2;
+  color: #79523D;
+}
+
+.cart-plus {
+  background: #D98299;
+  color: white;
+}
+
+.cart-remove {
+  margin-left: auto;
+  background: #F4E9E0;
+  color: #A45F5F;
+}
+
+.cart-quantity {
+  color: #79523D;
+  font-size: 13px;
+  font-weight: 800;
+}
+
 
 
    
