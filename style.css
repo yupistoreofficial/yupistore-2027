@@ -102,21 +102,32 @@ section h2::after {
 }
 
 
-/* WELCOME */
-
-
+/* PREMIUM HERO BANNER */
 .welcome {
-  text-align: center;
-  padding: 36px 22px;
-  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 28px auto;
+  padding: 50px 40px;
+  max-width: 1100px;
   background: linear-gradient(
-    135deg,
-    #F3D5DC 0%,
-    #FFF3ED 55%,
-    #E5EFF0 100%
+    120deg,
+    #F5DCE2,
+    #FFF1E8,
+    #DCEAF0
   );
-  border: 1px solid #EED5D9;
-  box-shadow: 0 8px 22px rgba(121, 82, 61, 0.07);
+  border-radius: 28px;
+  border: 1px solid #EAC5CF;
+  box-shadow: 0 8px 24px rgba(121, 82, 61, 0.08);
+}
+
+.welcome-content {
+  max-width: 600px;
+  position: relative;
+  z-index: 1;
 }
 
 .welcome p:first-child {
