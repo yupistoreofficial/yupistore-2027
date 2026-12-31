@@ -978,6 +978,18 @@ footer {
   opacity: 0.8;
    }
 
+   #product-section .product-card:has(.product-stock) {
+  position: relative;
+}
+
+#product-section .product-stock {
+  color: #8A9B78;
+}
+
+#product-section .product-stock:contains("Stok habis") {
+  color: #C66F88;
+}
+
 
 
 
