@@ -1834,6 +1834,19 @@ button:focus-visible,
   color: #A45F5F;
 }
 
+/* =================================
+   YUPISTORE — PRODUCT DETAILS
+================================= */
+
+#product-section .product-card p:not(.price):not(.stock) {
+  padding: 0 13px;
+  margin: 4px 0 8px;
+  color: #A18478;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
 
 
    
