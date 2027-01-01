@@ -14,53 +14,63 @@
 
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+  <!-- HEADER -->
   <header class="main-header">
-  <div class="header-brand">
-    <h1>YupiStore <span>♡</span></h1>
-    <p>Shop • Enjoy • Be Happy</p>
-  </div>
+    <div class="header-brand">
+      <h1>YupiStore <span>♡</span></h1>
+      <p>Shop • Enjoy • Be Happy</p>
+    </div>
 
-  <button id="cart-toggle" type="button">
-    🛒 Keranjang
-    (<span id="cart-count">0</span>)
-  </button>
+    <button id="cart-toggle" type="button">
+      🛒 Keranjang
+      (<span id="cart-count">0</span>)
+    </button>
   </header>
-  
+
   <!-- PENGUMUMAN TOKO -->
-<section id="store-announcement" class="store-announcement" hidden>
-  <div class="announcement-icon">📢</div>
-  <p id="store-announcement-text"></p>
-</section>
+  <section id="store-announcement" class="store-announcement" hidden>
+    <div class="announcement-icon">📢</div>
+    <p id="store-announcement-text"></p>
+  </section>
+
+  <!-- STATUS TOKO -->
+  <section id="store-status-banner" class="store-status-banner" hidden>
+    <p id="store-status-text"></p>
+  </section>
 
   <main>
 
+    <!-- WELCOME -->
     <section class="welcome">
-  <div class="welcome-content">
-    <span class="welcome-tag">♡ YOUR COZY FARM SHOP ♡</span>
+      <div class="welcome-content">
+        <span class="welcome-tag">♡ YOUR COZY FARM SHOP ♡</span>
 
-    <h2>Little Things,<br>
-      Happy Farming!
-    </h2>
+        <h2>
+          Little Things,<br>
+          Happy Farming!
+        </h2>
 
-    <p>
-      Temukan kebutuhan farm favoritmu dengan mudah.
-      Belanja nyaman, praktis, dan menyenangkan bersama YupiStore.
-    </p>
+        <p>
+          Temukan kebutuhan farm favoritmu dengan mudah.
+          Belanja nyaman, praktis, dan menyenangkan bersama YupiStore.
+        </p>
 
-    <a href="#product-section" class="welcome-button">
-      Jelajahi Produk ♡
-    </a>
-  </div>
+        <a href="#product-section" class="welcome-button">
+          Jelajahi Produk ♡
+        </a>
+      </div>
 
-  <div class="welcome-decoration">
-    <span class="welcome-sheep">🐑</span>
-    <span class="welcome-flower">🌷</span>
-    <span class="welcome-leaf">🌿</span>
-  </div>
+      <div class="welcome-decoration">
+        <span class="welcome-sheep">🐑</span>
+        <span class="welcome-flower">🌷</span>
+        <span class="welcome-leaf">🌿</span>
+      </div>
     </section>
 
+    <!-- KERANJANG -->
     <section id="cart-section" hidden>
       <h2>Keranjang Belanja 🛒</h2>
 
@@ -70,52 +80,56 @@
         Keranjang kamu masih kosong.
       </p>
 
-      <h3>Total: <span id="cart-total">Rp 0</span></h3>
+      <h3>
+        Total: <span id="cart-total">Rp 0</span>
+      </h3>
 
       <button id="checkout-button" type="button">
         Lanjut Checkout
       </button>
-      
-<form id="checkout-form" hidden>
 
-  <h3>Data Pemesan ♡</h3>
+      <!-- FORM CHECKOUT -->
+      <form id="checkout-form" hidden>
 
-  <label for="customer-name">Nama Pembeli</label>
-  <input
-    type="text"
-    id="customer-name"
-    placeholder="Masukkan nama kamu"
-    required
-  >
+        <h3>Data Pemesan ♡</h3>
 
-  <label for="customer-phone">Nomor WhatsApp</label>
-  <input
-    type="tel"
-    id="customer-phone"
-    placeholder="08xxxxxxxxxx"
-    required
-  >
+        <label for="customer-name">Nama Pembeli</label>
+        <input
+          type="text"
+          id="customer-name"
+          placeholder="Masukkan nama kamu"
+          required
+        >
 
-  <label for="customer-note">Catatan Pesanan</label>
-  <textarea
-    id="customer-note"
-    placeholder="Catatan tambahan (opsional)"
-    rows="3"
-  ></textarea>
+        <label for="customer-phone">Nomor WhatsApp</label>
+        <input
+          type="tel"
+          id="customer-phone"
+          placeholder="08xxxxxxxxxx"
+          required
+        >
 
-  <button type="submit" id="send-order">
-    Kirim Pesanan ke WhatsApp
-  </button>
+        <label for="customer-note">Catatan Pesanan</label>
+        <textarea
+          id="customer-note"
+          placeholder="Catatan tambahan (opsional)"
+          rows="3"
+        ></textarea>
 
-</form>
+        <button type="submit" id="send-order">
+          Kirim Pesanan ke WhatsApp
+        </button>
 
+      </form>
     </section>
 
-    <section>
+    <!-- KATEGORI -->
+    <section id="category-section">
       <h2>Kategori Produk</h2>
       <div id="categories"></div>
     </section>
 
+    <!-- PRODUK -->
     <section id="product-section">
       <h2>Produk Pilihan</h2>
 
@@ -128,10 +142,12 @@
 
   </main>
 
+  <!-- FOOTER -->
   <footer>
     <p>YupiStore ♡ 2027</p>
   </footer>
 
+  <!-- JAVASCRIPT -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
 
