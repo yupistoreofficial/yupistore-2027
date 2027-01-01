@@ -2024,6 +2024,59 @@ main > section > h2::after {
   margin-left: 3px !important;
 }
 
+/* ========================================
+   YUPISTORE — PENGUMUMAN TOKO
+======================================== */
+
+.store-announcement {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% - 40px);
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 16px 20px;
+  background: linear-gradient(
+    135deg,
+    #F8E5E9,
+    #FFF8ED
+  );
+  border: 1px solid #EBD5D8;
+  border-radius: 18px;
+  box-shadow: 0 5px 15px rgba(121, 82, 61, 0.07);
+}
+
+.store-announcement[hidden] {
+  display: none;
+}
+
+.announcement-icon {
+  flex-shrink: 0;
+  font-size: 25px;
+}
+
+#store-announcement-text {
+  margin: 0;
+  color: #79523D;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .store-announcement {
+    width: calc(100% - 28px);
+    margin: 14px auto;
+    padding: 13px 15px;
+    border-radius: 15px;
+  }
+
+  #store-announcement-text {
+    font-size: 13px;
+  }
+}
+
 
    
    
