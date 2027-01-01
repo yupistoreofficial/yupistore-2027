@@ -414,34 +414,7 @@ if (checkoutButton) {
 }
 
 // =====================================
-// KIRIM PESAN WHATSAPP
-// =====================================
-
-const checkoutForm =
-  document.getElementById("checkout-form");
-
-if (checkoutForm) {
-  checkoutForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    if (!isStoreOpen) {
-      alert("Maaf, YupiStore sedang tutup.");
-      return;
-    }
-
-    if (cart.length === 0) {
-      alert("Keranjang kamu masih kosong.");
-      return;
-    }
-
-    const name =
-      document.getElementById("customer-name").value.trim();
-
-    const phone =
-      document.getElementById("customer-phone").value.trim();
-
-// =====================================
-// CHECKOUT YUPISTORE — SIMPAN PESANAN
+// CHECKOUT YUPISTORE — FINAL
 // =====================================
 
 const checkoutForm =
@@ -451,7 +424,10 @@ if (checkoutForm) {
   checkoutForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    if (!isStoreOpen || cart.length === 0) return;
+    if (!isStoreOpen || cart.length === 0) {
+      alert("Toko tutup atau keranjang kosong.");
+      return;
+    }
 
     const name =
       document.getElementById("customer-name").value.trim();
@@ -467,14 +443,10 @@ if (checkoutForm) {
       return;
     }
 
-    const button = checkoutForm.querySelector(
-      '[type="submit"]'
-    );
+    const button = document.getElementById("send-order");
 
-    if (button) {
-      button.disabled = true;
-      button.textContent = "Menyimpan pesanan...";
-    }
+    button.disabled = true;
+    button.textContent = "Menyimpan pesanan...";
 
     try {
       const { data: orderId, error } = await db.rpc(
@@ -501,9 +473,7 @@ if (checkoutForm) {
         "\n\n*DETAIL PESANAN*\n";
 
       cart.forEach(item => {
-        const subtotal =
-          Number(item.price) * item.quantity;
-
+        const subtotal = Number(item.price) * item.quantity;
         total += subtotal;
 
         message +=
@@ -517,13 +487,11 @@ if (checkoutForm) {
         "\nCatatan: " + (note || "-") +
         "\n\nTerima kasih telah berbelanja di YupiStore ♡";
 
-      const adminNumber =
-        ADMIN_WHATSAPP.replace(/\D/g, "");
+      const adminNumber = ADMIN_WHATSAPP.replace(/\D/g, "");
 
-      const internationalNumber =
-        adminNumber.startsWith("0")
-          ? "62" + adminNumber.slice(1)
-          : adminNumber;
+      const internationalNumber = adminNumber.startsWith("0")
+        ? "62" + adminNumber.slice(1)
+        : adminNumber;
 
       cart = [];
       renderCart();
@@ -536,12 +504,10 @@ if (checkoutForm) {
 
     } catch (error) {
       console.error("Checkout gagal:", error);
-      alert("Pesanan gagal disimpan: " + error.message);
+      alert("Checkout gagal: " + error.message);
     } finally {
-      if (button) {
-        button.disabled = false;
-        button.textContent = "Kirim Pesanan";
-      }
+      button.disabled = false;
+      button.textContent = "Kirim Pesanan ke WhatsApp";
     }
   });
 }
