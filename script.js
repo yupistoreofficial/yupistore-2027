@@ -478,3 +478,42 @@ async function startYupiStore() {
 }
 
 startYupiStore();
+
+// ========================================
+// PENGUMUMAN TOKO YUPISTORE 2027
+// ========================================
+
+async function loadStoreAnnouncement() {
+  const announcementSection =
+    document.getElementById("store-announcement");
+
+  const announcementText =
+    document.getElementById("store-announcement-text");
+
+  if (!announcementSection || !announcementText) return;
+
+  const { data, error } = await db
+    .from("store_settings")
+    .select("announcement")
+    .eq("id", 1)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Gagal memuat pengumuman:", error.message);
+    announcementSection.hidden = true;
+    return;
+  }
+
+  const announcement = data?.announcement?.trim();
+
+  if (!announcement) {
+    announcementSection.hidden = true;
+    return;
+  }
+
+  announcementText.textContent = announcement;
+  announcementSection.hidden = false;
+}
+
+// MUAT PENGUMUMAN SAAT HALAMAN DIBUKA
+loadStoreAnnouncement();
