@@ -441,6 +441,63 @@ document.getElementById("checkout-button").onclick = () => {
 
     const name = document.getElementById("customer-name").value.trim();
     const phone = document.getElementById("customer-phone").value.trim();
+
+// =====================================
+// BUKA DAN TUTUP KERANJANG
+// =====================================
+
+document.getElementById("cart-toggle").onclick = () => {
+  const section = document.getElementById("cart-section");
+
+  if (section) {
+    section.hidden = !section.hidden;
+  }
+};
+
+// =====================================
+// CHECKOUT
+// =====================================
+
+document.getElementById("checkout-button").onclick = () => {
+  if (!isStoreOpen) {
+    alert("Maaf, YupiStore sedang tutup.");
+    return;
+  }
+
+  if (cart.length === 0) {
+    alert("Keranjang kamu masih kosong.");
+    return;
+  }
+
+  const form = document.getElementById("checkout-form");
+
+  if (form) {
+    form.hidden = false;
+    form.scrollIntoView({ behavior: "smooth" });
+  }
+};
+
+// =====================================
+// KIRIM PESAN WHATSAPP
+// =====================================
+
+document.getElementById("checkout-form").addEventListener(
+  "submit",
+  function(event) {
+    event.preventDefault();
+
+    if (!isStoreOpen) {
+      alert("Maaf, YupiStore sedang tutup. Pesanan belum bisa dikirim.");
+      return;
+    }
+
+    if (cart.length === 0) {
+      alert("Keranjang kamu masih kosong.");
+      return;
+    }
+
+    const name = document.getElementById("customer-name").value.trim();
+    const phone = document.getElementById("customer-phone").value.trim();
     const note = document.getElementById("customer-note").value.trim();
 
     if (!name || !phone) {
@@ -491,6 +548,7 @@ document.getElementById("checkout-button").onclick = () => {
     window.location.href = whatsappURL;
   }
 );
+
 
 
 // ========================================
