@@ -108,7 +108,7 @@ async function loadProducts() {
   const { data, error } = await db
     .from("products")
     .select(
-      "id, category_id, name, description, subcategory, server, price, stock, image_url, is_active, label"
+      "id, category_id, name, description, server, price, stock, image_url, is_active, label"
     )
     .eq("is_active", true);
 
@@ -116,15 +116,13 @@ async function loadProducts() {
     if (message) {
       message.textContent = "Produk gagal dimuat: " + error.message;
     }
-
-    console.error("Error produk:", error);
+    console.error(error);
     return;
   }
 
   allProducts = data || [];
   renderProducts();
 }
-
 // =====================================
 // MENAMPILKAN PRODUK
 // =====================================
