@@ -524,6 +524,7 @@ async function verifyAdmin() {
 
   await loadCategories();
   await loadProducts();
+  await loadOrders();
 
   return true;
 }
@@ -610,3 +611,55 @@ async function checkSession() {
 }
 
 checkSession();
+
+// ========================================
+// MANAJEMEN PESANAN YUPISTORE
+// ========================================
+
+async function loadOrders() {
+  const orderList = document.getElementById("order-list");
+
+  orderList.textContent = "Memuat pesanan...";
+
+  const { data, error } = await db
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    orderList.textContent =
+      "Gagal memuat pesanan: " + error.message;
+    return;
+  }
+
+  orderList.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    orderList.textContent = "Belum ada pesanan masuk ♡";
+    return;
+  }
+
+  data.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "admin-product-card";
+
+    const date = new Date(order.created_at)
+      .toLocaleString("id-ID");
+
+    card.innerHTML = `
+      <h3>Pesanan #${order.order_number}</h3>
+      <p>Nama: ${order.customer_name}</p>
+      <p>WhatsApp: ${order.customer_whatsapp}</p>
+      <p>Total: Rp ${Number(order.total).toLocaleString("id-ID")}</p>
+      <p>Status: ${order.status}</p>
+      <p>Tanggal: ${date}</p>
+    `;
+
+    orderList.appendChild(card);
+  });
+}
+
+// Tombol refresh pesanan
+document
+  .getElementById("refresh-orders")
+  .addEventListener("click", loadOrders);
