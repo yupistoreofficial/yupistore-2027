@@ -247,6 +247,12 @@ container.appendChild(card);
 // =====================================
 
 function addToCart(productId) {
+
+  if (!isStoreOpen) {
+    alert("Maaf, YupiStore sedang tutup.");
+    return;
+  }
+
   const product = allProducts.find(
     item => item.id === productId
   );
