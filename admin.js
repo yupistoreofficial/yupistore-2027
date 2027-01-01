@@ -1034,7 +1034,7 @@ document
   .getElementById("refresh-stock")
   .addEventListener("click", loadStock);
 
-    // ========================================
+// ========================================
 // PENGATURAN TOKO YUPISTORE
 // ========================================
 
@@ -1107,4 +1107,14 @@ async function saveStoreSettings() {
 document
   .getElementById("save-store-settings")
   .addEventListener("click", saveStoreSettings);
+
+    // ========================================
+// INISIALISASI ADMIN YUPISTORE 2027
+// ========================================
+
+// Login tetap dinonaktifkan selama pengembangan.
+// checkSession();
+
+// Pemanggilan fungsi akan diaktifkan
+// setelah sistem autentikasi siap.
 
