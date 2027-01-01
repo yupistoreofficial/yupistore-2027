@@ -2077,6 +2077,31 @@ main > section > h2::after {
   }
 }
 
+/* STATUS TOKO YUPISTORE */
+
+.store-status-banner {
+  width: calc(100% - 40px);
+  max-width: 1100px;
+  margin: 14px auto;
+  padding: 13px 18px;
+  text-align: center;
+  border-radius: 16px;
+  background: #EAF0E5;
+  border: 1px solid #C8D8BE;
+  color: #58734E;
+  font-weight: 900;
+}
+
+.store-status-banner[hidden] {
+  display: none;
+}
+
+.store-status-banner.is-closed {
+  background: #F8E5E9;
+  border-color: #E8C4CE;
+  color: #B45F78;
+}
+
 
    
    
