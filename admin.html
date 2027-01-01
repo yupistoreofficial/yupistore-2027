@@ -14,30 +14,28 @@
   <p>Manage your little shop</p>
 </header>
 
-<section id="admin-login">
+<!-- LOGIN DINONAKTIFKAN SEMENTARA -->
+<section id="admin-login" hidden>
   <h2>Admin Login ♡</h2>
-  <p>Welcome back to YupiStore!</p>
-
   <form id="login-form">
     <label for="admin-email">Email Admin</label>
-    <input type="email" id="admin-email"
-      placeholder="Masukkan email admin" required>
+    <input type="email" id="admin-email">
 
     <label for="admin-password">Password</label>
-    <input type="password" id="admin-password"
-      placeholder="Masukkan password admin" required>
+    <input type="password" id="admin-password">
 
     <button type="submit" id="login-button">Login</button>
   </form>
   <p id="login-message"></p>
 </section>
 
-<main id="admin-dashboard" hidden>
+<!-- DASHBOARD PENGEMBANGAN -->
+<main id="admin-dashboard">
 
   <section class="welcome">
-    <h2>Welcome, Admin!</h2>
+    <h2>Welcome, Admin! ♡</h2>
     <p>Kelola toko YupiStore dengan mudah.</p>
-    <button id="logout-button" type="button">Logout</button>
+    <p>Mode Pengembangan Aktif</p>
   </section>
 
   <section id="admin-menu">
@@ -56,53 +54,46 @@
 
     <h3>♡ Tambah Produk Baru</h3>
 
-    
-<form id="add-product-form">
+    <form id="add-product-form">
+      <label for="new-name">Nama Produk</label>
+      <input type="text" id="new-name" required>
 
-  <label for="new-name">Nama Produk</label>
-  <input type="text" id="new-name" required>
+      <label for="new-category">Kategori</label>
+      <select id="new-category" required>
+        <option value="">Pilih kategori</option>
+      </select>
 
-  <label for="new-category">Kategori</label>
-  <select id="new-category" required>
-    <option value="">Pilih kategori</option>
-  </select>
+      <label for="new-description">Deskripsi</label>
+      <textarea id="new-description"></textarea>
 
-  <label for="new-description">Deskripsi</label>
-  <textarea id="new-description"></textarea>
+      <label for="new-image">Foto Produk</label>
+      <input type="file" id="new-image"
+        accept="image/jpeg,image/png,image/webp,image/gif">
 
-  <label for="new-image">Foto Produk</label>
-  <input
-    type="file"
-    id="new-image"
-    accept="image/jpeg,image/png,image/webp,image/gif"
-  >
+      <label for="new-server">Server</label>
+      <input type="text" id="new-server">
 
-  <label for="new-server">Server</label>
-  <input type="text" id="new-server">
+      <label for="new-price">Harga</label>
+      <input type="number" id="new-price" min="0" required>
 
-  <label for="new-price">Harga</label>
-  <input type="number" id="new-price" min="0" required>
+      <label for="new-stock">Stok</label>
+      <input type="number" id="new-stock" min="0" required>
 
-  <label for="new-stock">Stok</label>
-  <input type="number" id="new-stock" min="0" required>
+      <label for="new-label">Label Produk</label>
+      <select id="new-label" name="label">
+        <option value="">Tanpa Label</option>
+        <option value="TERLARIS">TERLARIS</option>
+        <option value="FAVORIT">FAVORIT</option>
+        <option value="PRODUK BARU">PRODUK BARU</option>
+        <option value="PROMO">PROMO</option>
+        <option value="STOK TERBATAS">STOK TERBATAS</option>
+        <option value="REKOMENDASI">REKOMENDASI</option>
+      </select>
 
-  <label for="new-label">Label Produk</label>
-  <select id="new-label" name="label">
-    <option value="">Tanpa Label</option>
-    <option value="TERLARIS">TERLARIS</option>
-    <option value="FAVORIT">FAVORIT</option>
-    <option value="PRODUK BARU">PRODUK BARU</option>
-    <option value="PROMO">PROMO</option>
-    <option value="STOK TERBATAS">STOK TERBATAS</option>
-    <option value="REKOMENDASI">REKOMENDASI</option>
-  </select>
-
-  <button type="submit" id="save-product-button">
-    Simpan Produk ♡
-  </button>
-
-</form>
-
+      <button type="submit" id="save-product-button">
+        Simpan Produk ♡
+      </button>
+    </form>
 
     <p id="add-product-message"></p>
 
@@ -110,69 +101,54 @@
     <div id="product-list">Memuat produk...</div>
   </section>
 
-
-<section id="orders">
-  <h2>Daftar Pesanan ♡</h2>
-  <p>Kelola pesanan pelanggan YupiStore.</p>
-
-  <button type="button" id="refresh-orders">
-    Muat Ulang Pesanan
-  </button>
-
-  <div id="order-list">
-    Memuat pesanan...
-  </div>
-</section>
-
+  <section id="orders">
+    <h2>Daftar Pesanan ♡</h2>
+    <p>Kelola pesanan pelanggan YupiStore.</p>
+    <button type="button" id="refresh-orders">
+      Muat Ulang Pesanan
+    </button>
+    <div id="order-list">Memuat pesanan...</div>
+  </section>
 
   <section id="stock">
-  <h2>Manajemen Stok ♡</h2>
-  <p>Pantau persediaan produk YupiStore.</p>
-
-  <button type="button" id="refresh-stock">
-    Muat Ulang Stok
-  </button>
-
-  <div id="stock-list">
-    Memuat data stok...
-  </div>
+    <h2>Manajemen Stok ♡</h2>
+    <p>Pantau persediaan produk YupiStore.</p>
+    <button type="button" id="refresh-stock">
+      Muat Ulang Stok
+    </button>
+    <div id="stock-list">Memuat data stok...</div>
   </section>
 
   <section id="settings">
-  <h2>Pengaturan Toko ♡</h2>
-  <p>Atur status dan informasi YupiStore.</p>
+    <h2>Pengaturan Toko ♡</h2>
+    <p>Atur status dan informasi YupiStore.</p>
 
-  <div class="settings-card">
-    <label for="store-name">Nama Toko</label>
-    <input
-      type="text"
-      id="store-name"
-      placeholder="YupiStore"
-    >
+    <div class="settings-card">
+      <label for="store-name">Nama Toko</label>
+      <input type="text" id="store-name"
+        placeholder="YupiStore">
 
-    <label for="store-status">Status Toko</label>
-    <select id="store-status">
-      <option value="true">OPEN — Toko Buka</option>
-      <option value="false">CLOSED — Toko Tutup</option>
-    </select>
+      <label for="store-status">Status Toko</label>
+      <select id="store-status">
+        <option value="true">OPEN — Toko Buka</option>
+        <option value="false">CLOSED — Toko Tutup</option>
+      </select>
 
-    <label for="store-announcement">Pengumuman Toko</label>
-    <textarea
-      id="store-announcement"
-      placeholder="Tulis pengumuman untuk pelanggan..."
-    ></textarea>
+      <label for="store-announcement">Pengumuman Toko</label>
+      <textarea id="store-announcement"
+        placeholder="Tulis pengumuman untuk pelanggan..."></textarea>
 
-    <button type="button" id="save-store-settings">
-      Simpan Pengaturan ♡
-    </button>
+      <button type="button" id="save-store-settings">
+        Simpan Pengaturan ♡
+      </button>
 
-    <p id="store-settings-message"></p>
-  </div>
+      <p id="store-settings-message"></p>
+    </div>
   </section>
 
 </main>
 
-<footer hidden>
+<footer>
   <p>YupiStore 2027 • Shop • Enjoy • Be Happy ♡</p>
 </footer>
 
