@@ -235,115 +235,124 @@ addProductForm.addEventListener("submit", async function(event) {
 // ========================================
 
 async function editProduct(product) {
-  const name = prompt("Nama produk:", product.name);
-  if (name === null) return;
+  const { data: categories, error } = await db
+    .from("categories")
+    .select("id, name")
+    .order("sort_order");
 
-  const form = document.createElement("form");
-  form.style.padding = "15px";
+  if (error) {
+    alert("Gagal memuat kategori: " + error.message);
+    return;
+  }
 
-  const title = document.createElement("h3");
-  title.textContent = "Pilih Kategori Produk";
+  const overlay = document.createElement("div");
+  overlay.style.cssText = `
+    position: fixed;
+    inset: 0;
+    background: rgba(50,35,35,.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 9999;
+  `;
 
-  const select = document.createElement("select");
-  select.style.padding = "12px";
-  select.style.width = "100%";
+  const panel = document.createElement("form");
+  panel.style.cssText = `
+    background: #FFF8ED;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+    border-radius: 20px;
+    color: #79523D;
+  `;
 
-  categories.forEach(category => {
-    const option = document.createElement("option");
-    option.value = category.id;
-    option.textContent = category.name;
+  panel.innerHTML = `
+    <h2>Edit Produk ♡</h2>
 
-    if (String(category.id) === String(product.category_id)) {
-      option.selected = true;
-    }
+    <label>Nama Produk</label>
+    <input name="name" value="${escapeHtml(product.name || "")}" required>
 
-    select.appendChild(option);
+    <label>Kategori</label>
+    <select name="category_id" required>
+      ${categories.map(c => `
+        <option value="${c.id}" ${String(c.id) === String(product.category_id) ? "selected" : ""}>
+          ${escapeHtml(c.name)}
+        </option>
+      `).join("")}
+    </select>
+
+    <label>Deskripsi</label>
+    <input name="description" value="${escapeHtml(product.description || "")}">
+
+    <label>Server</label>
+    <input name="server" value="${escapeHtml(product.server || "")}">
+
+    <label>Harga</label>
+    <input name="price" type="number" min="0" value="${product.price ?? 0}" required>
+
+    <label>Stok</label>
+    <input name="stock" type="number" min="0" value="${product.stock ?? 0}" required>
+
+    <label>Label</label>
+    <input name="label" value="${escapeHtml(product.label || "")}">
+
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button type="submit">Simpan ♡</button>
+      <button type="button" data-cancel>Batal</button>
+    </div>
+  `;
+
+  panel.querySelectorAll("input, select").forEach(el => {
+    el.style.cssText = `
+      display:block;
+      width:100%;
+      box-sizing:border-box;
+      padding:11px;
+      margin:6px 0 13px;
+      border:1px solid #EAD5D9;
+      border-radius:10px;
+      background:white;
+    `;
   });
 
-  form.append(title, select);
+  overlay.appendChild(panel);
+  document.body.appendChild(overlay);
 
-  const choice = confirm(
-    "Kategori saat ini: " +
-    (categories.find(c => String(c.id) === String(product.category_id))?.name || "Tidak diketahui") +
-    "\n\nTekan OK untuk memilih kategori baru."
-  );
+  panel.querySelector("[data-cancel]").onclick = () => overlay.remove();
 
-  if (!choice) return;
+  panel.onsubmit = async (event) => {
+    event.preventDefault();
 
-  const categoryNames = categories.map(
-    (category, index) => (index + 1) + ". " + category.name
-  ).join("\n");
+    const formData = new FormData(panel);
 
-  const categoryChoice = prompt(
-    "Pilih nomor kategori:\n" + categoryNames,
-    String(
-      categories.findIndex(
-        c => String(c.id) === String(product.category_id)
-      ) + 1
-    )
-  );
+    const updates = {
+      name: formData.get("name").trim(),
+      category_id: formData.get("category_id"),
+      description: formData.get("description").trim(),
+      server: formData.get("server").trim(),
+      price: Number(formData.get("price")),
+      stock: Number(formData.get("stock")),
+      label: formData.get("label").trim()
+    };
 
-  if (categoryChoice === null) return;
+    const { error } = await db
+      .from("products")
+      .update(updates)
+      .eq("id", product.id);
 
-  const categoryIndex = Number(categoryChoice) - 1;
-  const selectedCategory = categories[categoryIndex];
-
-  if (!selectedCategory) {
-    alert("Pilihan kategori tidak valid.");
-    return;
-  }
-
-  const description = prompt(
-    "Deskripsi produk:",
-    product.description || ""
-  );
-  if (description === null) return;
-
-  const server = prompt("Server:", product.server || "");
-  if (server === null) return;
-
-  const price = prompt("Harga:", product.price);
-  if (price === null) return;
-
-  const stock = prompt("Stok:", product.stock);
-  if (stock === null) return;
-
-  const label = prompt("Label:", product.label || "");
-  if (label === null) return;
-
-  if (
-    !name.trim() ||
-    !Number.isFinite(Number(price)) ||
-    !Number.isFinite(Number(stock)) ||
-    Number(price) < 0 ||
-    Number(stock) < 0
-  ) {
-    alert("Periksa kembali nama, harga, dan stok.");
-    return;
-  }
-
-  let imageUrl = product.image_url || null;
-
-  if (confirm("Apakah ingin mengganti foto produk?")) {
-    const fileInput = document.createElement("input");
-    fileInput.type = "file";
-    fileInput.accept = "image/*";
-
-    const file = await new Promise(resolve => {
-      fileInput.onchange = () =>
-        resolve(fileInput.files[0] || null);
-      fileInput.click();
-    });
-
-    if (file) {
-      try {
-        imageUrl = await uploadProductImage(file);
-      } catch (error) {
-        alert("Upload foto gagal: " + error.message);
-        return;
-      }
+    if (error) {
+      alert("Gagal menyimpan: " + error.message);
+      return;
     }
-  }
+
+    overlay.remove();
+    await loadProducts();
+    alert("Produk berhasil diperbarui ♡");
+  };
+}
 
   const { error } = await db
     .from("products")
