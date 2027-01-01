@@ -3,7 +3,6 @@
 // YUPISTORE 2027 — ADMIN PREMIUM FINAL
 // ========================================
 
-// SUPABASE
 const SUPABASE_URL =
   "https://uzwnihsvmyfcymcjdbtd.supabase.co";
 
@@ -31,6 +30,15 @@ const addProductMessage = document.getElementById("add-product-message");
 
 let categories = [];
 let products = [];
+
+const PRODUCT_LABELS = [
+  "TERLARIS",
+  "FAVORIT",
+  "PRODUK BARU",
+  "PROMO",
+  "STOK TERBATAS",
+  "REKOMENDASI"
+];
 
 // ========================================
 // FORMAT HARGA
@@ -94,10 +102,8 @@ async function loadCategories() {
 
   categories.forEach(category => {
     const option = document.createElement("option");
-
     option.value = category.id;
     option.textContent = category.name;
-
     categorySelect.appendChild(option);
   });
 }
@@ -117,12 +123,10 @@ async function loadProducts() {
   if (error) {
     productList.textContent =
       "Gagal memuat produk: " + error.message;
-
     return;
   }
 
   products = data || [];
-
   renderProducts();
 }
 
@@ -144,13 +148,11 @@ function renderProducts() {
 
     if (product.image_url) {
       const image = document.createElement("img");
-
       image.src = product.image_url;
       image.alt = product.name;
       image.style.width = "100px";
       image.style.height = "100px";
       image.style.objectFit = "cover";
-
       card.appendChild(image);
     }
 
@@ -230,6 +232,10 @@ addProductForm.addEventListener("submit", async function(event) {
       throw new Error("Nama dan kategori wajib diisi.");
     }
 
+    if (label && !PRODUCT_LABELS.includes(label)) {
+      throw new Error("Pilihan label tidak valid.");
+    }
+
     let imageUrl = null;
 
     if (imageFile) {
@@ -246,7 +252,7 @@ addProductForm.addEventListener("submit", async function(event) {
         server,
         price,
         stock,
-        label,
+        label: label || null,
         is_active: true
       });
 
@@ -256,7 +262,6 @@ addProductForm.addEventListener("submit", async function(event) {
       "Produk berhasil ditambahkan! ♡";
 
     addProductForm.reset();
-
     await loadProducts();
 
   } catch (error) {
@@ -270,7 +275,7 @@ addProductForm.addEventListener("submit", async function(event) {
 });
 
 // ========================================
-// EDIT PRODUK — PREMIUM FINAL
+// EDIT PRODUK
 // ========================================
 
 async function editProduct(product) {
@@ -332,8 +337,16 @@ async function editProduct(product) {
     <label>Stok</label>
     <input name="stock" type="number" min="0" required>
 
-    <label>Label</label>
-    <input name="label">
+    <label>Label Produk</label>
+    <select name="label">
+      <option value="">Tanpa Label</option>
+      <option value="TERLARIS">TERLARIS</option>
+      <option value="FAVORIT">FAVORIT</option>
+      <option value="PRODUK BARU">PRODUK BARU</option>
+      <option value="PROMO">PROMO</option>
+      <option value="STOK TERBATAS">STOK TERBATAS</option>
+      <option value="REKOMENDASI">REKOMENDASI</option>
+    </select>
 
     <label>Foto Produk</label>
     <input
@@ -373,19 +386,15 @@ async function editProduct(product) {
     `;
   });
 
-  // ISI DROPDOWN KATEGORI
   const editCategorySelect = panel.elements.category_id;
 
   categoryData.forEach(category => {
     const option = document.createElement("option");
-
     option.value = category.id;
     option.textContent = category.name;
-
     editCategorySelect.appendChild(option);
   });
 
-  // ISI DATA PRODUK
   panel.elements.name.value = product.name || "";
   editCategorySelect.value = String(product.category_id);
   panel.elements.description.value = product.description || "";
@@ -401,19 +410,16 @@ async function editProduct(product) {
   const imageStatus = panel.querySelector("#edit-image-status");
   const saveButton = panel.querySelector("#edit-save-button");
 
-  // PILIH FOTO BARU
   imageInput.onchange = () => {
     imageStatus.textContent = imageInput.files[0]
       ? "Foto baru dipilih: " + imageInput.files[0].name
       : "Foto lama tetap digunakan.";
   };
 
-  // TOMBOL BATAL
   panel.querySelector("#edit-cancel-button").onclick = () => {
     overlay.remove();
   };
 
-  // SIMPAN PERUBAHAN
   panel.onsubmit = async event => {
     event.preventDefault();
 
@@ -422,13 +428,17 @@ async function editProduct(product) {
 
     try {
       const imageFile = imageInput.files[0];
-
       let imageUrl = product.image_url || null;
 
       if (imageFile) {
         imageStatus.textContent = "Mengunggah foto... ♡";
-
         imageUrl = await uploadProductImage(imageFile);
+      }
+
+      const selectedLabel = panel.elements.label.value;
+
+      if (selectedLabel && !PRODUCT_LABELS.includes(selectedLabel)) {
+        throw new Error("Pilihan label tidak valid.");
       }
 
       const updates = {
@@ -438,7 +448,7 @@ async function editProduct(product) {
         server: panel.elements.server.value.trim(),
         price: Number(panel.elements.price.value),
         stock: Number(panel.elements.stock.value),
-        label: panel.elements.label.value.trim(),
+        label: selectedLabel || null,
         image_url: imageUrl
       };
 
@@ -457,7 +467,6 @@ async function editProduct(product) {
       }
 
       overlay.remove();
-
       await loadProducts();
 
       alert("Produk berhasil diperbarui! ♡");
@@ -476,9 +485,7 @@ async function editProduct(product) {
 // ========================================
 
 async function deleteProduct(product) {
-  if (!confirm('Hapus produk "' + product.name + '"?')) {
-    return;
-  }
+  if (!confirm('Hapus produk "' + product.name + '"?')) return;
 
   const { error } = await db
     .from("products")
@@ -491,7 +498,6 @@ async function deleteProduct(product) {
   }
 
   alert("Produk berhasil dihapus!");
-
   await loadProducts();
 }
 
@@ -580,9 +586,7 @@ document.getElementById("logout-button")
 
     dashboard.hidden = true;
     loginSection.hidden = false;
-
     loginForm.reset();
-
     loginMessage.textContent = "Berhasil logout.";
   });
 
