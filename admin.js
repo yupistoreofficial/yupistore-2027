@@ -1078,7 +1078,7 @@ async function verifyAdmin() {
     error: sessionError
   } = await db.auth.getSession();
 
-   if (sessionError) throw sessionError;
+  if (sessionError) throw sessionError;
   if (!session) return false;
 
   const { data, error } = await db.rpc("is_admin");
@@ -1092,8 +1092,11 @@ async function verifyAdmin() {
 
   loginSection.hidden = true;
   dashboard.hidden = false;
+  loginMessage.textContent = "";
 
-  await loadAdminData();
+  loadAdminData().catch(error => {
+    console.error("Gagal memuat dashboard:", error);
+  });
 
   return true;
 }
