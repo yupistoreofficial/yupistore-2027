@@ -241,6 +241,8 @@ if (!isStoreOpen) {
 
 card.appendChild(addButton);
 container.appendChild(card);
+  });
+}
 
 // =====================================
 // KERANJANG BELANJA
@@ -425,14 +427,17 @@ document.getElementById("checkout-button").onclick = () => {
 // =====================================
 
 document.getElementById("checkout-form").addEventListener(
-  "submit",
-  function(event) {
-    event.preventDefault();
+document.getElementById("checkout-button").onclick = () => {
 
-    if (cart.length === 0) {
-      alert("Keranjang kamu masih kosong.");
-      return;
-    }
+  if (!isStoreOpen) {
+    alert("Maaf, YupiStore sedang tutup.");
+    return;
+  }
+
+  if (cart.length === 0) {
+    alert("Keranjang kamu masih kosong.");
+    return;
+  }
 
     const name = document.getElementById("customer-name").value.trim();
     const phone = document.getElementById("customer-phone").value.trim();
@@ -487,20 +492,6 @@ document.getElementById("checkout-form").addEventListener(
   }
 );
 
-// =====================================
-// JALANKAN WEBSITE
-// =====================================
-
-async function startYupiStore() {
-  renderCart();
-
-  await Promise.all([
-    loadCategories(),
-    loadProducts()
-  ]);
-}
-
-startYupiStore();
 
 // ========================================
 // STATUS DAN PENGUMUMAN TOKO
@@ -557,5 +548,18 @@ async function loadStoreSettings() {
   updateCheckoutButton();
 }
 
-// MUAT PENGUMUMAN SAAT HALAMAN DIBUKA
-loadStoreAnnouncement();
+// =====================================
+// JALANKAN WEBSITE
+// =====================================
+
+async function startYupiStore() {
+  renderCart();
+
+  await Promise.all([
+    loadCategories(),
+    loadProducts(),
+    loadStoreSettings()
+  ]);
+}
+
+startYupiStore();
