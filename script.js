@@ -1,3 +1,4 @@
+alert("SCRIPT YUPISTORE AKTIF");
 
 // =====================================
 // YUPISTORE 2027 — WEBSITE FINAL
