@@ -1,6 +1,6 @@
 
 // =====================================
-// YUPISTORE 2027
+// YUPISTORE 2027 — WEBSITE FINAL
 // =====================================
 
 const SUPABASE_URL =
@@ -21,6 +21,7 @@ const db = window.supabase.createClient(
 let selectedCategory = "all";
 let allProducts = [];
 let cart = [];
+let isStoreOpen = false;
 
 const ADMIN_WHATSAPP = "085188166197";
 
@@ -38,7 +39,6 @@ function formatPrice(price) {
 
 async function loadCategories() {
   const container = document.getElementById("categories");
-
   if (!container) return;
 
   container.textContent = "Memuat kategori...";
@@ -97,15 +97,13 @@ function updateCategoryButtons(container, activeButton) {
 }
 
 // =====================================
-// MEMUAT PRODUK DARI SUPABASE
+// MEMUAT PRODUK
 // =====================================
 
 async function loadProducts() {
   const message = document.getElementById("product-message");
 
-  if (message) {
-    message.textContent = "Memuat produk...";
-  }
+  if (message) message.textContent = "Memuat produk...";
 
   const { data, error } = await db
     .from("products")
@@ -124,7 +122,6 @@ async function loadProducts() {
   }
 
   allProducts = data || [];
-
   renderProducts();
 }
 
@@ -159,7 +156,6 @@ function renderProducts() {
     const card = document.createElement("div");
     card.className = "product-card";
 
-    // LABEL PRODUK
     if (product.label) {
       const badge = document.createElement("span");
       badge.className = "product-label";
@@ -167,7 +163,6 @@ function renderProducts() {
       card.appendChild(badge);
     }
 
-    // GAMBAR PRODUK
     if (product.image_url) {
       const img = document.createElement("img");
       img.src = product.image_url;
@@ -176,37 +171,30 @@ function renderProducts() {
       card.appendChild(img);
     }
 
-    // NAMA PRODUK
     const name = document.createElement("h3");
     name.textContent = product.name;
     card.appendChild(name);
 
-    // DESKRIPSI
     if (product.description) {
       const description = document.createElement("p");
       description.textContent = product.description;
       card.appendChild(description);
     }
 
-    // SUBKATEGORI DAN SERVER
     if (product.subcategory || product.server) {
       const detail = document.createElement("p");
-
       detail.textContent = [
         product.subcategory,
         product.server
       ].filter(Boolean).join(" • ");
-
       card.appendChild(detail);
     }
 
-    // HARGA
     const price = document.createElement("p");
     price.className = "price";
     price.textContent = formatPrice(product.price);
     card.appendChild(price);
 
-    // STOK
     const stock = document.createElement("p");
     stock.className = "product-stock";
 
@@ -221,26 +209,22 @@ function renderProducts() {
 
     card.appendChild(stock);
 
-    // TOMBOL KERANJANG
-const addButton = document.createElement("button");
-addButton.className = "add-to-cart";
+    const addButton = document.createElement("button");
+    addButton.className = "add-to-cart";
 
-if (!isStoreOpen) {
-  addButton.textContent = "Toko Sedang Tutup";
-  addButton.disabled = true;
-} else if (isOutOfStock) {
-  addButton.textContent = "Stok Habis";
-  addButton.disabled = true;
-} else {
-  addButton.textContent = "Tambah ke Keranjang";
+    if (!isStoreOpen) {
+      addButton.textContent = "Toko Sedang Tutup";
+      addButton.disabled = true;
+    } else if (isOutOfStock) {
+      addButton.textContent = "Stok Habis";
+      addButton.disabled = true;
+    } else {
+      addButton.textContent = "Tambah ke Keranjang";
+      addButton.onclick = () => addToCart(product.id);
+    }
 
-  addButton.onclick = () => {
-    addToCart(product.id);
-  };
-}
-
-card.appendChild(addButton);
-container.appendChild(card);
+    card.appendChild(addButton);
+    container.appendChild(card);
   });
 }
 
@@ -249,7 +233,6 @@ container.appendChild(card);
 // =====================================
 
 function addToCart(productId) {
-
   if (!isStoreOpen) {
     alert("Maaf, YupiStore sedang tutup.");
     return;
@@ -345,14 +328,11 @@ function renderCart() {
   count.textContent = totalItems;
   totalElement.textContent = formatPrice(total);
 
-  if (empty) {
-    empty.hidden = cart.length > 0;
-  }
+  if (empty) empty.hidden = cart.length > 0;
 }
 
 function changeQuantity(productId, amount) {
   const item = cart.find(product => product.id === productId);
-
   if (!item) return;
 
   const newQuantity = item.quantity + amount;
@@ -376,17 +356,15 @@ function removeFromCart(productId) {
   renderCart();
 }
 
-// ========================================
+// =====================================
 // STATUS TOMBOL CHECKOUT
-// ========================================
+// =====================================
 
 function updateCheckoutButton() {
   const button = document.getElementById("checkout-button");
-
   if (!button) return;
 
   button.disabled = !isStoreOpen;
-
   button.textContent = isStoreOpen
     ? "Lanjut Checkout"
     : "Toko Sedang Tutup";
@@ -396,98 +374,29 @@ function updateCheckoutButton() {
 // BUKA DAN TUTUP KERANJANG
 // =====================================
 
-document.getElementById("cart-toggle").onclick = () => {
-  const section = document.getElementById("cart-section");
+const cartToggle = document.getElementById("cart-toggle");
 
-  if (section) {
-    section.hidden = !section.hidden;
-  }
-};
+if (cartToggle) {
+  cartToggle.onclick = () => {
+    const section = document.getElementById("cart-section");
 
-// =====================================
-// CHECKOUT
-// =====================================
-
-document.getElementById("checkout-button").onclick = () => {
-  if (cart.length === 0) {
-    alert("Keranjang kamu masih kosong.");
-    return;
-  }
-
-  const form = document.getElementById("checkout-form");
-
-  if (form) {
-    form.hidden = false;
-    form.scrollIntoView({ behavior: "smooth" });
-  }
-};
-
-// =====================================
-// KIRIM PESAN WHATSAPP
-// =====================================
-
-document.getElementById("checkout-form").addEventListener(
-document.getElementById("checkout-button").onclick = () => {
-
-  if (!isStoreOpen) {
-    alert("Maaf, YupiStore sedang tutup.");
-    return;
-  }
-
-  if (cart.length === 0) {
-    alert("Keranjang kamu masih kosong.");
-    return;
-  }
-
-    const name = document.getElementById("customer-name").value.trim();
-    const phone = document.getElementById("customer-phone").value.trim();
-
-// =====================================
-// BUKA DAN TUTUP KERANJANG
-// =====================================
-
-document.getElementById("cart-toggle").onclick = () => {
-  const section = document.getElementById("cart-section");
-
-  if (section) {
-    section.hidden = !section.hidden;
-  }
-};
+    if (section) {
+      section.hidden = !section.hidden;
+    }
+  };
+}
 
 // =====================================
 // CHECKOUT
 // =====================================
 
-document.getElementById("checkout-button").onclick = () => {
-  if (!isStoreOpen) {
-    alert("Maaf, YupiStore sedang tutup.");
-    return;
-  }
+const checkoutButton =
+  document.getElementById("checkout-button");
 
-  if (cart.length === 0) {
-    alert("Keranjang kamu masih kosong.");
-    return;
-  }
-
-  const form = document.getElementById("checkout-form");
-
-  if (form) {
-    form.hidden = false;
-    form.scrollIntoView({ behavior: "smooth" });
-  }
-};
-
-// =====================================
-// KIRIM PESAN WHATSAPP
-// =====================================
-
-document.getElementById("checkout-form").addEventListener(
-  "submit",
-  function(event) {
-    event.preventDefault();
-
+if (checkoutButton) {
+  checkoutButton.onclick = () => {
     if (!isStoreOpen) {
-      alert("Maaf, YupiStore sedang tutup. Pesanan belum bisa dikirim.");
+      alert("Maaf, YupiStore sedang tutup.");
       return;
     }
 
@@ -496,9 +405,44 @@ document.getElementById("checkout-form").addEventListener(
       return;
     }
 
-    const name = document.getElementById("customer-name").value.trim();
-    const phone = document.getElementById("customer-phone").value.trim();
-    const note = document.getElementById("customer-note").value.trim();
+    const form = document.getElementById("checkout-form");
+
+    if (form) {
+      form.hidden = false;
+      form.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+}
+
+// =====================================
+// KIRIM PESAN WHATSAPP
+// =====================================
+
+const checkoutForm =
+  document.getElementById("checkout-form");
+
+if (checkoutForm) {
+  checkoutForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!isStoreOpen) {
+      alert("Maaf, YupiStore sedang tutup.");
+      return;
+    }
+
+    if (cart.length === 0) {
+      alert("Keranjang kamu masih kosong.");
+      return;
+    }
+
+    const name =
+      document.getElementById("customer-name").value.trim();
+
+    const phone =
+      document.getElementById("customer-phone").value.trim();
+
+    const note =
+      document.getElementById("customer-note").value.trim();
 
     if (!name || !phone) {
       alert("Nama dan nomor WhatsApp wajib diisi.");
@@ -546,16 +490,12 @@ document.getElementById("checkout-form").addEventListener(
       encodeURIComponent(message);
 
     window.location.href = whatsappURL;
-  }
-);
+  });
+}
 
-
-
-// ========================================
+// =====================================
 // STATUS DAN PENGUMUMAN TOKO
-// ========================================
-
-let isStoreOpen = false;
+// =====================================
 
 async function loadStoreSettings() {
   const announcementSection =
@@ -584,9 +524,8 @@ async function loadStoreSettings() {
   }
 
   if (announcementSection && announcementText) {
-    const announcement = data?.announcement?.trim();
-
-    announcementText.textContent = announcement || "";
+    const announcement = data?.announcement?.trim() || "";
+    announcementText.textContent = announcement;
     announcementSection.hidden = !announcement;
   }
 
@@ -594,10 +533,12 @@ async function loadStoreSettings() {
     statusBanner.hidden = false;
 
     if (isStoreOpen) {
-      statusText.textContent = "♡ YUPISTORE SEDANG BUKA — SELAMAT BERBELANJA! ♡";
+      statusText.textContent =
+        "♡ YUPISTORE SEDANG BUKA — SELAMAT BERBELANJA! ♡";
       statusBanner.classList.remove("is-closed");
     } else {
-      statusText.textContent = "♡ YUPISTORE SEDANG TUTUP — PEMESANAN BELUM TERSEDIA ♡";
+      statusText.textContent =
+        "♡ YUPISTORE SEDANG TUTUP — PEMESANAN BELUM TERSEDIA ♡";
       statusBanner.classList.add("is-closed");
     }
   }
