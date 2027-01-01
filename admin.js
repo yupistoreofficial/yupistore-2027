@@ -863,3 +863,100 @@ document
 document
   .getElementById("refresh-orders")
   .addEventListener("click", loadOrders);
+
+    
+// ========================================
+// MANAJEMEN STOK YUPISTORE 2027
+// ========================================
+
+async function loadStock() {
+  const stockList = document.getElementById("stock-list");
+
+  stockList.textContent = "Memuat data stok...";
+
+  const { data, error } = await db
+    .from("products")
+    .select("id, name, stock")
+    .order("name", { ascending: true });
+
+  if (error) {
+    stockList.textContent =
+      "Gagal memuat stok: " + error.message;
+    return;
+  }
+
+  stockList.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    stockList.textContent = "Belum ada produk.";
+    return;
+  }
+
+  data.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "admin-product-card";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const currentStock = document.createElement("p");
+    currentStock.textContent =
+      "Stok saat ini: " + product.stock;
+
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.step = "1";
+    input.value = product.stock;
+    input.setAttribute("aria-label", "Stok baru " + product.name);
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.textContent = "Simpan Stok ♡";
+
+    saveButton.onclick = async () => {
+      const newStock = Number(input.value);
+
+      if (
+        input.value.trim() === "" ||
+        !Number.isSafeInteger(newStock) ||
+        newStock < 0
+      ) {
+        alert("Masukkan jumlah stok berupa bilangan bulat minimal 0.");
+        return;
+      }
+
+      saveButton.disabled = true;
+      saveButton.textContent = "Menyimpan...";
+
+      const { data: updated, error: updateError } = await db
+        .from("products")
+        .update({ stock: newStock })
+        .eq("id", product.id)
+        .select("id");
+
+      if (updateError || !updated || updated.length === 0) {
+        alert(
+          "Gagal memperbarui stok: " +
+          (updateError?.message || "Periksa izin UPDATE admin.")
+        );
+      } else {
+        product.stock = newStock;
+        currentStock.textContent = "Stok saat ini: " + newStock;
+        alert("Stok berhasil diperbarui! ♡");
+      }
+
+      saveButton.disabled = false;
+      saveButton.textContent = "Simpan Stok ♡";
+    };
+
+    card.append(name, currentStock, input, saveButton);
+    stockList.appendChild(card);
+  });
+}
+
+// TOMBOL MUAT ULANG STOK
+document
+  .getElementById("refresh-stock")
+  .addEventListener("click", loadStock);
+
