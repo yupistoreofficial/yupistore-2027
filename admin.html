@@ -139,8 +139,35 @@
   </section>
 
   <section id="settings">
-    <h2>Pengaturan Toko</h2>
-    <p>Atur status dan informasi toko.</p>
+  <h2>Pengaturan Toko ♡</h2>
+  <p>Atur status dan informasi YupiStore.</p>
+
+  <div class="settings-card">
+    <label for="store-name">Nama Toko</label>
+    <input
+      type="text"
+      id="store-name"
+      placeholder="YupiStore"
+    >
+
+    <label for="store-status">Status Toko</label>
+    <select id="store-status">
+      <option value="true">OPEN — Toko Buka</option>
+      <option value="false">CLOSED — Toko Tutup</option>
+    </select>
+
+    <label for="store-announcement">Pengumuman Toko</label>
+    <textarea
+      id="store-announcement"
+      placeholder="Tulis pengumuman untuk pelanggan..."
+    ></textarea>
+
+    <button type="button" id="save-store-settings">
+      Simpan Pengaturan ♡
+    </button>
+
+    <p id="store-settings-message"></p>
+  </div>
   </section>
 
 </main>
