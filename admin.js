@@ -1,3 +1,4 @@
+alert("ADMIN JS BERHASIL DIMUAT");
 
 // ========================================
 // YUPISTORE 2027 — ADMIN PREMIUM CLEAN
