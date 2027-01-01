@@ -441,6 +441,25 @@ if (checkoutForm) {
     const phone =
       document.getElementById("customer-phone").value.trim();
 
+// =====================================
+// CHECKOUT YUPISTORE — SIMPAN PESANAN
+// =====================================
+
+const checkoutForm =
+  document.getElementById("checkout-form");
+
+if (checkoutForm) {
+  checkoutForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!isStoreOpen || cart.length === 0) return;
+
+    const name =
+      document.getElementById("customer-name").value.trim();
+
+    const phone =
+      document.getElementById("customer-phone").value.trim();
+
     const note =
       document.getElementById("customer-note").value.trim();
 
@@ -449,47 +468,82 @@ if (checkoutForm) {
       return;
     }
 
-    let total = 0;
+    const button = checkoutForm.querySelector(
+      '[type="submit"]'
+    );
 
-    let message =
-      "🛍️ *PESANAN BARU YUPISTORE*\n\n" +
-      "Nama: " + name + "\n" +
-      "WhatsApp: " + phone + "\n\n" +
-      "*DETAIL PESANAN*\n";
-
-    cart.forEach(item => {
-      const subtotal = Number(item.price) * item.quantity;
-      total += subtotal;
-
-      message +=
-        "\n• " + item.name +
-        "\n  Jumlah: " + item.quantity +
-        "\n  Harga: " + formatPrice(subtotal) + "\n";
-    });
-
-    message +=
-      "\n*TOTAL: " + formatPrice(total) + "*" +
-      "\n\nCatatan: " + (note || "-") +
-      "\n\nTerima kasih telah berbelanja di YupiStore ♡";
-
-    const adminNumber = ADMIN_WHATSAPP.replace(/\D/g, "");
-
-    const internationalNumber = adminNumber.startsWith("0")
-      ? "62" + adminNumber.slice(1)
-      : adminNumber;
-
-    if (!/^62\d{8,13}$/.test(internationalNumber)) {
-      alert("Nomor WhatsApp admin belum diatur dengan benar.");
-      return;
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Menyimpan pesanan...";
     }
 
-    const whatsappURL =
-      "https://wa.me/" +
-      internationalNumber +
-      "?text=" +
-      encodeURIComponent(message);
+    try {
+      const { data: orderId, error } = await db.rpc(
+        "create_yupistore_order",
+        {
+          p_customer_name: name,
+          p_customer_whatsapp: phone,
+          p_items: cart.map(item => ({
+            id: item.id,
+            quantity: item.quantity
+          }))
+        }
+      );
 
-    window.location.href = whatsappURL;
+      if (error) throw error;
+
+      let total = 0;
+
+      let message =
+        "🛍️ *PESANAN BARU YUPISTORE*\n\n" +
+        "Nomor pesanan: " + orderId +
+        "\nNama: " + name +
+        "\nWhatsApp: " + phone +
+        "\n\n*DETAIL PESANAN*\n";
+
+      cart.forEach(item => {
+        const subtotal =
+          Number(item.price) * item.quantity;
+
+        total += subtotal;
+
+        message +=
+          "\n• " + item.name +
+          "\nJumlah: " + item.quantity +
+          "\nHarga: " + formatPrice(subtotal) + "\n";
+      });
+
+      message +=
+        "\n*TOTAL: " + formatPrice(total) + "*" +
+        "\nCatatan: " + (note || "-") +
+        "\n\nTerima kasih telah berbelanja di YupiStore ♡";
+
+      const adminNumber =
+        ADMIN_WHATSAPP.replace(/\D/g, "");
+
+      const internationalNumber =
+        adminNumber.startsWith("0")
+          ? "62" + adminNumber.slice(1)
+          : adminNumber;
+
+      cart = [];
+      renderCart();
+
+      await loadProducts();
+
+      window.location.href =
+        "https://wa.me/" + internationalNumber +
+        "?text=" + encodeURIComponent(message);
+
+    } catch (error) {
+      console.error("Checkout gagal:", error);
+      alert("Pesanan gagal disimpan: " + error.message);
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = "Kirim Pesanan";
+      }
+    }
   });
 }
 
