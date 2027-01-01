@@ -961,3 +961,77 @@ document
   .getElementById("refresh-stock")
   .addEventListener("click", loadStock);
 
+    // ========================================
+// PENGATURAN TOKO YUPISTORE
+// ========================================
+
+async function loadStoreSettings() {
+  const { data, error } = await db
+    .from("store_settings")
+    .select("*")
+    .eq("id", 1)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Gagal memuat pengaturan:", error);
+    return;
+  }
+
+  if (!data) return;
+
+  document.getElementById("store-name").value =
+    data.store_name || "YupiStore";
+
+  document.getElementById("store-status").value =
+    String(data.is_open);
+
+  document.getElementById("store-announcement").value =
+    data.announcement || "";
+}
+
+async function saveStoreSettings() {
+  const button = document.getElementById("save-store-settings");
+  const message = document.getElementById("store-settings-message");
+
+  const storeName =
+    document.getElementById("store-name").value.trim();
+
+  const isOpen =
+    document.getElementById("store-status").value === "true";
+
+  const announcement =
+    document.getElementById("store-announcement").value.trim();
+
+  if (!storeName) {
+    message.textContent = "Nama toko wajib diisi.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Menyimpan pengaturan...";
+
+  const { error } = await db
+    .from("store_settings")
+    .upsert({
+      id: 1,
+      store_name: storeName,
+      is_open: isOpen,
+      announcement: announcement,
+      updated_at: new Date().toISOString()
+    });
+
+  button.disabled = false;
+
+  if (error) {
+    console.error(error);
+    message.textContent = "Gagal menyimpan pengaturan toko.";
+    return;
+  }
+
+  message.textContent = "Pengaturan toko berhasil disimpan ♡";
+}
+
+document
+  .getElementById("save-store-settings")
+  .addEventListener("click", saveStoreSettings);
+
