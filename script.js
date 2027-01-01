@@ -480,45 +480,59 @@ async function startYupiStore() {
 startYupiStore();
 
 // ========================================
-// PENGUMUMAN TOKO YUPISTORE 2027
+// STATUS DAN PENGUMUMAN TOKO
 // ========================================
 
-async function loadStoreAnnouncement() {
+let isStoreOpen = false;
+
+async function loadStoreSettings() {
   const announcementSection =
     document.getElementById("store-announcement");
 
   const announcementText =
     document.getElementById("store-announcement-text");
 
-  if (!announcementSection || !announcementText) return;
+  const statusBanner =
+    document.getElementById("store-status-banner");
+
+  const statusText =
+    document.getElementById("store-status-text");
 
   const { data, error } = await db
     .from("store_settings")
-    .select("announcement")
+    .select("is_open, announcement")
     .eq("id", 1)
     .maybeSingle();
 
-  if (error) {
-    console.error("Gagal memuat pengumuman:", error.message);
-    announcementSection.hidden = true;
-    return;
+  if (error || !data) {
+    isStoreOpen = false;
+    console.error("Gagal memuat pengaturan toko:", error);
+  } else {
+    isStoreOpen = data.is_open === true;
   }
 
-  const announcement = data?.announcement?.trim();
+  if (announcementSection && announcementText) {
+    const announcement = data?.announcement?.trim();
 
-  if (!announcement) {
-    announcementSection.hidden = true;
-    return;
+    announcementText.textContent = announcement || "";
+    announcementSection.hidden = !announcement;
   }
 
-  announcementText.textContent = announcement;
-  announcementSection.hidden = false;
+  if (statusBanner && statusText) {
+    statusBanner.hidden = false;
+
+    if (isStoreOpen) {
+      statusText.textContent = "♡ YUPISTORE SEDANG BUKA — SELAMAT BERBELANJA! ♡";
+      statusBanner.classList.remove("is-closed");
+    } else {
+      statusText.textContent = "♡ YUPISTORE SEDANG TUTUP — PEMESANAN BELUM TERSEDIA ♡";
+      statusBanner.classList.add("is-closed");
+    }
+  }
+
+  renderProducts();
+  updateCheckoutButton();
 }
-
-<!-- STATUS TOKO -->
-<section id="store-status-banner" class="store-status-banner" hidden>
-  <p id="store-status-text"></p>
-</section>
 
 // MUAT PENGUMUMAN SAAT HALAMAN DIBUKA
 loadStoreAnnouncement();
