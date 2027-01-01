@@ -1,13 +1,12 @@
 
 // ========================================
-// YUPISTORE 2027 — ADMIN DASHBOARD
-// Login • Produk • Upload Foto
+// YUPISTORE 2027 — ADMIN FINAL
 // ========================================
 
 const SUPABASE_URL =
   "https://uzwnihsvmyfcymcjdbtd.supabase.co";
 
-// Gunakan publishable key yang sama seperti kode admin.js sebelumnya.
+// Masukkan publishable key lama milik YupiStore.
 const SUPABASE_KEY =
   "PASTE_PUBLISHABLE_KEY_LAMA_DI_SINI";
 
@@ -29,16 +28,41 @@ const addProductMessage = document.getElementById("add-product-message");
 let categories = [];
 let products = [];
 
-// ========================================
-// FORMAT HARGA
-// ========================================
-
 function formatPrice(value) {
   return "Rp " + Number(value || 0).toLocaleString("id-ID");
 }
 
 // ========================================
-// LOAD KATEGORI
+// UPLOAD FOTO
+// ========================================
+
+async function uploadProductImage(file) {
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  if (!["jpg", "jpeg", "png", "webp", "gif"].includes(extension)) {
+    throw new Error("Format foto harus JPG, PNG, WEBP, atau GIF.");
+  }
+
+  const fileName =
+    Date.now() + "-" +
+    Math.random().toString(36).slice(2) +
+    "." + extension;
+
+  const { error } = await db.storage
+    .from("product-images")
+    .upload(fileName, file);
+
+  if (error) throw error;
+
+  const { data } = db.storage
+    .from("product-images")
+    .getPublicUrl(fileName);
+
+  return data.publicUrl;
+}
+
+// ========================================
+// KATEGORI
 // ========================================
 
 async function loadCategories() {
@@ -48,9 +72,9 @@ async function loadCategories() {
     .order("sort_order", { ascending: true });
 
   if (error) {
-    console.error(error);
     categorySelect.innerHTML =
       '<option value="">Gagal memuat kategori</option>';
+    console.error(error);
     return;
   }
 
@@ -68,7 +92,7 @@ async function loadCategories() {
 }
 
 // ========================================
-// LOAD PRODUK
+// DAFTAR PRODUK
 // ========================================
 
 async function loadProducts() {
@@ -80,17 +104,14 @@ async function loadProducts() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    productList.textContent = "Gagal memuat produk: " + error.message;
+    productList.textContent =
+      "Gagal memuat produk: " + error.message;
     return;
   }
 
   products = data || [];
   renderProducts();
 }
-
-// ========================================
-// TAMPILKAN PRODUK
-// ========================================
 
 function renderProducts() {
   productList.innerHTML = "";
@@ -142,38 +163,6 @@ function renderProducts() {
 }
 
 // ========================================
-// UPLOAD FOTO PRODUK
-// ========================================
-
-async function uploadProductImage(file) {
-  const extension = file.name.split(".").pop().toLowerCase();
-  const allowed = ["jpg", "jpeg", "png", "webp", "gif"];
-
-  if (!allowed.includes(extension)) {
-    throw new Error("Format foto harus JPG, PNG, WEBP, atau GIF.");
-  }
-
-  const fileName =
-    Date.now() + "-" + Math.random().toString(36).slice(2) +
-    "." + extension;
-
-  const { error } = await db.storage
-    .from("product-images")
-    .upload(fileName, file, {
-      cacheControl: "3600",
-      upsert: false
-    });
-
-  if (error) throw error;
-
-  const { data } = db.storage
-    .from("product-images")
-    .getPublicUrl(fileName);
-
-  return data.publicUrl;
-}
-
-// ========================================
 // TAMBAH PRODUK
 // ========================================
 
@@ -183,7 +172,6 @@ addProductForm.addEventListener("submit", async function(event) {
   const button = document.getElementById("save-product-button");
   button.disabled = true;
   button.textContent = "Menyimpan...";
-
   addProductMessage.textContent = "";
 
   try {
@@ -195,12 +183,9 @@ addProductForm.addEventListener("submit", async function(event) {
       document.getElementById("new-image").files[0];
     const server =
       document.getElementById("new-server").value.trim();
-    const price =
-      Number(document.getElementById("new-price").value);
-    const stock =
-      Number(document.getElementById("new-stock").value);
-    const label =
-      document.getElementById("new-label").value;
+    const price = Number(document.getElementById("new-price").value);
+    const stock = Number(document.getElementById("new-stock").value);
+    const label = document.getElementById("new-label").value;
 
     if (!name || !categoryId) {
       throw new Error("Nama dan kategori wajib diisi.");
@@ -212,29 +197,27 @@ addProductForm.addEventListener("submit", async function(event) {
       imageUrl = await uploadProductImage(imageFile);
     }
 
-    const { error } = await db
-      .from("products")
-      .insert({
-        name,
-        category_id: categoryId,
-        description,
-        image_url: imageUrl,
-        server,
-        price,
-        stock,
-        label,
-        is_active: true
-      });
+    const { error } = await db.from("products").insert({
+      name,
+      category_id: categoryId,
+      description,
+      image_url: imageUrl,
+      server,
+      price,
+      stock,
+      label,
+      is_active: true
+    });
 
     if (error) throw error;
 
-    addProductMessage.textContent = "Produk berhasil ditambahkan! ♡";
-    addProductForm.reset();
+    addProductMessage.textContent =
+      "Produk berhasil ditambahkan! ♡";
 
+    addProductForm.reset();
     await loadProducts();
 
   } catch (error) {
-    console.error(error);
     addProductMessage.textContent =
       "Gagal menyimpan: " + error.message;
 
@@ -245,29 +228,107 @@ addProductForm.addEventListener("submit", async function(event) {
 });
 
 // ========================================
-// EDIT PRODUK
+// EDIT PRODUK LENGKAP
 // ========================================
 
 async function editProduct(product) {
   const name = prompt("Nama produk:", product.name);
   if (name === null) return;
 
-  const price = prompt("Harga produk:", product.price);
+  const categoryNames = categories.map(
+    category => category.id + " = " + category.name
+  ).join("\n");
+
+  const categoryId = prompt(
+    "Masukkan ID kategori.\n" + categoryNames,
+    product.category_id || ""
+  );
+
+  if (categoryId === null) return;
+
+  const selectedCategory = categories.find(
+    category => String(category.id) === categoryId.trim()
+  );
+
+  if (!selectedCategory) {
+    alert("ID kategori tidak ditemukan.");
+    return;
+  }
+
+  const description = prompt(
+    "Deskripsi produk:",
+    product.description || ""
+  );
+  if (description === null) return;
+
+  const server = prompt(
+    "Server:",
+    product.server || ""
+  );
+  if (server === null) return;
+
+  const price = prompt("Harga:", product.price);
   if (price === null) return;
 
-  const stock = prompt("Stok produk:", product.stock);
+  const stock = prompt("Stok:", product.stock);
   if (stock === null) return;
 
-  const label = prompt("Label produk:", product.label || "");
+  const label = prompt(
+    "Label produk:",
+    product.label || ""
+  );
   if (label === null) return;
+
+  if (
+    name.trim() === "" ||
+    !Number.isFinite(Number(price)) ||
+    !Number.isFinite(Number(stock)) ||
+    Number(price) < 0 ||
+    Number(stock) < 0
+  ) {
+    alert("Periksa kembali nama, harga, dan stok.");
+    return;
+  }
+
+  let imageUrl = product.image_url || null;
+
+  const chooseImage = confirm(
+    "Apakah ingin mengganti foto produk?"
+  );
+
+  if (chooseImage) {
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = "image/*";
+
+    const file = await new Promise(resolve => {
+      fileInput.onchange = () => resolve(
+        fileInput.files[0] || null
+      );
+      fileInput.click();
+    });
+
+    if (file) {
+      try {
+        imageUrl = await uploadProductImage(file);
+      } catch (error) {
+        alert("Upload foto gagal: " + error.message);
+        return;
+      }
+    }
+  }
 
   const { error } = await db
     .from("products")
     .update({
       name: name.trim(),
+      category_id: selectedCategory.id,
+      description: description.trim(),
+      server: server.trim(),
       price: Number(price),
       stock: Number(stock),
-      label: label.trim()
+      label: label.trim(),
+      image_url: imageUrl
     })
     .eq("id", product.id);
 
@@ -276,7 +337,7 @@ async function editProduct(product) {
     return;
   }
 
-  alert("Produk berhasil diperbarui!");
+  alert("Produk berhasil diperbarui! ♡");
   await loadProducts();
 }
 
@@ -285,11 +346,9 @@ async function editProduct(product) {
 // ========================================
 
 async function deleteProduct(product) {
-  const confirmDelete = confirm(
-    'Hapus produk "' + product.name + '"?'
-  );
-
-  if (!confirmDelete) return;
+  if (!confirm('Hapus produk "' + product.name + '"?')) {
+    return;
+  }
 
   const { error } = await db
     .from("products")
@@ -297,7 +356,7 @@ async function deleteProduct(product) {
     .eq("id", product.id);
 
   if (error) {
-    alert("Gagal menghapus produk: " + error.message);
+    alert("Gagal menghapus: " + error.message);
     return;
   }
 
