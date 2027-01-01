@@ -612,8 +612,16 @@ async function checkSession() {
   }
 }
 
-// Login sementara dinonaktifkan selama pengembangan.
-// checkSession();
+// ========================================
+// INISIALISASI ADMIN YUPISTORE 2027
+// ========================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+  loginSection.hidden = false;
+  dashboard.hidden = true;
+
+  await checkSession();
+});
 
 
 // ========================================
