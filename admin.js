@@ -279,7 +279,7 @@ addProductForm.addEventListener("submit", async function(event) {
     addProductForm.reset();
     await loadProducts();
 
-  } catch (error) {
+      } catch (error) {
     addProductMessage.textContent =
       "Gagal menyimpan: " + error.message;
 
@@ -558,7 +558,7 @@ async function loadOrders() {
     const customer = document.createElement("p");
     customer.textContent = "Nama: " + order.customer_name;
 
-    const whatsapp = document.createElement("p");
+        const whatsapp = document.createElement("p");
     whatsapp.textContent = "WhatsApp: " + order.customer_whatsapp;
 
     const total = document.createElement("p");
@@ -846,6 +846,18 @@ async function loadStock() {
       detailContainer
     );
 
+    stockList.appendChild(card);
+  });
+}
+
+      date,
+      statusLabel,
+      statusSelect,
+      saveButton,
+      detailButton,
+      detailContainer
+    );
+
     orderList.appendChild(card);
   });
 }
@@ -1053,6 +1065,7 @@ async function loadAdminData() {
   await loadOrders();
   await loadStock();
   await loadStoreSettings();
+  await startOrderNotifications();
 }
 
 // ========================================
@@ -1117,7 +1130,8 @@ loginForm.addEventListener("submit", async function(event) {
 
       if (!success) {
       throw new Error("Akun ini tidak memiliki akses admin.");
-    }
+
+            }
 
     loginMessage.textContent = "";
 
@@ -1149,6 +1163,7 @@ document.getElementById("logout-button")
       return;
     }
 
+    stopOrderNotifications();
     dashboard.hidden = true;
     loginSection.hidden = false;
     loginForm.reset();
@@ -1191,6 +1206,154 @@ if (saveStoreSettingsButton) {
     saveStoreSettings
   );
 }
+
+
+// ========================================
+// NOTIFIKASI PESANAN BARU
+// ========================================
+
+let knownOrderIds = new Set();
+let orderNotificationInitialized = false;
+let newOrderCount = 0;
+let orderNotificationTimer = null;
+
+function setupOrderNotificationUI() {
+  let panel = document.getElementById("order-notification-panel");
+  if (panel) return panel;
+
+  panel = document.createElement("div");
+  panel.id = "order-notification-panel";
+  panel.style.cssText = `
+    margin: 12px 0;
+    padding: 14px;
+    border: 1px solid #EAD5D9;
+    border-radius: 14px;
+    background: #FFF8ED;
+    color: #79523D;
+  `;
+
+  const message = document.createElement("p");
+  message.id = "order-notification-message";
+  message.textContent = "Notifikasi pesanan aktif. Memeriksa pesanan baru setiap 20 detik.";
+  message.style.margin = "0 0 10px";
+
+  const buttonRow = document.createElement("div");
+  buttonRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+
+  const seenButton = document.createElement("button");
+  seenButton.type = "button";
+  seenButton.textContent = "Tandai sudah dilihat";
+  seenButton.onclick = () => {
+    newOrderCount = 0;
+    updateOrderNotificationMessage();
+  };
+
+  const permissionButton = document.createElement("button");
+  permissionButton.type = "button";
+  permissionButton.textContent = "Aktifkan notifikasi browser";
+  permissionButton.onclick = async () => {
+    if (!("Notification" in window)) {
+      message.textContent = "Browser ini tidak mendukung notifikasi.";
+      return;
+    }
+
+    try {
+      const permission = await Notification.requestPermission();
+      message.textContent = permission === "granted"
+        ? "Notifikasi browser berhasil diaktifkan. ♡"
+        : "Izin notifikasi belum diberikan.";
+    } catch (error) {
+      message.textContent = "Tidak dapat mengaktifkan notifikasi browser.";
+    }
+  };
+
+  buttonRow.append(seenButton, permissionButton);
+  panel.append(message, buttonRow);
+
+  const orderList = document.getElementById("order-list");
+  if (orderList && orderList.parentNode) {
+    orderList.parentNode.insertBefore(panel, orderList);
+  } else {
+    dashboard.appendChild(panel);
+  }
+
+  return panel;
+}
+
+function updateOrderNotificationMessage() {
+  const message = document.getElementById("order-notification-message");
+  if (!message) return;
+
+  message.textContent = newOrderCount > 0
+    ? `Ada ${newOrderCount} pesanan baru yang masuk sejak notifikasi aktif. ♡`
+    : "Tidak ada pesanan baru. Pemeriksaan otomatis aktif setiap 20 detik.";
+}
+
+async function checkForNewOrders() {
+  const { data, error } = await db
+    .from("orders")
+    .select("id, order_number, customer_name, total")
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    console.error("Gagal memeriksa pesanan baru:", error.message);
+    return;
+  }
+
+  const currentOrders = data || [];
+
+  // Pemeriksaan pertama hanya membuat daftar awal, tidak menandai pesanan lama sebagai baru.
+  if (!orderNotificationInitialized) {
+    currentOrders.forEach(order => knownOrderIds.add(order.id));
+    orderNotificationInitialized = true;
+    updateOrderNotificationMessage();
+    return;
+  }
+
+  const freshOrders = currentOrders.filter(order => !knownOrderIds.has(order.id));
+
+  currentOrders.forEach(order => knownOrderIds.add(order.id));
+
+  if (freshOrders.length === 0) return;
+
+  newOrderCount += freshOrders.length;
+  updateOrderNotificationMessage();
+
+  freshOrders.forEach(order => {
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("Pesanan baru YupiStore ♡", {
+        body: `${order.order_number} — ${order.customer_name} — ${formatPrice(order.total)}`
+      });
+    }
+  });
+
+  await loadOrders();
+}
+
+async function startOrderNotifications() {
+  setupOrderNotificationUI();
+
+  if (orderNotificationTimer) {
+    clearInterval(orderNotificationTimer);
+  }
+
+  knownOrderIds = new Set();
+  orderNotificationInitialized = false;
+  newOrderCount = 0;
+
+  await checkForNewOrders();
+
+  orderNotificationTimer = setInterval(checkForNewOrders, 20000);
+}
+
+function stopOrderNotifications() {
+  if (orderNotificationTimer) {
+    clearInterval(orderNotificationTimer);
+    orderNotificationTimer = null;
+  }
+}
+
 
 // ========================================
 // CEK SESSION
@@ -1241,9 +1404,3 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   await checkSession();
 });
-
-
-    
-    
-  
-  
