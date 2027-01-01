@@ -56,47 +56,53 @@
 
     <h3>♡ Tambah Produk Baru</h3>
 
-    <form id="add-product-form">
-      <label for="new-name">Nama Produk</label>
-      <input type="text" id="new-name" required>
+    
+<form id="add-product-form">
 
-      <label for="new-category">Kategori</label>
-      <select id="new-category" required>
-        <option value="">Pilih kategori</option>
-      </select>
+  <label for="new-name">Nama Produk</label>
+  <input type="text" id="new-name" required>
 
-      <label for="new-description">Deskripsi</label>
-      <textarea id="new-description"></textarea>
-      
-<label for="new-image">Foto Produk</label>
-<input
-  type="file"
-  id="new-image"
-  accept="image/*"
->
-      
+  <label for="new-category">Kategori</label>
+  <select id="new-category" required>
+    <option value="">Pilih kategori</option>
+  </select>
 
-      <label for="new-server">Server</label>
-      <input type="text" id="new-server">
+  <label for="new-description">Deskripsi</label>
+  <textarea id="new-description"></textarea>
 
-      <label for="new-price">Harga</label>
-      <input type="number" id="new-price" min="0" required>
+  <label for="new-image">Foto Produk</label>
+  <input
+    type="file"
+    id="new-image"
+    accept="image/jpeg,image/png,image/webp,image/gif"
+  >
 
-      <label for="new-stock">Stok</label>
-      <input type="number" id="new-stock" min="0" required>
+  <label for="new-server">Server</label>
+  <input type="text" id="new-server">
 
-      <label>Label Produk</label>
-<select id="new-label">
-  <option value="">Tanpa Label</option>
-  <option value="TERLARIS">TERLARIS</option>
-  <option value="FAVORIT">FAVORIT</option>
-  <option value="PRODUK BARU">PRODUK BARU</option>
-</select>
+  <label for="new-price">Harga</label>
+  <input type="number" id="new-price" min="0" required>
 
-      <button type="submit" id="save-product-button">
-        Simpan Produk ♡
-      </button>
-    </form>
+  <label for="new-stock">Stok</label>
+  <input type="number" id="new-stock" min="0" required>
+
+  <label for="new-label">Label Produk</label>
+  <select id="new-label" name="label">
+    <option value="">Tanpa Label</option>
+    <option value="TERLARIS">TERLARIS</option>
+    <option value="FAVORIT">FAVORIT</option>
+    <option value="PRODUK BARU">PRODUK BARU</option>
+    <option value="PROMO">PROMO</option>
+    <option value="STOK TERBATAS">STOK TERBATAS</option>
+    <option value="REKOMENDASI">REKOMENDASI</option>
+  </select>
+
+  <button type="submit" id="save-product-button">
+    Simpan Produk ♡
+  </button>
+
+</form>
+
 
     <p id="add-product-message"></p>
 
