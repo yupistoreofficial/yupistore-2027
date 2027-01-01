@@ -775,4 +775,475 @@ async function loadStock() {
         alert("Stok berhasil diperbarui! ♡");
 
       } catch (error) {
-        alert("Gagal memperbarui stok: " + error
+        alert("Gagal memperbarui stok: " + error.message);
+
+            } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Simpan Status ♡";
+      }
+    };
+
+    const detailButton = document.createElement("button");
+    detailButton.type = "button";
+    detailButton.textContent = "Lihat Detail Produk ♡";
+
+    const detailContainer = document.createElement("div");
+    detailContainer.hidden = true;
+
+    detailButton.onclick = async () => {
+      if (!detailContainer.hidden) {
+        detailContainer.hidden = true;
+        detailButton.textContent = "Lihat Detail Produk ♡";
+        return;
+      }
+
+      detailContainer.hidden = false;
+      detailContainer.textContent = "Memuat detail produk...";
+
+      const { data: items, error: itemError } = await db
+        .from("order_items")
+        .select("product_name, quantity, unit_price, subtotal")
+        .eq("order_id", order.id);
+
+      if (itemError) {
+        detailContainer.textContent =
+          "Gagal memuat detail: " + itemError.message;
+        return;
+      }
+
+      detailContainer.innerHTML = "";
+
+      if (!items || items.length === 0) {
+        detailContainer.textContent = "Tidak ada detail produk.";
+        return;
+      }
+
+      items.forEach(item => {
+        const itemRow = document.createElement("p");
+
+        itemRow.textContent =
+          item.product_name +
+          " × " + item.quantity +
+          " | Harga: " + formatPrice(item.unit_price) +
+          " | Subtotal: " + formatPrice(item.subtotal);
+
+        detailContainer.appendChild(itemRow);
+        });
+
+      detailButton.textContent = "Tutup Detail Produk";
+    };
+
+    card.append(
+      title,
+      customer,
+      whatsapp,
+      total,
+      date,
+      statusLabel,
+      statusSelect,
+      saveButton,
+      detailButton,
+      detailContainer
+    );
+
+    orderList.appendChild(card);
+  });
+}
+
+// ========================================
+// LOAD STOK
+// ========================================
+
+async function loadStock() {
+  const stockList = document.getElementById("stock-list");
+
+  if (!stockList) return;
+
+  stockList.textContent = "Memuat data stok...";
+
+  const { data, error } = await db
+    .from("products")
+    .select("id, name, stock")
+    .order("name", { ascending: true });
+
+  if (error) {
+    stockList.textContent =
+      "Gagal memuat stok: " + error.message;
+    return;
+  }
+
+  stockList.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    stockList.textContent = "Belum ada produk.";
+    return;
+  }
+
+  data.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "admin-product-card";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const currentStock = document.createElement("p");
+    currentStock.textContent = "Stok saat ini: " + product.stock;
+
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.step = "1";
+    input.value = product.stock;
+    input.setAttribute("aria-label", "Stok baru " + product.name);
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.textContent = "Simpan Stok ♡";
+
+    saveButton.onclick = async () => {
+      const newStock = Number(input.value);
+
+      if (
+        input.value.trim() === "" ||
+        !Number.isSafeInteger(newStock) ||
+        newStock < 0
+      ) {
+        alert("Masukkan jumlah stok berupa bilangan bulat minimal 0.");
+        return;
+      }
+
+      saveButton.disabled = true;
+      saveButton.textContent = "Menyimpan...";
+
+      try {
+        const { data: updated, error: updateError } = await db
+          .from("products")
+          .update({ stock: newStock })
+          .eq("id", product.id)
+          .select("id");
+
+        if (updateError) throw updateError;
+
+        if (!updated || updated.length === 0) {
+          throw new Error("Periksa izin UPDATE produk.");
+        }
+
+        product.stock = newStock;
+        currentStock.textContent = "Stok saat ini: " + newStock;
+        alert("Stok berhasil diperbarui! ♡");
+
+      } catch (error) {
+        alert("Gagal memperbarui stok: " + error.message);
+
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Simpan Stok ♡";
+      }
+    };
+
+    card.append(name, currentStock, input, saveButton);
+    stockList.appendChild(card);
+  });
+}
+
+// ========================================
+// PENGATURAN TOKO
+// ========================================
+
+async function loadStoreSettings() {
+  const message = document.getElementById("store-settings-message");
+
+  const { data, error } = await db
+    .from("store_settings")
+    .select("*")
+    .eq("id", 1)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Gagal memuat pengaturan:", error);
+    if (message) {
+      message.textContent =
+        "Gagal memuat pengaturan: " + error.message;
+    }
+    return;
+  }
+
+  if (!data) {
+    if (message) {
+      message.textContent = "Data pengaturan toko belum ditemukan.";
+    }
+    return;
+  }
+
+  document.getElementById("store-name").value =
+    data.store_name || "YupiStore";
+
+  document.getElementById("store-status").value =
+    String(data.is_open);
+
+   document.getElementById("store-announcement").value =
+    data.announcement || "";
+}
+
+// ========================================
+// SIMPAN PENGATURAN TOKO
+// ========================================
+
+async function saveStoreSettings() {
+  const button = document.getElementById("save-store-settings");
+  const message = document.getElementById("store-settings-message");
+
+  const storeName =
+    document.getElementById("store-name").value.trim();
+
+  const isOpen =
+    document.getElementById("store-status").value === "true";
+
+  const announcement =
+    document.getElementById("store-announcement").value.trim();
+
+  if (!storeName) {
+    message.textContent = "Nama toko wajib diisi.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Menyimpan pengaturan...";
+
+  try {
+    const { data, error } = await db
+      .from("store_settings")
+      .update({
+        store_name: storeName,
+        is_open: isOpen,
+        announcement,
+        updated_at: new Date().toISOString()
+      })
+      .eq("id", 1)
+      .select("id");
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      throw new Error(
+        "Data toko tidak ditemukan atau akses UPDATE ditolak."
+      );
+    }
+
+    message.textContent =
+      "Pengaturan toko berhasil disimpan ♡";
+
+  } catch (error) {
+    console.error("Gagal menyimpan pengaturan:", error);
+    message.textContent =
+      "Gagal menyimpan: " + error.message;
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// ========================================
+// MUAT SEMUA DATA ADMIN
+// ========================================
+
+async function loadAdminData() {
+  await loadCategories();
+  await loadProducts();
+  await loadOrders();
+  await loadStock();
+  await loadStoreSettings();
+}
+
+// ========================================
+// VERIFIKASI ADMIN
+// ========================================
+
+async function verifyAdmin() {
+  const {
+    data: { session },
+    error: sessionError
+  } = await db.auth.getSession();
+
+   if (sessionError) throw sessionError;
+  if (!session) return false;
+
+  const { data, error } = await db.rpc("is_admin");
+
+  if (error) throw error;
+
+  if (data !== true) {
+    await db.auth.signOut();
+    return false;
+  }
+
+  loginSection.hidden = true;
+  dashboard.hidden = false;
+
+  await loadAdminData();
+
+  return true;
+}
+
+// ========================================
+// LOGIN
+// ========================================
+
+loginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("login-button");
+
+  button.disabled = true;
+  loginMessage.textContent = "Sedang login...";
+
+  try {
+    const email =
+      document.getElementById("admin-email").value.trim();
+
+    const password =
+      document.getElementById("admin-password").value;
+
+    const { error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    loginMessage.textContent = "Memeriksa akses admin...";
+
+    const success = await verifyAdmin();
+
+      if (!success) {
+      throw new Error("Akun ini tidak memiliki akses admin.");
+    }
+
+    loginMessage.textContent = "";
+
+  } catch (error) {
+    dashboard.hidden = true;
+    loginSection.hidden = false;
+
+    loginMessage.textContent =
+      "Login gagal: " + error.message;
+
+    console.error("Login admin:", error);
+
+      } finally {
+    button.disabled = false;
+  }
+});
+
+// ========================================
+// LOGOUT
+// ========================================
+
+document.getElementById("logout-button")
+  .addEventListener("click", async function() {
+
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+      alert("Gagal logout: " + error.message);
+      return;
+    }
+
+    dashboard.hidden = true;
+    loginSection.hidden = false;
+    loginForm.reset();
+
+    loginMessage.textContent = "Berhasil logout.";
+  });
+
+// ========================================
+// TOMBOL MUAT ULANG PESANAN
+// ========================================
+
+const refreshOrdersButton =
+  document.getElementById("refresh-orders");
+
+if (refreshOrdersButton) {
+  refreshOrdersButton.addEventListener("click", loadOrders);
+}
+
+// ========================================
+// TOMBOL MUAT ULANG STOK
+// ========================================
+
+const refreshStockButton =
+  document.getElementById("refresh-stock");
+
+if (refreshStockButton) {
+  refreshStockButton.addEventListener("click", loadStock);
+}
+
+// ========================================
+// TOMBOL SIMPAN PENGATURAN
+// ========================================
+
+const saveStoreSettingsButton =
+  document.getElementById("save-store-settings");
+
+if (saveStoreSettingsButton) {
+  saveStoreSettingsButton.addEventListener(
+    "click",
+    saveStoreSettings
+  );
+}
+
+// ========================================
+// CEK SESSION
+// ========================================
+
+async function checkSession() {
+  try {
+    const {
+      data: { session },
+      error
+    } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (!session) {
+      loginSection.hidden = false;
+      dashboard.hidden = true;
+      return;
+    }
+
+    const success = await verifyAdmin();
+
+    if (!success) {
+      loginSection.hidden = false;
+      dashboard.hidden = true;
+      loginMessage.textContent =
+        "Silakan login menggunakan akun admin.";
+    }
+
+      } catch (error) {
+    dashboard.hidden = true;
+    loginSection.hidden = false;
+
+    loginMessage.textContent =
+      "Gagal memeriksa sesi: " + error.message;
+
+    console.error("Cek session:", error);
+  }
+}
+
+// ========================================
+// INISIALISASI ADMIN
+// ========================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+  loginSection.hidden = false;
+  dashboard.hidden = true;
+
+  await checkSession();
+});
+
+
+    
+    
+  
+  
