@@ -668,6 +668,52 @@ async function loadOrders() {
     date.textContent = "Tanggal: " +
       new Date(order.created_at).toLocaleString("id-ID");
 
+
+async function loadOrders() {
+  const orderList = document.getElementById("order-list");
+
+  orderList.textContent = "Memuat pesanan...";
+
+  const { data, error } = await db
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    orderList.textContent =
+      "Gagal memuat pesanan: " + error.message;
+    return;
+  }
+
+  orderList.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    orderList.textContent = "Belum ada pesanan masuk ♡";
+    return;
+  }
+
+  data.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "admin-product-card";
+
+    const title = document.createElement("h3");
+    title.textContent = "Pesanan #" + order.order_number;
+
+    const customer = document.createElement("p");
+    customer.textContent = "Nama: " + order.customer_name;
+
+    const whatsapp = document.createElement("p");
+    whatsapp.textContent =
+      "WhatsApp: " + order.customer_whatsapp;
+
+    const total = document.createElement("p");
+    total.textContent = "Total: " + formatPrice(order.total);
+
+    const date = document.createElement("p");
+    date.textContent = "Tanggal: " +
+      new Date(order.created_at).toLocaleString("id-ID");
+
+    // STATUS PESANAN
     const statusLabel = document.createElement("label");
     statusLabel.textContent = "Status Pesanan";
 
@@ -694,14 +740,12 @@ async function loadOrders() {
     saveButton.textContent = "Simpan Status ♡";
 
     saveButton.onclick = async () => {
-      const newStatus = statusSelect.value;
-
       saveButton.disabled = true;
       saveButton.textContent = "Menyimpan...";
 
       const { data: updated, error: updateError } = await db
         .from("orders")
-        .update({ status: newStatus })
+        .update({ status: statusSelect.value })
         .eq("id", order.id)
         .select("id");
 
@@ -710,18 +754,86 @@ async function loadOrders() {
           "Gagal mengubah status: " +
           (updateError?.message || "Periksa izin UPDATE admin.")
         );
-
-        saveButton.disabled = false;
-        saveButton.textContent = "Simpan Status ♡";
-        return;
+      } else {
+        order.status = statusSelect.value;
+        alert("Status berhasil diperbarui! ♡");
       }
-
-      order.status = newStatus;
-
-      alert("Status pesanan berhasil diperbarui! ♡");
 
       saveButton.disabled = false;
       saveButton.textContent = "Simpan Status ♡";
+    };
+
+    // TOMBOL DETAIL
+    const detailButton = document.createElement("button");
+    detailButton.type = "button";
+    detailButton.textContent = "Lihat Detail Produk ♡";
+
+    const detailContainer = document.createElement("div");
+    detailContainer.hidden = true;
+
+    detailButton.onclick = async () => {
+      if (!detailContainer.hidden) {
+        detailContainer.hidden = true;
+        detailButton.textContent = "Lihat Detail Produk ♡";
+        return;
+      }
+
+      detailContainer.hidden = false;
+      detailContainer.textContent = "Memuat detail produk...";
+
+      const { data: items, error: itemError } = await db
+        .from("order_items")
+        .select("product_name, quantity, unit_price, subtotal")
+        .eq("order_id", order.id);
+
+      if (itemError) {
+        detailContainer.textContent =
+          "Gagal memuat detail: " + itemError.message;
+        return;
+      }
+
+      detailContainer.innerHTML = "";
+
+      if (!items || items.length === 0) {
+        detailContainer.textContent =
+          "Belum ada detail produk dalam pesanan ini.";
+        return;
+      }
+
+      const heading = document.createElement("h4");
+      heading.textContent = "♡ Rincian Produk";
+      detailContainer.appendChild(heading);
+
+      items.forEach(item => {
+        const itemBox = document.createElement("div");
+
+        const product = document.createElement("p");
+        product.textContent = item.product_name;
+
+        const quantity = document.createElement("p");
+        quantity.textContent = "Jumlah: " + item.quantity;
+
+        const price = document.createElement("p");
+        price.textContent =
+          "Harga satuan: " + formatPrice(item.unit_price);
+
+        const subtotal = document.createElement("p");
+        subtotal.textContent =
+          "Subtotal: " + formatPrice(item.subtotal);
+
+        itemBox.append(product, quantity, price, subtotal);
+        itemBox.style.cssText =
+          "padding:10px;margin:8px 0;border:1px solid #EAD5D9;border-radius:12px;";
+
+        detailContainer.appendChild(itemBox);
+      });
+
+      const finalTotal = document.createElement("h4");
+      finalTotal.textContent =
+        "Total Pesanan: " + formatPrice(order.total);
+
+      detailContainer.appendChild(finalTotal);
+      detailButton.textContent = "Tutup Detail ♡";
     };
 
     card.append(
@@ -732,12 +844,15 @@ async function loadOrders() {
       date,
       statusLabel,
       statusSelect,
-      saveButton
+      saveButton,
+      detailButton,
+      detailContainer
     );
 
     orderList.appendChild(card);
   });
 }
+
 
 // REFRESH PESANAN
 document
