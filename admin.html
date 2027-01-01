@@ -14,28 +14,32 @@
   <p>Manage your little shop</p>
 </header>
 
-<!-- LOGIN DINONAKTIFKAN SEMENTARA -->
-<section id="admin-login" hidden>
+<section id="admin-login">
   <h2>Admin Login ♡</h2>
+
   <form id="login-form">
     <label for="admin-email">Email Admin</label>
-    <input type="email" id="admin-email">
+    <input type="email" id="admin-email" required>
 
     <label for="admin-password">Password</label>
-    <input type="password" id="admin-password">
+    <input type="password" id="admin-password" required>
 
-    <button type="submit" id="login-button">Login</button>
+    <button type="submit" id="login-button">
+      Login
+    </button>
   </form>
+
   <p id="login-message"></p>
 </section>
 
-<!-- DASHBOARD PENGEMBANGAN -->
-<main id="admin-dashboard">
+<main id="admin-dashboard" hidden>
 
   <section class="welcome">
     <h2>Welcome, Admin! ♡</h2>
     <p>Kelola toko YupiStore dengan mudah.</p>
-    <p>Mode Pengembangan Aktif</p>
+    <button type="button" id="logout-button">
+      Logout
+    </button>
   </section>
 
   <section id="admin-menu">
@@ -80,7 +84,7 @@
       <input type="number" id="new-stock" min="0" required>
 
       <label for="new-label">Label Produk</label>
-      <select id="new-label" name="label">
+      <select id="new-label">
         <option value="">Tanpa Label</option>
         <option value="TERLARIS">TERLARIS</option>
         <option value="FAVORIT">FAVORIT</option>
@@ -107,7 +111,7 @@
     <button type="button" id="refresh-orders">
       Muat Ulang Pesanan
     </button>
-    <div id="order-list">Memuat pesanan...</div>
+    <div id="order-list"></div>
   </section>
 
   <section id="stock">
@@ -116,7 +120,7 @@
     <button type="button" id="refresh-stock">
       Muat Ulang Stok
     </button>
-    <div id="stock-list">Memuat data stok...</div>
+    <div id="stock-list"></div>
   </section>
 
   <section id="settings">
