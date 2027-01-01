@@ -531,6 +531,7 @@ async function verifyAdmin() {
   return true;
 }
 
+
 // ========================================
 // LOGIN
 // ========================================
@@ -544,11 +545,13 @@ loginForm.addEventListener("submit", async function(event) {
   loginMessage.textContent = "Sedang login...";
 
   try {
-    const email =
-      document.getElementById("admin-email").value;
+    const email = document
+      .getElementById("admin-email")
+      .value.trim();
 
-    const password =
-      document.getElementById("admin-password").value;
+    const password = document
+      .getElementById("admin-password")
+      .value;
 
     const { error } = await db.auth.signInWithPassword({
       email,
@@ -557,16 +560,37 @@ loginForm.addEventListener("submit", async function(event) {
 
     if (error) throw error;
 
-    const success = await verifyAdmin();
+    loginMessage.textContent = "Memeriksa akses admin...";
 
-    if (!success) {
-      loginMessage.textContent =
-        "Akun ini tidak memiliki akses admin.";
+    const { data, error: adminError } =
+      await db.rpc("is_admin");
+
+    if (adminError) throw adminError;
+
+    if (data !== true) {
+      await db.auth.signOut();
+      throw new Error("Akun belum terdaftar sebagai admin.");
     }
 
+    loginSection.hidden = true;
+    dashboard.hidden = false;
+
+    loginMessage.textContent = "";
+
+    await loadCategories();
+    await loadProducts();
+    await loadOrders();
+    await loadStock();
+    await loadStoreSettings();
+
   } catch (error) {
+    dashboard.hidden = true;
+    loginSection.hidden = false;
+
     loginMessage.textContent =
-      "Login gagal: " + error.message;
+      "Gagal: " + error.message;
+
+    console.error("Login admin:", error);
 
   } finally {
     button.disabled = false;
@@ -590,6 +614,7 @@ document.getElementById("logout-button")
     dashboard.hidden = true;
     loginSection.hidden = false;
     loginForm.reset();
+
     loginMessage.textContent = "Berhasil logout.";
   });
 
@@ -598,20 +623,174 @@ document.getElementById("logout-button")
 // ========================================
 
 async function checkSession() {
-  const {
-    data: { session }
-  } = await db.auth.getSession();
+  try {
+    const {
+      data: { session },
+      error
+    } = await db.auth.getSession();
 
-  if (session) {
-    const success = await verifyAdmin();
+    if (error) throw error;
 
-    if (!success) {
-      loginMessage.textContent =
-        "Silakan login menggunakan akun admin.";
+    if (!session) {
+      loginSection.hidden = false;
+      dashboard.hidden = true;
+      return;
     }
+
+    const { data, error: adminError } =
+      await db.rpc("is_admin");
+
+    if (adminError) throw adminError;
+
+    if (data !== true) {
+      await db.auth.signOut();
+      loginSection.hidden = false;
+      dashboard.hidden = true;
+      loginMessage.textContent =
+        "Akun ini tidak memiliki akses admin.";
+      return;
+    }
+
+    loginSection.hidden = true;
+    dashboard.hidden = false;
+
+    await loadCategories();
+    await loadProducts();
+    await loadOrders();
+    await loadStock();
+    await loadStoreSettings();
+
+  } catch (error) {
+    dashboard.hidden = true;
+    loginSection.hidden = false;
+
+    loginMessage.textContent =
+      "Gagal memeriksa sesi: " + error.message;
+
+    console.error("Cek session:", error);
   }
 }
 
+// ========================================
+// INISIALISASI ADMIN YUPISTORE 2027
+// ========================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+  loginSection.hidden = false;
+  dashboard.hidden = true;
+
+  await checkSession();
+});
+
+
+// ========================================
+// MANAJEMEN PESANAN YUPISTORE 2027
+// ========================================
+
+const ORDER_STATUSES = [
+  "Menunggu Pembayaran",
+  "Diproses",
+  "Selesai",
+  "Dibatalkan"
+];
+
+async function loadOrders() {
+  const orderList = document.getElementById("order-list");
+
+  if (!orderList) return;
+
+  orderList.textContent = "Memuat pesanan...";
+
+  const { data, error } = await db
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    orderList.textContent =
+      "Gagal memuat pesanan: " + error.message;
+    return;
+  }
+
+  orderList.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    orderList.textContent = "Belum ada pesanan masuk ♡";
+    return;
+  }
+
+  data.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "admin-product-card";
+
+    const title = document.createElement("h3");
+    title.textContent = "Pesanan #" + order.order_number;
+
+    const customer = document.createElement("p");
+    customer.textContent = "Nama: " + order.customer_name;
+
+    const whatsapp = document.createElement("p");
+    whatsapp.textContent = "WhatsApp: " + order.customer_whatsapp;
+
+    const total = document.createElement("p");
+    total.textContent = "Total: " + formatPrice(order.total);
+
+    const date = document.createElement("p");
+    date.textContent =
+      "Tanggal: " +
+      new Date(order.created_at).toLocaleString("id-ID");
+
+    // STATUS PESANAN
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Status Pesanan";
+
+    const statusSelect = document.createElement("select");
+
+    const currentStatus =
+      order.status || "Menunggu Pembayaran";
+
+    const statuses = [...ORDER_STATUSES];
+
+    if (!statuses.includes(currentStatus)) {
+      statuses.unshift(currentStatus);
+    }
+
+    statuses.forEach(status => {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+      statusSelect.appendChild(option);
+    });
+
+    statusSelect.value = currentStatus;
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.textContent = "Simpan Status ♡";
+
+    saveButton.onclick = async () => {
+      saveButton.disabled = true;
+      saveButton.textContent = "Menyimpan...";
+
+      const { data: updated, error: updateError } = await db
+        .from("orders")
+        .update({ status: statusSelect.value })
+        .eq("id", order.id)
+        .select("id");
+
+      if (updateError || !updated || updated.length === 0) {
+        alert(
+          "Gagal mengubah status: " +
+          (updateError?.message || "Periksa izin UPDATE.")
+        );
+      } else {
+        order.status = statusSelect.value;
+        alert("Status berhasil diperbarui! ♡");
+      }
+
+      saveButton.disabled = false;
+      saveButton.textContent = "Simpan Status ♡";
+    };
 // ========================================
 // INISIALISASI ADMIN YUPISTORE 2027
 // ========================================
@@ -802,16 +981,11 @@ async function loadOrders() {
   });
 }
 
+
+// ========================================
 // TOMBOL MUAT ULANG PESANAN
-const refreshOrdersButton =
-  document.getElementById("refresh-orders");
+// ========================================
 
-if (refreshOrdersButton) {
-  refreshOrdersButton.addEventListener("click", loadOrders);
-}
-
-
-// REFRESH PESANAN
 const refreshOrdersButton =
   document.getElementById("refresh-orders");
 
@@ -1005,13 +1179,29 @@ async function saveStoreSettings() {
   }
 }
 
-    // ========================================
+
+// ========================================
+// TOMBOL SIMPAN PENGATURAN TOKO
+// ========================================
+
+const saveStoreSettingsButton =
+  document.getElementById("save-store-settings");
+
+if (saveStoreSettingsButton) {
+  saveStoreSettingsButton.addEventListener(
+    "click",
+    saveStoreSettings
+  );
+}
+
+// ========================================
 // INISIALISASI ADMIN YUPISTORE 2027
 // ========================================
 
-// Login tetap dinonaktifkan selama pengembangan.
-// checkSession();
+document.addEventListener("DOMContentLoaded", async () => {
+  loginSection.hidden = false;
+  dashboard.hidden = true;
 
-// Pemanggilan fungsi akan diaktifkan
-// setelah sistem autentikasi siap.
+  await checkSession();
+});
 
