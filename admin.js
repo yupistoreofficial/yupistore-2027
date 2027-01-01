@@ -1,8 +1,9 @@
 
 // ========================================
-// YUPISTORE 2027 — ADMIN PREMIUM FINAL
+// YUPISTORE 2027 — ADMIN PREMIUM CLEAN
 // ========================================
 
+// SUPABASE
 const SUPABASE_URL =
   "https://uzwnihsvmyfcymcjdbtd.supabase.co";
 
@@ -28,9 +29,6 @@ const categorySelect = document.getElementById("new-category");
 const addProductForm = document.getElementById("add-product-form");
 const addProductMessage = document.getElementById("add-product-message");
 
-let categories = [];
-let products = [];
-
 const PRODUCT_LABELS = [
   "TERLARIS",
   "FAVORIT",
@@ -39,6 +37,16 @@ const PRODUCT_LABELS = [
   "STOK TERBATAS",
   "REKOMENDASI"
 ];
+
+const ORDER_STATUSES = [
+  "Menunggu Pembayaran",
+  "Diproses",
+  "Selesai",
+  "Dibatalkan"
+];
+
+let categories = [];
+let products = [];
 
 // ========================================
 // FORMAT HARGA
@@ -90,9 +98,7 @@ async function loadCategories() {
   if (error) {
     categorySelect.innerHTML =
       '<option value="">Gagal memuat kategori</option>';
-
-    console.error(error);
-    return;
+    throw error;
   }
 
   categories = data || [];
@@ -232,6 +238,14 @@ addProductForm.addEventListener("submit", async function(event) {
       throw new Error("Nama dan kategori wajib diisi.");
     }
 
+    if (!Number.isSafeInteger(price) || price < 0) {
+      throw new Error("Harga harus berupa bilangan bulat minimal 0.");
+    }
+
+    if (!Number.isSafeInteger(stock) || stock < 0) {
+      throw new Error("Stok harus berupa bilangan bulat minimal 0.");
+    }
+
     if (label && !PRODUCT_LABELS.includes(label)) {
       throw new Error("Pilihan label tidak valid.");
     }
@@ -355,18 +369,14 @@ async function editProduct(product) {
       accept="image/jpeg,image/png,image/webp,image/gif"
     >
 
-    <div
-      id="edit-image-status"
-      style="font-size:12px;margin:8px 0;color:#A16F78"
-    >
+    <p id="edit-image-status">
       Foto lama tetap digunakan jika tidak memilih foto baru.
-    </div>
+    </p>
 
     <div style="display:flex;gap:10px;margin-top:18px">
       <button type="submit" id="edit-save-button">
         Simpan Perubahan ♡
       </button>
-
       <button type="button" id="edit-cancel-button">
         Batal
       </button>
@@ -427,11 +437,21 @@ async function editProduct(product) {
     saveButton.textContent = "Menyimpan...";
 
     try {
+      const price = Number(panel.elements.price.value);
+      const stock = Number(panel.elements.stock.value);
+
+      if (!Number.isSafeInteger(price) || price < 0) {
+        throw new Error("Harga tidak valid.");
+      }
+
+      if (!Number.isSafeInteger(stock) || stock < 0) {
+        throw new Error("Stok tidak valid.");
+      }
+
       const imageFile = imageInput.files[0];
       let imageUrl = product.image_url || null;
 
       if (imageFile) {
-        imageStatus.textContent = "Mengunggah foto... ♡";
         imageUrl = await uploadProductImage(imageFile);
       }
 
@@ -446,8 +466,8 @@ async function editProduct(product) {
         category_id: panel.elements.category_id.value,
         description: panel.elements.description.value.trim(),
         server: panel.elements.server.value.trim(),
-        price: Number(panel.elements.price.value),
-        stock: Number(panel.elements.stock.value),
+        price,
+        stock,
         label: selectedLabel || null,
         image_url: imageUrl
       };
@@ -461,9 +481,7 @@ async function editProduct(product) {
       if (error) throw error;
 
       if (!data || data.length === 0) {
-        throw new Error(
-          "Produk tidak diperbarui. Periksa izin UPDATE admin di Supabase."
-        );
+        throw new Error("Produk tidak diperbarui. Periksa izin UPDATE admin.");
       }
 
       overlay.remove();
@@ -473,7 +491,6 @@ async function editProduct(product) {
 
     } catch (error) {
       alert("Gagal menyimpan produk: " + error.message);
-
       saveButton.disabled = false;
       saveButton.textContent = "Simpan Perubahan ♡";
     }
@@ -502,197 +519,8 @@ async function deleteProduct(product) {
 }
 
 // ========================================
-// VERIFIKASI ADMIN
+// LOAD PESANAN
 // ========================================
-
-async function verifyAdmin() {
-  const {
-    data: { session }
-  } = await db.auth.getSession();
-
-  if (!session) return false;
-
-  const { data, error } = await db.rpc("is_admin");
-
-  if (error || data !== true) {
-    await db.auth.signOut();
-    return false;
-  }
-
-  loginSection.hidden = true;
-  dashboard.hidden = false;
-
-  await loadCategories();
-  await loadProducts();
-  await loadOrders();
-  await loadStock();
-  await loadStoreSettings();
-
-  return true;
-}
-
-
-// ========================================
-// LOGIN
-// ========================================
-
-loginForm.addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const button = document.getElementById("login-button");
-
-  button.disabled = true;
-  loginMessage.textContent = "Sedang login...";
-
-  try {
-    const email = document
-      .getElementById("admin-email")
-      .value.trim();
-
-    const password = document
-      .getElementById("admin-password")
-      .value;
-
-    const { error } = await db.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) throw error;
-
-    loginMessage.textContent = "Memeriksa akses admin...";
-
-    const { data, error: adminError } =
-      await db.rpc("is_admin");
-
-    if (adminError) throw adminError;
-
-    if (data !== true) {
-      await db.auth.signOut();
-      throw new Error("Akun belum terdaftar sebagai admin.");
-    }
-
-    loginSection.hidden = true;
-    dashboard.hidden = false;
-
-    loginMessage.textContent = "";
-
-    await loadCategories();
-    await loadProducts();
-    await loadOrders();
-    await loadStock();
-    await loadStoreSettings();
-
-  } catch (error) {
-    dashboard.hidden = true;
-    loginSection.hidden = false;
-
-    loginMessage.textContent =
-      "Gagal: " + error.message;
-
-    console.error("Login admin:", error);
-
-  } finally {
-    button.disabled = false;
-  }
-});
-
-// ========================================
-// LOGOUT
-// ========================================
-
-document.getElementById("logout-button")
-  .addEventListener("click", async function() {
-
-    const { error } = await db.auth.signOut();
-
-    if (error) {
-      alert("Gagal logout: " + error.message);
-      return;
-    }
-
-    dashboard.hidden = true;
-    loginSection.hidden = false;
-    loginForm.reset();
-
-    loginMessage.textContent = "Berhasil logout.";
-  });
-
-// ========================================
-// CEK SESSION
-// ========================================
-
-async function checkSession() {
-  try {
-    const {
-      data: { session },
-      error
-    } = await db.auth.getSession();
-
-    if (error) throw error;
-
-    if (!session) {
-      loginSection.hidden = false;
-      dashboard.hidden = true;
-      return;
-    }
-
-    const { data, error: adminError } =
-      await db.rpc("is_admin");
-
-    if (adminError) throw adminError;
-
-    if (data !== true) {
-      await db.auth.signOut();
-      loginSection.hidden = false;
-      dashboard.hidden = true;
-      loginMessage.textContent =
-        "Akun ini tidak memiliki akses admin.";
-      return;
-    }
-
-    loginSection.hidden = true;
-    dashboard.hidden = false;
-
-    await loadCategories();
-    await loadProducts();
-    await loadOrders();
-    await loadStock();
-    await loadStoreSettings();
-
-  } catch (error) {
-    dashboard.hidden = true;
-    loginSection.hidden = false;
-
-    loginMessage.textContent =
-      "Gagal memeriksa sesi: " + error.message;
-
-    console.error("Cek session:", error);
-  }
-}
-
-// ========================================
-// INISIALISASI ADMIN YUPISTORE 2027
-// ========================================
-
-document.addEventListener("DOMContentLoaded", async () => {
-  loginSection.hidden = false;
-  dashboard.hidden = true;
-
-  await checkSession();
-});
-
-
-// ========================================
-// MANAJEMEN PESANAN YUPISTORE 2027
-// ========================================
-
-const ORDER_STATUSES = [
-  "Menunggu Pembayaran",
-  "Diproses",
-  "Selesai",
-  "Dibatalkan"
-];
 
 async function loadOrders() {
   const orderList = document.getElementById("order-list");
@@ -740,7 +568,6 @@ async function loadOrders() {
       "Tanggal: " +
       new Date(order.created_at).toLocaleString("id-ID");
 
-    // STATUS PESANAN
     const statusLabel = document.createElement("label");
     statusLabel.textContent = "Status Pesanan";
 
@@ -772,147 +599,31 @@ async function loadOrders() {
       saveButton.disabled = true;
       saveButton.textContent = "Menyimpan...";
 
-      const { data: updated, error: updateError } = await db
-        .from("orders")
-        .update({ status: statusSelect.value })
-        .eq("id", order.id)
-        .select("id");
+      try {
+        const { data: updated, error: updateError } = await db
+          .from("orders")
+          .update({ status: statusSelect.value })
+          .eq("id", order.id)
+          .select("id");
 
-      if (updateError || !updated || updated.length === 0) {
-        alert(
-          "Gagal mengubah status: " +
-          (updateError?.message || "Periksa izin UPDATE.")
-        );
-      } else {
+        if (updateError) throw updateError;
+
+        if (!updated || updated.length === 0) {
+          throw new Error("Periksa izin UPDATE pesanan.");
+        }
+
         order.status = statusSelect.value;
         alert("Status berhasil diperbarui! ♡");
+
+      } catch (error) {
+        alert("Gagal mengubah status: " + error.message);
+
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Simpan Status ♡";
       }
-
-      saveButton.disabled = false;
-      saveButton.textContent = "Simpan Status ♡";
-    };
-// ========================================
-// INISIALISASI ADMIN YUPISTORE 2027
-// ========================================
-
-document.addEventListener("DOMContentLoaded", async () => {
-  loginSection.hidden = false;
-  dashboard.hidden = true;
-
-  await checkSession();
-});
-
-
-// ========================================
-// MANAJEMEN PESANAN YUPISTORE 2027
-// ========================================
-
-const ORDER_STATUSES = [
-  "Menunggu Pembayaran",
-  "Diproses",
-  "Selesai",
-  "Dibatalkan"
-];
-
-async function loadOrders() {
-  const orderList = document.getElementById("order-list");
-
-  if (!orderList) return;
-
-  orderList.textContent = "Memuat pesanan...";
-
-  const { data, error } = await db
-    .from("orders")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    orderList.textContent =
-      "Gagal memuat pesanan: " + error.message;
-    return;
-  }
-
-  orderList.innerHTML = "";
-
-  if (!data || data.length === 0) {
-    orderList.textContent = "Belum ada pesanan masuk ♡";
-    return;
-  }
-
-  data.forEach(order => {
-    const card = document.createElement("div");
-    card.className = "admin-product-card";
-
-    const title = document.createElement("h3");
-    title.textContent = "Pesanan #" + order.order_number;
-
-    const customer = document.createElement("p");
-    customer.textContent = "Nama: " + order.customer_name;
-
-    const whatsapp = document.createElement("p");
-    whatsapp.textContent = "WhatsApp: " + order.customer_whatsapp;
-
-    const total = document.createElement("p");
-    total.textContent = "Total: " + formatPrice(order.total);
-
-    const date = document.createElement("p");
-    date.textContent =
-      "Tanggal: " +
-      new Date(order.created_at).toLocaleString("id-ID");
-
-    // STATUS PESANAN
-    const statusLabel = document.createElement("label");
-    statusLabel.textContent = "Status Pesanan";
-
-    const statusSelect = document.createElement("select");
-
-    const currentStatus =
-      order.status || "Menunggu Pembayaran";
-
-    const statuses = [...ORDER_STATUSES];
-
-    if (!statuses.includes(currentStatus)) {
-      statuses.unshift(currentStatus);
-    }
-
-    statuses.forEach(status => {
-      const option = document.createElement("option");
-      option.value = status;
-      option.textContent = status;
-      statusSelect.appendChild(option);
-    });
-
-    statusSelect.value = currentStatus;
-
-    const saveButton = document.createElement("button");
-    saveButton.type = "button";
-    saveButton.textContent = "Simpan Status ♡";
-
-    saveButton.onclick = async () => {
-      saveButton.disabled = true;
-      saveButton.textContent = "Menyimpan...";
-
-      const { data: updated, error: updateError } = await db
-        .from("orders")
-        .update({ status: statusSelect.value })
-        .eq("id", order.id)
-        .select("id");
-
-      if (updateError || !updated || updated.length === 0) {
-        alert(
-          "Gagal mengubah status: " +
-          (updateError?.message || "Periksa izin UPDATE.")
-        );
-      } else {
-        order.status = statusSelect.value;
-        alert("Status berhasil diperbarui! ♡");
-      }
-
-      saveButton.disabled = false;
-      saveButton.textContent = "Simpan Status ♡";
     };
 
-    // DETAIL PRODUK
     const detailButton = document.createElement("button");
     detailButton.type = "button";
     detailButton.textContent = "Lihat Detail Produk ♡";
@@ -944,8 +655,7 @@ async function loadOrders() {
       detailContainer.innerHTML = "";
 
       if (!items || items.length === 0) {
-        detailContainer.textContent =
-          "Tidak ada detail produk.";
+        detailContainer.textContent = "Tidak ada detail produk.";
         return;
       }
 
@@ -981,25 +691,14 @@ async function loadOrders() {
   });
 }
 
-
 // ========================================
-// TOMBOL MUAT ULANG PESANAN
-// ========================================
-
-const refreshOrdersButton =
-  document.getElementById("refresh-orders");
-
-if (refreshOrdersButton) {
-  refreshOrdersButton.addEventListener("click", loadOrders);
-}
-
-    
-// ========================================
-// MANAJEMEN STOK YUPISTORE 2027
+// LOAD STOK
 // ========================================
 
 async function loadStock() {
   const stockList = document.getElementById("stock-list");
+
+  if (!stockList) return;
 
   stockList.textContent = "Memuat data stok...";
 
@@ -1029,8 +728,7 @@ async function loadStock() {
     name.textContent = product.name;
 
     const currentStock = document.createElement("p");
-    currentStock.textContent =
-      "Stok saat ini: " + product.stock;
+    currentStock.textContent = "Stok saat ini: " + product.stock;
 
     const input = document.createElement("input");
     input.type = "number";
@@ -1058,150 +756,22 @@ async function loadStock() {
       saveButton.disabled = true;
       saveButton.textContent = "Menyimpan...";
 
-      const { data: updated, error: updateError } = await db
-        .from("products")
-        .update({ stock: newStock })
-        .eq("id", product.id)
-        .select("id");
+      try {
+        const { data: updated, error: updateError } = await db
+          .from("products")
+          .update({ stock: newStock })
+          .eq("id", product.id)
+          .select("id");
 
-      if (updateError || !updated || updated.length === 0) {
-        alert(
-          "Gagal memperbarui stok: " +
-          (updateError?.message || "Periksa izin UPDATE admin.")
-        );
-      } else {
+        if (updateError) throw updateError;
+
+        if (!updated || updated.length === 0) {
+          throw new Error("Periksa izin UPDATE produk.");
+        }
+
         product.stock = newStock;
         currentStock.textContent = "Stok saat ini: " + newStock;
         alert("Stok berhasil diperbarui! ♡");
-      }
 
-      saveButton.disabled = false;
-      saveButton.textContent = "Simpan Stok ♡";
-    };
-
-    card.append(name, currentStock, input, saveButton);
-    stockList.appendChild(card);
-  });
-}
-
-// TOMBOL MUAT ULANG STOK
-const refreshStockButton =
-  document.getElementById("refresh-stock");
-
-if (refreshStockButton) {
-  refreshStockButton.addEventListener("click", loadStock);
-}
-
-// ========================================
-// PENGATURAN TOKO YUPISTORE
-// ========================================
-
-async function loadStoreSettings() {
-  const { data, error } = await db
-    .from("store_settings")
-    .select("*")
-    .eq("id", 1)
-    .maybeSingle();
-
-  if (error) {
-    console.error("Gagal memuat pengaturan:", error);
-    return;
-  }
-
-  if (!data) return;
-
-  document.getElementById("store-name").value =
-    data.store_name || "YupiStore";
-
-  document.getElementById("store-status").value =
-    String(data.is_open);
-
-  document.getElementById("store-announcement").value =
-    data.announcement || "";
-}
-
-// ========================================
-// SIMPAN PENGATURAN TOKO
-// ========================================
-
-async function saveStoreSettings() {
-  const button = document.getElementById("save-store-settings");
-  const message = document.getElementById("store-settings-message");
-
-  const storeName =
-    document.getElementById("store-name").value.trim();
-
-  const isOpen =
-    document.getElementById("store-status").value === "true";
-
-  const announcement =
-    document.getElementById("store-announcement").value.trim();
-
-  if (!storeName) {
-    message.textContent = "Nama toko wajib diisi.";
-    return;
-  }
-
-  button.disabled = true;
-  message.textContent = "Menyimpan pengaturan...";
-
-  try {
-    const { data, error } = await db
-      .from("store_settings")
-      .update({
-        store_name: storeName,
-        is_open: isOpen,
-        announcement: announcement,
-        updated_at: new Date().toISOString()
-      })
-      .eq("id", 1)
-      .select("id");
-
-    if (error) throw error;
-
-    if (!data || data.length === 0) {
-      throw new Error(
-        "Data toko tidak ditemukan atau akses UPDATE ditolak."
-      );
-    }
-
-    message.textContent =
-      "Pengaturan toko berhasil disimpan ♡";
-
-  } catch (error) {
-    console.error("Gagal menyimpan pengaturan:", error);
-
-    message.textContent =
-      "Gagal menyimpan: " + error.message;
-
-  } finally {
-    button.disabled = false;
-  }
-}
-
-
-// ========================================
-// TOMBOL SIMPAN PENGATURAN TOKO
-// ========================================
-
-const saveStoreSettingsButton =
-  document.getElementById("save-store-settings");
-
-if (saveStoreSettingsButton) {
-  saveStoreSettingsButton.addEventListener(
-    "click",
-    saveStoreSettings
-  );
-}
-
-// ========================================
-// INISIALISASI ADMIN YUPISTORE 2027
-// ========================================
-
-document.addEventListener("DOMContentLoaded", async () => {
-  loginSection.hidden = false;
-  dashboard.hidden = true;
-
-  await checkSession();
-});
-
+      } catch (error) {
+        alert("Gagal memperbarui stok: " + error
