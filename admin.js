@@ -850,18 +850,6 @@ async function loadStock() {
   });
 }
 
-      date,
-      statusLabel,
-      statusSelect,
-      saveButton,
-      detailButton,
-      detailContainer
-    );
-
-    orderList.appendChild(card);
-  });
-}
-
 // ========================================
 // LOAD STOK
 // ========================================
