@@ -612,9 +612,17 @@ async function checkSession() {
 
 checkSession();
 
+
 // ========================================
-// MANAJEMEN PESANAN YUPISTORE
+// MANAJEMEN PESANAN YUPISTORE 2027
 // ========================================
+
+const ORDER_STATUSES = [
+  "Menunggu Pembayaran",
+  "Diproses",
+  "Selesai",
+  "Dibatalkan"
+];
 
 async function loadOrders() {
   const orderList = document.getElementById("order-list");
@@ -643,21 +651,98 @@ async function loadOrders() {
     const card = document.createElement("div");
     card.className = "admin-product-card";
 
-    const date = new Date(order.created_at)
-      .toLocaleString("id-ID");
+    const title = document.createElement("h3");
+    title.textContent = "Pesanan #" + order.order_number;
 
-    card.innerHTML = `
-      <h3>Pesanan #${order.order_number}</h3>
-      <p>Nama: ${order.customer_name}</p>
-      <p>WhatsApp: ${order.customer_whatsapp}</p>
-      <p>Total: Rp ${Number(order.total).toLocaleString("id-ID")}</p>
-      <p>Status: ${order.status}</p>
-      <p>Tanggal: ${date}</p>
-    `;
+    const customer = document.createElement("p");
+    customer.textContent = "Nama: " + order.customer_name;
+
+    const whatsapp = document.createElement("p");
+    whatsapp.textContent =
+      "WhatsApp: " + order.customer_whatsapp;
+
+    const total = document.createElement("p");
+    total.textContent = "Total: " + formatPrice(order.total);
+
+    const date = document.createElement("p");
+    date.textContent = "Tanggal: " +
+      new Date(order.created_at).toLocaleString("id-ID");
+
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Status Pesanan";
+
+    const statusSelect = document.createElement("select");
+
+    const currentStatus = order.status || "Menunggu Pembayaran";
+    const statuses = [...ORDER_STATUSES];
+
+    if (!statuses.includes(currentStatus)) {
+      statuses.unshift(currentStatus);
+    }
+
+    statuses.forEach(status => {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+      statusSelect.appendChild(option);
+    });
+
+    statusSelect.value = currentStatus;
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.textContent = "Simpan Status ♡";
+
+    saveButton.onclick = async () => {
+      const newStatus = statusSelect.value;
+
+      saveButton.disabled = true;
+      saveButton.textContent = "Menyimpan...";
+
+      const { data: updated, error: updateError } = await db
+        .from("orders")
+        .update({ status: newStatus })
+        .eq("id", order.id)
+        .select("id");
+
+      if (updateError || !updated || updated.length === 0) {
+        alert(
+          "Gagal mengubah status: " +
+          (updateError?.message || "Periksa izin UPDATE admin.")
+        );
+
+        saveButton.disabled = false;
+        saveButton.textContent = "Simpan Status ♡";
+        return;
+      }
+
+      order.status = newStatus;
+
+      alert("Status pesanan berhasil diperbarui! ♡");
+
+      saveButton.disabled = false;
+      saveButton.textContent = "Simpan Status ♡";
+    };
+
+    card.append(
+      title,
+      customer,
+      whatsapp,
+      total,
+      date,
+      statusLabel,
+      statusSelect,
+      saveButton
+    );
 
     orderList.appendChild(card);
   });
 }
+
+// REFRESH PESANAN
+document
+  .getElementById("refresh-orders")
+  .addEventListener("click", loadOrders);
 
 // Tombol refresh pesanan
 document
