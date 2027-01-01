@@ -222,24 +222,25 @@ function renderProducts() {
     card.appendChild(stock);
 
     // TOMBOL KERANJANG
-    const addButton = document.createElement("button");
-    addButton.className = "add-to-cart";
+const addButton = document.createElement("button");
+addButton.className = "add-to-cart";
 
-    if (isOutOfStock) {
-      addButton.textContent = "Stok Habis";
-      addButton.disabled = true;
-    } else {
-      addButton.textContent = "Tambah ke Keranjang";
+if (!isStoreOpen) {
+  addButton.textContent = "Toko Sedang Tutup";
+  addButton.disabled = true;
+} else if (isOutOfStock) {
+  addButton.textContent = "Stok Habis";
+  addButton.disabled = true;
+} else {
+  addButton.textContent = "Tambah ke Keranjang";
 
-      addButton.onclick = () => {
-        addToCart(product.id);
-      };
-    }
-
-    card.appendChild(addButton);
-    container.appendChild(card);
-  });
+  addButton.onclick = () => {
+    addToCart(product.id);
+  };
 }
+
+card.appendChild(addButton);
+container.appendChild(card);
 
 // =====================================
 // KERANJANG BELANJA
