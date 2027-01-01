@@ -374,6 +374,22 @@ function removeFromCart(productId) {
   renderCart();
 }
 
+// ========================================
+// STATUS TOMBOL CHECKOUT
+// ========================================
+
+function updateCheckoutButton() {
+  const button = document.getElementById("checkout-button");
+
+  if (!button) return;
+
+  button.disabled = !isStoreOpen;
+
+  button.textContent = isStoreOpen
+    ? "Lanjut Checkout"
+    : "Toko Sedang Tutup";
+}
+
 // =====================================
 // BUKA DAN TUTUP KERANJANG
 // =====================================
