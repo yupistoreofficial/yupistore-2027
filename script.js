@@ -515,5 +515,10 @@ async function loadStoreAnnouncement() {
   announcementSection.hidden = false;
 }
 
+<!-- STATUS TOKO -->
+<section id="store-status-banner" class="store-status-banner" hidden>
+  <p id="store-status-text"></p>
+</section>
+
 // MUAT PENGUMUMAN SAAT HALAMAN DIBUKA
 loadStoreAnnouncement();
