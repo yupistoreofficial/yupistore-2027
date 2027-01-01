@@ -929,14 +929,12 @@ if (refreshOrdersButton) {
 
 
 // REFRESH PESANAN
-document
-  .getElementById("refresh-orders")
-  .addEventListener("click", loadOrders);
+const refreshOrdersButton =
+  document.getElementById("refresh-orders");
 
-// Tombol refresh pesanan
-document
-  .getElementById("refresh-orders")
-  .addEventListener("click", loadOrders);
+if (refreshOrdersButton) {
+  refreshOrdersButton.addEventListener("click", loadOrders);
+}
 
     
 // ========================================
@@ -1030,9 +1028,12 @@ async function loadStock() {
 }
 
 // TOMBOL MUAT ULANG STOK
-document
-  .getElementById("refresh-stock")
-  .addEventListener("click", loadStock);
+const refreshStockButton =
+  document.getElementById("refresh-stock");
+
+if (refreshStockButton) {
+  refreshStockButton.addEventListener("click", loadStock);
+}
 
 // ========================================
 // PENGATURAN TOKO YUPISTORE
@@ -1104,9 +1105,15 @@ async function saveStoreSettings() {
   message.textContent = "Pengaturan toko berhasil disimpan ♡";
 }
 
-document
-  .getElementById("save-store-settings")
-  .addEventListener("click", saveStoreSettings);
+const saveStoreSettingsButton =
+  document.getElementById("save-store-settings");
+
+if (saveStoreSettingsButton) {
+  saveStoreSettingsButton.addEventListener(
+    "click",
+    saveStoreSettings
+  );
+}
 
     // ========================================
 // INISIALISASI ADMIN YUPISTORE 2027
