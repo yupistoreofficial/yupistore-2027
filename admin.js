@@ -8,7 +8,7 @@ const SUPABASE_URL =
 
 // Masukkan publishable key lama milik YupiStore.
 const SUPABASE_KEY =
-  "PASTE_PUBLISHABLE_KEY_LAMA_DI_SINI";
+  "sb_publishable_X6X68pSHwx4nx6BLyiIjWg_XWSfdqg0";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
