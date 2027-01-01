@@ -1303,6 +1303,20 @@ async function checkSession() {
 // INISIALISASI ADMIN
 // ========================================
 
+const refreshActivityButton =
+  document.getElementById("refresh-activity");
+
+if (refreshActivityButton) {
+  refreshActivityButton.addEventListener("click", loadActivity);
+}
+
+const activityMenuLink =
+  document.querySelector('#admin-menu a[href="#activity"]');
+
+if (activityMenuLink) {
+  activityMenuLink.addEventListener("click", loadActivity);
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   loginSection.hidden = false;
   dashboard.hidden = true;
