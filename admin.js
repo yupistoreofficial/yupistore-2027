@@ -946,6 +946,10 @@ async function loadStoreSettings() {
     data.announcement || "";
 }
 
+// ========================================
+// SIMPAN PENGATURAN TOKO
+// ========================================
+
 async function saveStoreSettings() {
   const button = document.getElementById("save-store-settings");
   const message = document.getElementById("store-settings-message");
@@ -967,35 +971,38 @@ async function saveStoreSettings() {
   button.disabled = true;
   message.textContent = "Menyimpan pengaturan...";
 
-  const { error } = await db
-    .from("store_settings")
-    .upsert({
-      id: 1,
-      store_name: storeName,
-      is_open: isOpen,
-      announcement: announcement,
-      updated_at: new Date().toISOString()
-    });
+  try {
+    const { data, error } = await db
+      .from("store_settings")
+      .update({
+        store_name: storeName,
+        is_open: isOpen,
+        announcement: announcement,
+        updated_at: new Date().toISOString()
+      })
+      .eq("id", 1)
+      .select("id");
 
-  button.disabled = false;
+    if (error) throw error;
 
-  if (error) {
-    console.error(error);
-    message.textContent = "Gagal menyimpan pengaturan toko.";
-    return;
+    if (!data || data.length === 0) {
+      throw new Error(
+        "Data toko tidak ditemukan atau akses UPDATE ditolak."
+      );
+    }
+
+    message.textContent =
+      "Pengaturan toko berhasil disimpan ♡";
+
+  } catch (error) {
+    console.error("Gagal menyimpan pengaturan:", error);
+
+    message.textContent =
+      "Gagal menyimpan: " + error.message;
+
+  } finally {
+    button.disabled = false;
   }
-
-  message.textContent = "Pengaturan toko berhasil disimpan ♡";
-}
-
-const saveStoreSettingsButton =
-  document.getElementById("save-store-settings");
-
-if (saveStoreSettingsButton) {
-  saveStoreSettingsButton.addEventListener(
-    "click",
-    saveStoreSettings
-  );
 }
 
     // ========================================
