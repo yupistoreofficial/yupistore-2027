@@ -526,6 +526,7 @@ async function verifyAdmin() {
   await loadProducts();
   await loadOrders();
   await loadStock();
+  await loadStoreSettings();
 
   return true;
 }
