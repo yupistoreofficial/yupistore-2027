@@ -17,36 +17,43 @@
   </div>
 </header>
 
-<!-- LOGIN DINONAKTIFKAN SEMENTARA -->
-<section id="admin-login" hidden>
+<!-- LOGIN ADMIN -->
+<section id="admin-login">
   <h2>Admin Login ♡</h2>
+
   <form id="login-form">
     <label for="admin-email">Email Admin</label>
-    <input type="email" id="admin-email">
+    <input type="email" id="admin-email" required>
 
     <label for="admin-password">Password</label>
-    <input type="password" id="admin-password">
+    <input type="password" id="admin-password" required>
 
-    <button type="submit" id="login-button">Login</button>
+    <button type="submit" id="login-button">Login ♡</button>
   </form>
+
   <p id="login-message"></p>
 </section>
 
-<main id="admin-dashboard">
+<!-- DASHBOARD ADMIN -->
+<main id="admin-dashboard" hidden>
 
   <section class="welcome">
     <div class="welcome-content">
       <span class="welcome-tag">♡ YUPISTORE MANAGEMENT ♡</span>
       <h2>Welcome, Admin!</h2>
       <p>Kelola toko YupiStore dengan mudah dan nyaman.</p>
+      <button type="button" id="logout-button">Logout</button>
     </div>
+
     <div class="welcome-decoration">
       <span class="welcome-sheep">🐑</span>
     </div>
   </section>
 
+  <!-- MENU UTAMA -->
   <section id="admin-menu">
     <h2>Menu Utama ♡</h2>
+
     <div class="admin-grid">
       <a href="#products">📦<br>Kelola Produk</a>
       <a href="#orders">🛍️<br>Daftar Pesanan</a>
@@ -55,11 +62,13 @@
     </div>
   </section>
 
+  <!-- PRODUK -->
   <section id="products">
     <h2>Kelola Produk ♡</h2>
     <p>Tambah dan kelola katalog produk YupiStore.</p>
 
     <h3>Tambah Produk Baru</h3>
+
     <form id="add-product-form">
       <label for="new-name">Nama Produk</label>
       <input type="text" id="new-name" required>
@@ -107,31 +116,39 @@
     <div id="product-list">Memuat produk...</div>
   </section>
 
+  <!-- PESANAN -->
   <section id="orders">
     <h2>Daftar Pesanan ♡</h2>
     <p>Kelola pesanan pelanggan YupiStore.</p>
+
     <button type="button" id="refresh-orders">
       Muat Ulang Pesanan
     </button>
+
     <div id="order-list"></div>
   </section>
 
+  <!-- STOK -->
   <section id="stock">
     <h2>Manajemen Stok ♡</h2>
     <p>Pantau persediaan produk YupiStore.</p>
+
     <button type="button" id="refresh-stock">
       Muat Ulang Stok
     </button>
+
     <div id="stock-list"></div>
   </section>
 
+  <!-- PENGATURAN TOKO -->
   <section id="settings">
     <h2>Pengaturan Toko ♡</h2>
-    <p>Atur informasi dan status toko.</p>
+    <p>Atur informasi dan status YupiStore.</p>
 
     <div class="settings-card">
       <label for="store-name">Nama Toko</label>
-      <input type="text" id="store-name" placeholder="YupiStore">
+      <input type="text" id="store-name"
+        placeholder="YupiStore">
 
       <label for="store-status">Status Toko</label>
       <select id="store-status">
@@ -158,7 +175,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="admin.js"></script>
+<script src="admin.js"></script>
 
 </body>
 </html>
