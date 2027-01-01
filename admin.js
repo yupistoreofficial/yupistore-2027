@@ -612,9 +612,8 @@ async function checkSession() {
   }
 }
 
-checkSession();
-// checkSession(); 
 // Login sementara dinonaktifkan selama pengembangan.
+// checkSession();
 
 
 // ========================================
