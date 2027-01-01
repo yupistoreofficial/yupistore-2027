@@ -338,43 +338,204 @@ async function editProduct(product) {
       label: formData.get("label").trim()
     };
 
-    const { error } = await db
-      .from("products")
-      .update(updates)
-      .eq("id", product.id);
-
-    if (error) {
-      alert("Gagal menyimpan: " + error.message);
-      return;
-    }
-
-    overlay.remove();
-    await loadProducts();
-    alert("Produk berhasil diperbarui ♡");
-  };
+    
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
-  const { error } = await db
-    .from("products")
-    .update({
-      name: name.trim(),
-      category_id: selectedCategory.id,
-      description: description.trim(),
-      server: server.trim(),
-      price: Number(price),
-      stock: Number(stock),
-      label: label.trim(),
-      image_url: imageUrl
-    })
-    .eq("id", product.id);
+// ========================================
+// EDIT PRODUK — PREMIUM FINAL
+// ========================================
 
-  if (error) {
-    alert("Gagal mengedit produk: " + error.message);
+async function editProduct(product) {
+  const { data: categoryData, error: categoryError } = await db
+    .from("categories")
+    .select("id, name")
+    .order("sort_order", { ascending: true });
+
+  if (categoryError) {
+    alert("Gagal memuat kategori: " + categoryError.message);
     return;
   }
 
-  alert("Produk berhasil diperbarui! ♡");
-  await loadProducts();
+  const overlay = document.createElement("div");
+
+  overlay.style.cssText = `
+    position: fixed;
+    inset: 0;
+    background: rgba(50,35,35,.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 9999;
+  `;
+
+  const panel = document.createElement("form");
+
+  panel.style.cssText = `
+    background: #FFF8ED;
+    width: 100%;
+    max-width: 430px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+    border-radius: 20px;
+    color: #79523D;
+    box-sizing: border-box;
+  `;
+
+  panel.innerHTML = `
+    <h2>Edit Produk ♡</h2>
+
+    <label>Nama Produk</label>
+    <input name="name" required>
+
+    <label>Kategori</label>
+    <select name="category_id" required>
+      ${categoryData.map(c => `
+        <option value="${escapeHtml(c.id)}">
+          ${escapeHtml(c.name)}
+        </option>
+      `).join("")}
+    </select>
+
+    <label>Deskripsi</label>
+    <input name="description">
+
+    <label>Server</label>
+    <input name="server">
+
+    <label>Harga</label>
+    <input name="price" type="number" min="0" required>
+
+    <label>Stok</label>
+    <input name="stock" type="number" min="0" required>
+
+    <label>Label</label>
+    <input name="label">
+
+    <label>Foto Produk</label>
+    <input
+      name="image"
+      type="file"
+      accept="image/jpeg,image/png,image/webp,image/gif"
+    >
+
+    <div id="edit-image-status"
+      style="font-size:12px;margin:8px 0;color:#A16F78">
+      Foto lama tetap digunakan jika tidak memilih foto baru.
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button type="submit" id="edit-save-button">
+        Simpan Perubahan ♡
+      </button>
+
+      <button type="button" id="edit-cancel-button">
+        Batal
+      </button>
+    </div>
+  `;
+
+  panel.querySelectorAll("input, select").forEach(el => {
+    el.style.cssText = `
+      display:block;
+      width:100%;
+      box-sizing:border-box;
+      padding:11px;
+      margin:6px 0 13px;
+      border:1px solid #EAD5D9;
+      border-radius:10px;
+      background:white;
+    `;
+  });
+
+  overlay.appendChild(panel);
+  document.body.appendChild(overlay);
+
+  const form = panel;
+  const imageInput = form.elements.image;
+  const imageStatus = form.querySelector("#edit-image-status");
+  const saveButton = form.querySelector("#edit-save-button");
+
+  form.elements.name.value = product.name || "";
+  form.elements.category_id.value = String(product.category_id);
+  form.elements.description.value = product.description || "";
+  form.elements.server.value = product.server || "";
+  form.elements.price.value = product.price ?? 0;
+  form.elements.stock.value = product.stock ?? 0;
+  form.elements.label.value = product.label || "";
+
+  imageInput.onchange = () => {
+    imageStatus.textContent = imageInput.files[0]
+      ? "Foto baru dipilih: " + imageInput.files[0].name
+      : "Foto lama tetap digunakan.";
+  };
+
+  form.querySelector("#edit-cancel-button").onclick = () => {
+    overlay.remove();
+  };
+
+  form.onsubmit = async event => {
+    event.preventDefault();
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Menyimpan...";
+
+    try {
+      const imageFile = imageInput.files[0];
+
+      let imageUrl = product.image_url || null;
+
+      if (imageFile) {
+        imageStatus.textContent = "Mengunggah foto... ♡";
+        imageUrl = await uploadProductImage(imageFile);
+      }
+
+      const updates = {
+        name: form.elements.name.value.trim(),
+        category_id: form.elements.category_id.value,
+        description: form.elements.description.value.trim(),
+        server: form.elements.server.value.trim(),
+        price: Number(form.elements.price.value),
+        stock: Number(form.elements.stock.value),
+        label: form.elements.label.value.trim(),
+        image_url: imageUrl
+      };
+
+      const { data, error } = await db
+        .from("products")
+        .update(updates)
+        .eq("id", product.id)
+        .select("id");
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error(
+          "Tidak ada produk yang diperbarui. Periksa izin UPDATE admin di Supabase."
+        );
+      }
+
+      overlay.remove();
+      await loadProducts();
+
+      alert("Produk berhasil diperbarui! ♡");
+
+    } catch (error) {
+      alert("Gagal menyimpan produk: " + error.message);
+
+      saveButton.disabled = false;
+      saveButton.textContent = "Simpan Perubahan ♡";
+    }
+  };
 }
 
 // ========================================
