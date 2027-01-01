@@ -1105,6 +1105,7 @@ async function verifyAdmin() {
 // LOGIN
 // ========================================
 
+alert("FUNGSI LOGIN TERPASANG");
 loginForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
