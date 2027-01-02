@@ -100,9 +100,9 @@ const allOrders = (orders || []).filter(order =>
   new Date(order.created_at) >= startDate &&
   new Date(order.created_at) <= now
 );
-    const completed = allOrders.filter(
-      order => order.status === "Selesai"
-    );
+    const completed = allOrders.filter(order =>
+      String(order.status || "").trim().toLowerCase() === "selesai"
+);
 
     let income = 0;
 
