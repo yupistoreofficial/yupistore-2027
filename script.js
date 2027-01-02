@@ -20,6 +20,7 @@ const db = window.supabase.createClient(
 
 let selectedCategory = "all";
 let allProducts = [];
+let categoryNamesById = {};
 let cart = [];
 let isStoreOpen = false;
 
@@ -55,8 +56,11 @@ async function loadCategories() {
   }
 
   container.innerHTML = "";
+  categoryNamesById = {};
 
   (data || []).forEach(category => {
+    categoryNamesById[category.id] = category.name;
+
     const button = document.createElement("button");
 
     button.textContent = category.name;
