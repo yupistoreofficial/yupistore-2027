@@ -1,101 +1,54 @@
-/* YUPISTORE — WELCOME MOBILE FINAL */
+/* YUPISTORE — WELCOME FINAL FIX */
 
 @media (max-width: 480px) {
-
-  .welcome {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    padding: 18px 15px 12px !important;
-    margin: 9px 4px !important;
-    border-radius: 20px !important;
-  }
-
-  .welcome-content {
-    width: 100% !important;
-    max-width: 100% !important;
-    text-align: center !important;
-    padding: 0 !important;
-  }
-
-  .welcome-tag {
-    font-size: 8px !important;
-    padding: 4px 8px !important;
-  }
-
-  .welcome h2 {
-    font-size: 21px !important;
-    line-height: 1.15 !important;
-    margin: 8px 0 !important;
-  }
-
-  .welcome-content p {
-    font-size: 11px !important;
-    line-height: 1.4 !important;
-    margin: 7px 0 !important;
-  }
-
-  .welcome-button {
-    display: inline-block !important;
-    margin: 7px 0 0 !important;
-    padding: 8px 15px !important;
-    font-size: 11px !important;
-  }
-
-  .welcome-decoration {
-    position: relative !important;
-    width: 100% !important;
-    min-height: 125px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    gap: 0 !important;
-  }
-
-  .welcome-sheep {
-  font-size: 100px !important;
-  min-width: 0 !important;
-  line-height: 1 !important;
-  position: relative !important;
-  z-index: 1 !important;
-  }
-
-  .welcome-flower {
-    position: absolute !important;
-    left: 65% !important;
-    top: 22px !important;
-    font-size: 19px !important;
-  }
-
-  .welcome-leaf {
-    position: absolute !important;
-    left: 77% !important;
-    bottom: 8px !important;
-    font-size: 25px !important;
-  }
+.welcome {
+display: flex !important;
+flex-direction: column !important;
+align-items: center !important;
+justify-content: center !important;
+gap: 12px !important;
+padding: 18px 15px !important;
 }
 
-/* FINAL FIX — WELCOME SHEEP */
+.welcome-content {
+width: 100% !important;
+max-width: 100% !important;
+text-align: center !important;
+}
 
-@media (max-width: 480px) {
-  .welcome .welcome-decoration {
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 125px !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    margin-top: 8px !important;
-    padding: 0 !important;
-  }
+.welcome-decoration {
+position: relative !important;
+display: flex !important;
+width: 100% !important;
+min-width: 0 !important;
+min-height: 120px !important;
+align-items: center !important;
+justify-content: center !important;
+padding: 0 !important;
+margin: 0 !important;
+gap: 0 !important;
+}
 
-  .welcome .welcome-decoration .welcome-sheep {
-    font-size: 100px !important;
-    min-width: 0 !important;
-    line-height: 1 !important;
-  }
+.welcome-sheep {
+display: block !important;
+font-size: 100px !important;
+min-width: 0 !important;
+line-height: 1 !important;
+position: relative !important;
+animation: none !important;
+}
+
+.welcome-flower {
+position: absolute !important;
+left: 65% !important;
+top: 10px !important;
+font-size: 19px !important;
+}
+
+.welcome-leaf {
+position: absolute !important;
+left: 75% !important;
+bottom: 5px !important;
+font-size: 25px !important;
+}
 }
