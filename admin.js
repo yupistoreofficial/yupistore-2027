@@ -1727,3 +1727,44 @@ document.addEventListener("click", function(event) {
   }
 });
 
+
+/* YUPISTORE ADMIN — WINDOW SYSTEM */
+
+document.addEventListener("click", function(event) {
+  const closeButton = event.target.closest(".window-close");
+
+  if (closeButton) {
+    event.preventDefault();
+
+    const section = closeButton.closest("section");
+    if (section) {
+      section.classList.remove("window-open");
+    }
+    return;
+  }
+
+  const menuButton = event.target.closest("[data-window]");
+
+  if (menuButton) {
+    const section = document.getElementById(
+      menuButton.dataset.window
+    );
+
+    if (section) {
+      section.classList.add("window-open");
+
+      if (!section.querySelector(".window-close")) {
+        const close = document.createElement("button");
+        close.type = "button";
+        close.className = "window-close";
+        close.textContent = "× Tutup";
+
+        section.querySelector("h2")?.after(close);
+      }
+
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+});
+
+
