@@ -1,3 +1,4 @@
+
 /* YUPISTORE — WELCOME ANIMALS */
 
 .welcome {
@@ -31,105 +32,8 @@
   display: inline-block;
   font-size: 34px !important;
   line-height: 1 !important;
-  animation: animal-chase 1.2s ease-in-out infinite;
-}
-
-.welcome-animals .animal:nth-child(2) {
-  animation-delay: .12s;
-}
-
-.welcome-animals .animal:nth-child(3) {
-  animation-delay: .24s;
-}
-
-.welcome-animals .animal:nth-child(4) {
-  animation-delay: .36s;
-}
-
-.welcome-animals .animal:nth-child(5) {
-  animation-delay: .48s;
-}
-
-.welcome-animals .animal:nth-child(6) {
-  animation-delay: .60s;
-}
-
-@keyframes animal-chase {
-  0%, 100% {
-    transform: translateY(0) translateX(0);
-  }
-  50% {
-    transform: translateY(-5px) translateX(2px);
-  }
-}
-
-@media (max-width: 600px) {
-  .welcome {
-    flex-direction: column !important;
-    gap: 5px !important;
-    padding: 15px 14px 10px !important;
-  }
-
-  .welcome-decoration {
-    margin: 0 !important;
-  }
-
-  .welcome-animals {
-    gap: 2px;
-  }
-
-  .welcome-animals .animal {
-    font-size: clamp(24px, 6.5vw, 30px) !important;
-  }
-}
-
-/* FORCE ANIMAL ANIMATION */
-
-.welcome-animals .animal {
-  animation: yupi-animal-run 0.7s ease-in-out infinite !important;
   transform-origin: center bottom;
-  will-change: transform;
-}
-
-.welcome-animals .animal:nth-child(2) {
-  animation-delay: 0.1s !important;
-}
-
-.welcome-animals .animal:nth-child(3) {
-  animation-delay: 0.2s !important;
-}
-
-.welcome-animals .animal:nth-child(4) {
-  animation-delay: 0.3s !important;
-}
-
-.welcome-animals .animal:nth-child(5) {
-  animation-delay: 0.4s !important;
-}
-
-.welcome-animals .animal:nth-child(6) {
-  animation-delay: 0.5s !important;
-}
-
-@keyframes yupi-animal-run {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  25% {
-    transform: translateY(-7px) rotate(-5deg);
-  }
-  50% {
-    transform: translateY(0) rotate(0deg);
-  }
-  75% {
-    transform: translateY(-4px) rotate(5deg);
-  }
-}
-
-/* ANIMAL CHASING SIDEWAYS */
-
-.welcome-animals .animal {
-  animation: yupi-chase-side 0.9s ease-in-out infinite !important;
+  animation: yupi-chase 0.8s ease-in-out infinite !important;
   will-change: transform;
 }
 
@@ -153,11 +57,31 @@
   animation-delay: .60s !important;
 }
 
-@keyframes yupi-chase-side {
+@keyframes yupi-chase {
   0%, 100% {
-    transform: translateX(-7px) translateY(0);
+    transform: translateX(-9px) translateY(0);
   }
   50% {
-    transform: translateX(7px) translateY(-3px);
+    transform: translateX(9px) translateY(-4px);
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome {
+    flex-direction: column !important;
+    gap: 5px !important;
+    padding: 15px 14px 10px !important;
+  }
+
+  .welcome-decoration {
+    margin: 0 !important;
+  }
+
+  .welcome-animals {
+    gap: 2px;
+  }
+
+  .welcome-animals .animal {
+    font-size: clamp(24px, 6.5vw, 30px) !important;
   }
 }
