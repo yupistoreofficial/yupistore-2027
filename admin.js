@@ -1375,20 +1375,6 @@ document.getElementById("logout-button")
   });
 
 // ========================================
-// TOMBOL MUAT ULANG PESANAN
-// ========================================
-
-const refreshReportButton =
-  document.getElementById("refresh-report");
-
-if (refreshReportButton) {
-  refreshReportButton.addEventListener(
-    "click",
-    loadPurchaseReport
-  );
-}
-
-// ========================================
 // TOMBOL MUAT ULANG STOK
 // ========================================
 
