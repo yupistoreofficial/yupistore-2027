@@ -60,6 +60,7 @@
       <a href="#stock">📊<br>Manajemen Stok</a>
       <a href="#settings">⚙️<br>Pengaturan Toko</a>
       <a href="#activity">📋<br>Riwayat Aktivitas</a>
+      <a href="#purchase-report">📈<br>Rekap Pembelian</a>
     </div>
   </section>
 
@@ -129,6 +130,43 @@
     <div id="order-list"></div>
   </section>
 
+<!-- REKAP PEMBELIAN -->
+<section id="purchase-report">
+  <h2>Rekap Pembelian ♡</h2>
+  <p>Ringkasan transaksi dan penjualan YupiStore.</p>
+
+  <button type="button" id="refresh-report">
+    Muat Ulang Rekap
+  </button>
+
+  <div class="report-summary">
+    <div class="report-card">
+      <span>Total Transaksi</span>
+      <strong id="report-total-orders">0</strong>
+    </div>
+
+    <div class="report-card">
+      <span>Total Pemasukan</span>
+      <strong id="report-total-income">Rp 0</strong>
+    </div>
+
+    <div class="report-card">
+      <span>Produk Terjual</span>
+      <strong id="report-total-products">0</strong>
+    </div>
+
+    <div class="report-card">
+      <span>Pesanan Selesai</span>
+      <strong id="report-completed-orders">0</strong>
+    </div>
+  </div>
+
+  <h3>Riwayat Pembelian</h3>
+  <div id="purchase-report-list">
+    Memuat rekap pembelian...
+  </div>
+</section>
+  
   <!-- STOK -->
   <section id="stock">
     <h2>Manajemen Stok ♡</h2>
