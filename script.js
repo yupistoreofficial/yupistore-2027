@@ -384,9 +384,20 @@ function changeQuantity(productId, amount) {
   const item = cart.find(product => product.id === productId);
   if (!item) return;
 
-  const newQuantity = item.quantity + amount;
+  const categoryName =
+    (categoryNamesById[item.category_id] || "").toLowerCase();
 
-  if (newQuantity <= 0) {
+  const isBadas = categoryName.includes("badas");
+  const step = isBadas ? 10 : 1;
+
+  const newQuantity = item.quantity + (amount * step);
+
+  if (isBadas && newQuantity < 10) {
+    alert("Minimal pembelian Badas adalah 10 pcs.");
+    return;
+  }
+
+  if (!isBadas && newQuantity <= 0) {
     removeFromCart(productId);
     return;
   }
@@ -404,7 +415,6 @@ function removeFromCart(productId) {
   cart = cart.filter(item => item.id !== productId);
   renderCart();
 }
-
 
 function updateCheckoutFields() {
   const emailField = document.getElementById("email-field");
