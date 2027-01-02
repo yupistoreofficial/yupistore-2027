@@ -687,25 +687,25 @@ async function loadOrders() {
           .update({ status: statusSelect.value })
           .eq("id", order.id)
           .select("id");
-
+        
         if (updateError) throw updateError;
-
+        
+        if (!updated || updated.length === 0) {
+          throw new Error("Periksa izin UPDATE pesanan.");
+        }
+        
         await logAdminActivity(
           "Perubahan Status Pesanan",
           "Pesanan #" + order.id +
           " diubah menjadi " + statusSelect.value
         );
-
-        if (!updated || updated.length === 0) {
-          throw new Error("Periksa izin UPDATE pesanan.");
-        }
-
+        
         order.status = statusSelect.value;
         alert("Status berhasil diperbarui! ♡");
-
+      
       } catch (error) {
         alert("Gagal mengubah status: " + error.message);
-
+      
       } finally {
         saveButton.disabled = false;
         saveButton.textContent = "Simpan Status ♡";
