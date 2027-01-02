@@ -2604,6 +2604,88 @@ main > section > h2::after {
 }
 
 
+/* YUPISTORE — MANAJEMEN STOK PREMIUM */
+
+#stock-list,
+#activity-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+  margin-top: 18px;
+}
+
+#stock-list > .admin-product-card,
+#activity-list > .admin-product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #EBCBD3;
+  border-radius: 20px;
+  background: #FFFAF7;
+  color: #79523D;
+  box-shadow: 0 5px 18px rgba(121,82,61,.07);
+}
+
+#stock-list h3,
+#activity-list h3 {
+  margin: 0;
+  color: #B45E7A;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+#stock-list p,
+#activity-list p {
+  margin: 0;
+  color: #79523D;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#stock-list input {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #E8CDD3;
+  border-radius: 12px;
+  background: white;
+  color: #79523D;
+  font: inherit;
+}
+
+#stock-list button {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: #D98299;
+  color: white;
+  font-weight: 800;
+}
+
+#activity-list small {
+  padding-top: 9px;
+  border-top: 1px solid #F0DDE0;
+  color: #A17F70;
+  font-size: 11px;
+}
+
+#stock-list button:disabled {
+  opacity: .6;
+}
+
+@media (max-width: 480px) {
+  #stock-list,
+  #activity-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
 
    
    
