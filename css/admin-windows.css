@@ -221,3 +221,23 @@
     margin-top: 2px !important;
   }
 }
+
+/* ADMIN — TAGLINE & TITLE SPACING */
+
+@media (max-width: 600px) {
+  #admin-dashboard .welcome-tag {
+    padding: 6px 12px !important;
+    margin: 0 auto 2px !important;
+    line-height: 1.3 !important;
+  }
+
+  #admin-dashboard .welcome h2 {
+    font-size: 25px !important;
+    line-height: 1.2 !important;
+    margin: 3px 0 5px !important;
+  }
+
+  #admin-dashboard #logout-button {
+    margin: 4px auto !important;
+  }
+}
