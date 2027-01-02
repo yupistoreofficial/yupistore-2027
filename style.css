@@ -2792,6 +2792,48 @@ main > section > h2::after {
 }
 
 
+/* =================================
+   YUPISTORE — ACTIVITY PREMIUM
+================================= */
+
+#activity #activity-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+#activity #activity-list > .admin-product-card {
+  background: #FFFAF7;
+  border: 1px solid #EBCBD3;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 5px 16px rgba(180, 94, 122, 0.09);
+}
+
+#activity #activity-list h3 {
+  color: #79523D;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+#activity #activity-list p {
+  color: #79523D;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+#activity #activity-list small {
+  display: block;
+  color: #B45E7A;
+  font-size: 12px;
+  border-top: 1px solid #EBCBD3;
+  padding-top: 12px;
+}
+
+
+
 
 
 
