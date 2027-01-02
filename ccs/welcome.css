@@ -1,5 +1,5 @@
 
-/* YUPISTORE — WELCOME ANIMALS */
+/* YUPISTORE — WELCOME ANIMAL CHASE */
 
 .welcome {
   display: flex !important;
@@ -20,52 +20,60 @@
 }
 
 .welcome-animals {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: nowrap;
-  gap: 3px;
-  white-space: nowrap;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: 3px !important;
+  white-space: nowrap !important;
 }
 
 .welcome-animals .animal {
-  display: inline-block;
+  display: inline-block !important;
   font-size: 34px !important;
   line-height: 1 !important;
+  animation: yupi-running 0.65s ease-in-out infinite !important;
   transform-origin: center bottom;
-  animation: yupi-chase 0.8s ease-in-out infinite !important;
   will-change: transform;
 }
 
+/* Gerakan bergantian */
+.welcome-animals .animal:nth-child(1) {
+  animation-delay: 0s !important;
+}
+
 .welcome-animals .animal:nth-child(2) {
-  animation-delay: .12s !important;
+  animation-delay: .10s !important;
 }
 
 .welcome-animals .animal:nth-child(3) {
-  animation-delay: .24s !important;
+  animation-delay: .20s !important;
 }
 
 .welcome-animals .animal:nth-child(4) {
-  animation-delay: .36s !important;
+  animation-delay: .30s !important;
 }
 
 .welcome-animals .animal:nth-child(5) {
-  animation-delay: .48s !important;
+  animation-delay: .40s !important;
 }
 
 .welcome-animals .animal:nth-child(6) {
-  animation-delay: .60s !important;
+  animation-delay: .50s !important;
 }
 
-@keyframes yupi-chase {
+/* Lari menyamping dan sedikit melompat */
+@keyframes yupi-running {
   0%, 100% {
-    transform: translateX(-9px) translateY(0);
+    transform: translateX(-8px) translateY(0) rotate(-3deg);
   }
+
   50% {
-    transform: translateX(9px) translateY(-4px);
+    transform: translateX(8px) translateY(-5px) rotate(3deg);
   }
 }
 
+/* Tampilan HP */
 @media (max-width: 600px) {
   .welcome {
     flex-direction: column !important;
@@ -78,7 +86,7 @@
   }
 
   .welcome-animals {
-    gap: 2px;
+    gap: 2px !important;
   }
 
   .welcome-animals .animal {
