@@ -371,6 +371,8 @@ function renderCart() {
   totalElement.textContent = formatPrice(total);
 
   if (empty) empty.hidden = cart.length > 0;
+
+  updateCheckoutFields();
 }
 
 function changeQuantity(productId, amount) {
@@ -430,7 +432,6 @@ function updateCheckoutFields() {
     if (!needsTag) tagInput.value = "";
   }
 }
-
 
 // =====================================
 // STATUS TOMBOL CHECKOUT
@@ -509,14 +510,35 @@ if (checkoutForm) {
     const name =
       document.getElementById("customer-name").value.trim();
 
-    const phone =
-      document.getElementById("customer-phone").value.trim();
+    const email =
+      document.getElementById("customer-email").value.trim();
+
+    const tag =
+      document.getElementById("customer-tag").value.trim();
 
     const note =
       document.getElementById("customer-note").value.trim();
 
-    if (!name || !phone) {
-      alert("Nama dan nomor WhatsApp wajib diisi.");
+    updateCheckoutFields();
+
+    const emailRequired =
+      !document.getElementById("email-field").hidden;
+
+    const tagRequired =
+      !document.getElementById("tag-field").hidden;
+
+    if (!name) {
+      alert("Nickname game wajib diisi.");
+      return;
+    }
+
+    if (emailRequired && !email) {
+      alert("Email wajib diisi.");
+      return;
+    }
+
+    if (tagRequired && !tag) {
+      alert("Tagar wajib diisi.");
       return;
     }
 
@@ -530,7 +552,8 @@ if (checkoutForm) {
         "create_yupistore_order",
         {
           p_customer_name: name,
-          p_customer_whatsapp: phone,
+          p_customer_email: email,
+          p_customer_tag: tag,
           p_items: cart.map(item => ({
             id: item.id,
             quantity: item.quantity
@@ -545,9 +568,17 @@ if (checkoutForm) {
       let message =
         "🛍️ *PESANAN BARU YUPISTORE*\n\n" +
         "Nomor pesanan: " + orderId +
-        "\nNama: " + name +
-        "\nWhatsApp: " + phone +
-        "\n\n*DETAIL PESANAN*\n";
+        "\nNickname Game: " + name;
+
+      if (email) {
+        message += "\nEmail: " + email;
+      }
+
+      if (tag) {
+        message += "\nTagar: " + tag;
+      }
+
+      message += "\n\n*DETAIL PESANAN*\n";
 
       cart.forEach(item => {
         const subtotal = Number(item.price) * item.quantity;
