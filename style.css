@@ -2102,6 +2102,105 @@ main > section > h2::after {
   color: #B45F78;
 }
 
+/* =================================
+   YUPISTORE - FORM TAMBAH PRODUK
+================================= */
+
+#products {
+  display: block;
+}
+
+#products > h3 {
+  margin: 24px 0 14px;
+  color: #D98299;
+}
+
+#add-product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto 24px;
+  padding: 24px;
+  background: #FFFAF7;
+  border: 1px solid #EBCBD3;
+  border-radius: 22px;
+  box-shadow: 0 6px 20px rgba(121, 82, 61, 0.07);
+}
+
+#add-product-form label {
+  margin-top: 8px;
+  color: #79523D;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#add-product-form input,
+#add-product-form select,
+#add-product-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #E8CDD3;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #79523D;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+#add-product-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+#add-product-form input:focus,
+#add-product-form select:focus,
+#add-product-form textarea:focus {
+  border-color: #D98299;
+  box-shadow: 0 0 0 3px rgba(217, 130, 153, 0.13);
+}
+
+#add-product-form input[type="file"] {
+  padding: 9px;
+  background: #FFF0F3;
+}
+
+#add-product-form input[type="file"]::file-selector-button {
+  padding: 9px 13px;
+  margin-right: 10px;
+  border: none;
+  border-radius: 9px;
+  background: #F5DCE2;
+  color: #79523D;
+  font-weight: 800;
+}
+
+#save-product-button {
+  min-height: 48px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 14px;
+  background: #D98299;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#save-product-button:hover {
+  background: #C96F89;
+}
+
+@media (max-width: 600px) {
+  #add-product-form {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+}
+
 
    
    
