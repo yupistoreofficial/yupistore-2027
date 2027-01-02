@@ -1,6 +1,6 @@
 /* YUPISTORE ADMIN — WINDOW SYSTEM */
 
-#admin-dashboard > section[id]:not(.welcome):not(#admin-menu) {
+#admin-dashboard > section[id]:not(.welcome):not(#admin-menu):not(.window-open) {
   display: none !important;
 }
 
