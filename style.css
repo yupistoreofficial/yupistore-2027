@@ -3303,6 +3303,29 @@ main > section > h2::after {
   text-align: center !important;
 }
 
+/* PENGUMUMAN LEBIH PENDEK */
+
+#store-announcement {
+  padding: 3px 8px !important;
+  margin: 3px auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+#store-announcement h2,
+#store-announcement h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.1 !important;
+}
+
+#store-announcement-text {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.15 !important;
+  font-size: 9px !important;
+}
+
 
 
 
