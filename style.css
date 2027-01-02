@@ -2735,6 +2735,64 @@ main > section > h2::after {
 }
 
 
+/* =================================
+   YUPISTORE — STOCK PREMIUM
+================================= */
+
+#stock #stock-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+#stock #stock-list > .admin-product-card {
+  background: #FFFAF7;
+  border: 1px solid #EBCBD3;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 5px 16px rgba(180, 94, 122, 0.09);
+}
+
+#stock #stock-list h3 {
+  color: #79523D;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+#stock #stock-list p {
+  color: #B45E7A;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+#stock #stock-list input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #EBCBD3;
+  border-radius: 12px;
+  background: white;
+  color: #79523D;
+  margin-bottom: 12px;
+}
+
+#stock #stock-list button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #D98299;
+  color: white;
+  font-weight: 600;
+}
+
+#stock #stock-list button:disabled {
+  opacity: 0.6;
+}
+
+
+
 
 
 
