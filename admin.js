@@ -1693,3 +1693,37 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   await checkSession();
 });
+
+
+/* =================================
+   YUPISTORE — ADMIN WINDOW SYSTEM
+================================= */
+
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("[data-window]");
+
+  if (button) {
+    const targetId = button.dataset.window;
+    const section = document.getElementById(targetId);
+
+    if (!section) return;
+
+    section.classList.add("window-open");
+
+    if (!section.querySelector(".window-close")) {
+      const closeButton = document.createElement("button");
+      closeButton.type = "button";
+      closeButton.className = "window-close";
+      closeButton.textContent = "× Tutup";
+
+      closeButton.addEventListener("click", function() {
+        section.classList.remove("window-open");
+      });
+
+      section.querySelector("h2")?.after(closeButton);
+    }
+
+    section.scrollIntoView({ behavior: "smooth" });
+  }
+});
+
