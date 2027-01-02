@@ -766,26 +766,6 @@ footer {
   transform: translateY(-2px);
 }
 
-.welcome-decoration {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-width: 180px;
-  padding: 20px;
-  flex-shrink: 0;
-}
-
-.welcome-sheep {
-  display: inline-block;
-  font-size: 120px !important;
-  min-width: 120px;
-  line-height: 1;
-  filter: drop-shadow(0 6px 5px rgba(121, 82, 61, 0.12));
-  animation: sheep-float 2s ease-in-out infinite !important;
-}
-
 .welcome-flower,
 .welcome-leaf {
   font-size: 32px;
