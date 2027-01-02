@@ -626,6 +626,7 @@ async function deleteProduct(product) {
 // LOAD PESANAN
 // ========================================
 
+
 async function loadOrders() {
   const orderList = document.getElementById("order-list");
 
@@ -659,10 +660,16 @@ async function loadOrders() {
     title.textContent = "Pesanan #" + order.order_number;
 
     const customer = document.createElement("p");
-    customer.textContent = "Nama: " + order.customer_name;
+    customer.textContent =
+      "Nickname Game: " + order.customer_name;
 
-        const whatsapp = document.createElement("p");
-    whatsapp.textContent = "WhatsApp: " + order.customer_whatsapp;
+    const email = document.createElement("p");
+    email.textContent =
+      "Email: " + (order.customer_email || "-");
+
+    const tag = document.createElement("p");
+    tag.textContent =
+      "Tagar: " + (order.customer_tag || "-");
 
     const total = document.createElement("p");
     total.textContent = "Total: " + formatPrice(order.total);
@@ -709,25 +716,25 @@ async function loadOrders() {
           .update({ status: statusSelect.value })
           .eq("id", order.id)
           .select("id");
-        
+
         if (updateError) throw updateError;
-        
+
         if (!updated || updated.length === 0) {
           throw new Error("Periksa izin UPDATE pesanan.");
         }
-        
+
         await logAdminActivity(
           "Perubahan Status Pesanan",
           "Pesanan #" + order.id +
           " diubah menjadi " + statusSelect.value
         );
-        
+
         order.status = statusSelect.value;
         alert("Status berhasil diperbarui! ♡");
-      
+
       } catch (error) {
         alert("Gagal mengubah status: " + error.message);
-      
+
       } finally {
         saveButton.disabled = false;
         saveButton.textContent = "Simpan Status ♡";
@@ -748,7 +755,6 @@ async function loadOrders() {
         return;
       }
 
-      detailContainer.hidden = false;
       detailContainer.textContent = "Memuat detail produk...";
 
       const { data: items, error: itemError } = await db
@@ -782,12 +788,14 @@ async function loadOrders() {
       });
 
       detailButton.textContent = "Tutup Detail Produk";
+      detailContainer.hidden = false;
     };
 
     card.append(
       title,
       customer,
-      whatsapp,
+      email,
+      tag,
       total,
       date,
       statusLabel,
