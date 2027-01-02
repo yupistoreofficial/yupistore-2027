@@ -3395,6 +3395,29 @@ main > section > h2::after {
   }
 }
 
+/* HEADER YUPISTORE — UKURAN LEBIH RINGKAS */
+
+.main-header {
+  padding: 18px 16px 14px !important;
+}
+
+.header-brand h1 {
+  font-size: 28px !important;
+  line-height: 1.2 !important;
+}
+
+.header-brand p {
+  font-size: 11px !important;
+  margin-top: 4px !important;
+  letter-spacing: 1px !important;
+}
+
+#cart-toggle {
+  padding: 9px 18px !important;
+  margin: 10px auto 0 !important;
+  font-size: 13px !important;
+}
+
 
 
 
