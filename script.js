@@ -415,8 +415,11 @@ function updateCheckoutFields() {
   );
 
   const needsTag = cartCategories.some(category =>
-    ["set", "badas"].includes(category)
-  );
+  category === "set" ||
+  category.startsWith("set ") ||
+  category === "badas" ||
+  category.startsWith("badas ")
+);
 
   if (emailField) emailField.hidden = !needsEmail;
   if (tagField) tagField.hidden = !needsTag;
