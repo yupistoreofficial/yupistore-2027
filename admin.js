@@ -884,7 +884,7 @@ async function loadOrders() {
           "Pesanan #" + order.id +
           " diubah menjadi " + statusSelect.value
         );
-
+        
         order.status = statusSelect.value;
         
         await loadPurchaseReport();
