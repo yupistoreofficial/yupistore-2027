@@ -3383,6 +3383,18 @@ main > section > h2::after {
   }
 }
 
+@media screen and (max-width: 600px) {
+  #store-announcement-text {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+
+  #store-announcement h2,
+  #store-announcement h3 {
+    font-size: 15px !important;
+  }
+}
+
 
 
 
