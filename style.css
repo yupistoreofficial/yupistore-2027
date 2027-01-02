@@ -981,7 +981,6 @@ footer {
   background: #79523D;
 }
 
-
 @media (max-width: 480px) {
   main {
     padding: 16px 12px;
@@ -1022,7 +1021,6 @@ footer {
     font-size: 12px;
   }
 }
-
 
 /* FIX BENTURAN STYLE STOREFRONT */
 
@@ -1101,7 +1099,6 @@ footer {
   font-weight: 800;
 }
 
-   
 /* PRODUCT STOCK */
 
 #product-section .product-stock {
@@ -1124,7 +1121,6 @@ footer {
 #product-section .out-of-stock {
   opacity: 0.8;
 }
-
    
 /* HERO BANNER RESPONSIVE */
 
@@ -1147,56 +1143,6 @@ footer {
     font-size: 24px;
   }
 }   
-
-/* =================================
-   YUPISTORE — WOLLI FARM MASCOT
-================================= */
-
-.welcome {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-}
-
-.welcome-decoration {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex: 0 0 auto;
-  min-width: 220px;
-  padding: 15px;
-  overflow: visible;
-}
-
-.welcome-decoration .welcome-sheep {
-  display: inline-block;
-  font-size: 120px !important;
-  line-height: 1;
-  min-width: 120px;
-  animation: wolli-bounce 2s ease-in-out infinite !important;
-  filter: drop-shadow(0 7px 6px rgba(121, 82, 61, 0.15));
-  outline: none !important;
-  border: none !important;
-}
-
-.welcome-decoration .welcome-flower,
-.welcome-decoration .welcome-leaf {
-  display: inline-block;
-  font-size: 30px;
-  outline: none;
-  border: none;
-}
-
-@keyframes wolli-bounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-14px);
-  }
-}
 
 /* MOBILE */
 
