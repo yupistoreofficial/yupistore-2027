@@ -3,7 +3,6 @@
 #admin-dashboard > section[id]:not(.welcome):not(#admin-menu):not(.window-open) {
   display: none !important;
 }
-
 #admin-dashboard > #admin-menu {
   display: block !important;
   visibility: visible !important;
