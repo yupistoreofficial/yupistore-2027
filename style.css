@@ -2557,6 +2557,52 @@ main > section > h2::after {
   }
 }
 
+/* ORDER LIST — PREMIUM LAYOUT */
+#admin-dashboard #orders #order-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  margin-top: 20px !important;
+}
+
+#admin-dashboard #orders #order-list > .admin-order-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 22px !important;
+  background: #FFFAF7 !important;
+  border: 1px solid #EBCBD3 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 6px 20px rgba(121,82,61,.09) !important;
+}
+
+#admin-dashboard #orders #order-list h3 {
+  color: #B45E7A !important;
+  font-size: 18px !important;
+}
+
+#admin-dashboard #orders #order-list p {
+  color: #79523D !important;
+  font-size: 14px !important;
+}
+
+#admin-dashboard #orders #order-list select {
+  width: 100% !important;
+  background: white !important;
+  border: 1px solid #EBCBD3 !important;
+  border-radius: 12px !important;
+  color: #79523D !important;
+}
+
+#admin-dashboard #orders #order-list button {
+  min-height: 44px !important;
+  border: none !important;
+  border-radius: 12px !important;
+  background: #D98299 !important;
+  color: white !important;
+  font-weight: 800 !important;
+}
+
 
 
    
