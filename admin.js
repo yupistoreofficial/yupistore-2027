@@ -205,9 +205,41 @@ if (refreshReportButton) {
   };
 }
 
-// Muat rekap saat menu dibuka
-document.querySelector('a[href="#purchase-report"]')
-  ?.addEventListener("click", loadPurchaseReport);
+// YUPISTORE ADMIN — MENU WINDOW SYSTEM
+
+document.addEventListener("click", function(event) {
+  const menuButton = event.target.closest("[data-window]");
+  const closeButton = event.target.closest(".window-close");
+
+  if (closeButton) {
+    const section = closeButton.closest("section");
+    if (section) section.classList.remove("window-open");
+    return;
+  }
+
+  if (!menuButton) return;
+
+  const windowId = menuButton.dataset.window;
+  const section = document.getElementById(windowId);
+
+  if (!section) return;
+
+  section.classList.add("window-open");
+
+  if (!section.querySelector(".window-close")) {
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "window-close";
+    close.textContent = "× Tutup";
+    section.querySelector("h2")?.after(close);
+  }
+
+  if (windowId === "purchase-report") {
+    loadPurchaseReport();
+  }
+
+  section.scrollIntoView({ behavior: "smooth" });
+});
 
 // ========================================
 // RIWAYAT AKTIVITAS ADMIN
