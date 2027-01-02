@@ -411,14 +411,12 @@ function updateCheckoutFields() {
   );
 
   const needsEmail = cartCategories.some(category =>
-    ["diamond", "coin", "voucher", "farmpass"].includes(category)
-  );
+  ["diamond", "coin", "voucher", "farmpass"].includes(category)
+);
 
   const needsTag = cartCategories.some(category =>
-  category === "set" ||
-  category.startsWith("set ") ||
-  category === "badas" ||
-  category.startsWith("badas ")
+  category.includes("badas") ||
+  category.includes("set")
 );
 
   if (emailField) emailField.hidden = !needsEmail;
