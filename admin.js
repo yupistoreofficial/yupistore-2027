@@ -626,7 +626,6 @@ async function deleteProduct(product) {
 // LOAD PESANAN
 // ========================================
 
-
 async function loadOrders() {
   const orderList = document.getElementById("order-list");
 
@@ -809,7 +808,106 @@ async function loadOrders() {
   });
 }
 
-      
+// ========================================
+// REKAP PEMBELIAN YUPISTORE
+// ========================================
+
+async function loadPurchaseReport() {
+  const list = document.getElementById("purchase-report-list");
+
+  if (!list) return;
+
+  list.textContent = "Memuat rekap pembelian...";
+
+  const totalOrders = document.getElementById("report-total-orders");
+  const totalIncome = document.getElementById("report-total-income");
+  const totalProducts = document.getElementById("report-total-products");
+  const completedOrders = document.getElementById("report-completed-orders");
+
+  try {
+    const { data: orders, error } = await db
+      .from("orders")
+      .select("id, order_number, customer_name, total, status, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const allOrders = orders || [];
+
+    const completed = allOrders.filter(
+      order => order.status === "Selesai"
+    );
+
+    const income = completed.reduce(
+      (sum, order) => sum + Number(order.total || 0),
+      0
+    );
+
+    let soldProducts = 0;
+
+    if (completed.length > 0) {
+      const completedIds = completed.map(order => order.id);
+
+      const { data: items, error: itemError } = await db
+        .from("order_items")
+        .select("quantity")
+        .in("order_id", completedIds);
+
+      if (itemError) throw itemError;
+
+      soldProducts = (items || []).reduce(
+        (sum, item) => sum + Number(item.quantity || 0),
+        0
+      );
+    }
+
+    totalOrders.textContent = allOrders.length;
+    totalIncome.textContent = formatPrice(income);
+    totalProducts.textContent = soldProducts;
+    completedOrders.textContent = completed.length;
+
+    list.innerHTML = "";
+
+    if (allOrders.length === 0) {
+      list.textContent = "Belum ada pembelian ♡";
+      return;
+    }
+
+    allOrders.forEach(order => {
+      const card = document.createElement("div");
+      card.className = "admin-product-card admin-order-card";
+
+      const title = document.createElement("h3");
+      title.textContent = "Pesanan #" + order.order_number;
+
+      const customer = document.createElement("p");
+      customer.textContent =
+        "Nickname Game: " + (order.customer_name || "-");
+
+      const total = document.createElement("p");
+      total.textContent = "Total: " + formatPrice(order.total);
+
+      const date = document.createElement("p");
+      date.textContent =
+        "Tanggal: " +
+        new Date(order.created_at).toLocaleString("id-ID");
+
+      const status = document.createElement("p");
+      status.textContent =
+        "Status: " + (order.status || "Menunggu Pembayaran");
+
+      card.append(title, customer, total, date, status);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    list.textContent =
+      "Gagal memuat rekap: " + error.message;
+
+    console.error("Rekap pembelian:", error);
+  }
+}
+
 // ========================================
 // LOAD STOK
 // ========================================
@@ -1019,6 +1117,7 @@ async function loadAdminData() {
   await loadOrders();
   await loadStock();
   await loadStoreSettings();
+  await loadPurchaseReport();
   await startOrderNotifications();
 }
 
@@ -1132,11 +1231,14 @@ document.getElementById("logout-button")
 // TOMBOL MUAT ULANG PESANAN
 // ========================================
 
-const refreshOrdersButton =
-  document.getElementById("refresh-orders");
+const refreshReportButton =
+  document.getElementById("refresh-report");
 
-if (refreshOrdersButton) {
-  refreshOrdersButton.addEventListener("click", loadOrders);
+if (refreshReportButton) {
+  refreshReportButton.addEventListener(
+    "click",
+    loadPurchaseReport
+  );
 }
 
 // ========================================
