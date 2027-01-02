@@ -2444,6 +2444,28 @@ main > section > h2::after {
   }
 }
 
+/* ADMIN ORDER CARD PREMIUM */
+.admin-order-card {
+  padding: 20px;
+  border: 1px solid #EBCBD3;
+  border-radius: 20px;
+  background: #FFFAF7;
+  box-shadow: 0 5px 18px rgba(121, 82, 61, .07);
+  color: #79523D;
+  margin-bottom: 16px;
+}
+
+.admin-order-card p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.admin-order-card button,
+.admin-order-card select {
+  border-radius: 11px;
+  padding: 10px 14px;
+}
+
 
    
    
