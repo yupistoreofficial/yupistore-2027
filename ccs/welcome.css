@@ -78,3 +78,24 @@
     font-size: 25px !important;
   }
 }
+
+/* FINAL FIX — WELCOME SHEEP */
+
+@media (max-width: 480px) {
+  .welcome .welcome-decoration {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 125px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-top: 8px !important;
+    padding: 0 !important;
+  }
+
+  .welcome .welcome-decoration .welcome-sheep {
+    font-size: 100px !important;
+    min-width: 0 !important;
+    line-height: 1 !important;
+  }
+}
