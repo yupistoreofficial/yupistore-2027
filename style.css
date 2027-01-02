@@ -3751,6 +3751,48 @@ footer p {
   font-size: 18px !important;
 }
 
+/* YUPISTORE — COMPACT CHECKOUT */
+
+#checkout-form {
+  margin-top: 14px !important;
+  padding: 15px !important;
+  border-radius: 15px !important;
+}
+
+#checkout-form h3 {
+  font-size: 17px !important;
+  margin-bottom: 10px !important;
+}
+
+#checkout-form label {
+  margin: 9px 0 5px !important;
+  font-size: 12px !important;
+}
+
+#checkout-form input,
+#checkout-form textarea {
+  padding: 10px !important;
+  border-radius: 9px !important;
+  font-size: 13px !important;
+}
+
+#checkout-form textarea {
+  min-height: 65px;
+}
+
+#send-order {
+  margin-top: 13px !important;
+  padding: 11px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+}
+
+@media (max-width: 480px) {
+  #checkout-form {
+    padding: 13px !important;
+  }
+}
+
 
 
 
