@@ -3742,5 +3742,125 @@ footer p {
   }
 }
 
+/* =================================
+   YUPISTORE ADMIN — MOBILE CLEAN FIX
+================================= */
+
+/* Dashboard utama */
+#admin-dashboard {
+  display: block;
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Semua bagian admin */
+#admin-dashboard > section {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 0 20px !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* Kelola produk jangan menjadi grid */
+#admin-dashboard > #products {
+  display: block !important;
+}
+
+/* Form admin */
+#admin-dashboard input,
+#admin-dashboard select,
+#admin-dashboard textarea,
+#admin-dashboard button {
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+#admin-dashboard #add-product-form,
+#admin-dashboard .settings-card {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+  #admin-dashboard {
+    padding: 10px !important;
+  }
+
+  #admin-dashboard > section {
+    padding: 14px !important;
+    margin-bottom: 14px !important;
+    border-radius: 16px !important;
+  }
+
+  #admin-dashboard .welcome {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 10px !important;
+    padding: 18px 14px !important;
+  }
+
+  #admin-dashboard .welcome h2 {
+    font-size: 20px !important;
+  }
+
+  #admin-dashboard .welcome p {
+    font-size: 12px !important;
+  }
+
+  #admin-dashboard h2 {
+    font-size: 19px !important;
+    margin-bottom: 12px !important;
+  }
+
+  #admin-dashboard h3 {
+    font-size: 15px !important;
+  }
+
+  #admin-menu .admin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+
+  #admin-menu .admin-grid a {
+    min-height: 70px !important;
+    padding: 10px 6px !important;
+    font-size: 12px !important;
+  }
+
+  #admin-dashboard input,
+  #admin-dashboard select,
+  #admin-dashboard textarea {
+    width: 100%;
+    font-size: 14px !important;
+  }
+
+  #admin-dashboard button {
+    font-size: 13px !important;
+  }
+
+  #product-list,
+  #order-list,
+  #stock-list,
+  #activity-list {
+    min-width: 0 !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  #admin-dashboard .admin-order-card {
+    padding: 14px !important;
+  }
+
+  #admin-dashboard .report-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+}
+
 
 
