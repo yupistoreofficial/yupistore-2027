@@ -3142,6 +3142,72 @@ main > section > h2::after {
 }
 
 
+/* YUPISTORE — FIX FOTO & TOMBOL CUSTOMER */
+
+/* Hilangkan blok pink di belakang foto */
+#featured-products .product-card img,
+#products .product-card img {
+  background: #FFFFFF !important;
+  border: none !important;
+  border-radius: 10px !important;
+  object-fit: contain !important;
+}
+
+/* Tombol tambah ke keranjang */
+#featured-products .product-card .add-to-cart,
+#products .product-card .add-to-cart {
+  display: block;
+  width: calc(100% - 16px) !important;
+  margin: 8px !important;
+  padding: 10px 5px !important;
+  border: none !important;
+  border-radius: 11px !important;
+  background: #D98299 !important;
+  color: #FFFFFF !important;
+  font-family: inherit;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+
+#featured-products .product-card .add-to-cart:hover,
+#products .product-card .add-to-cart:hover {
+  background: #B45E7A !important;
+}
+
+#featured-products .product-card .add-to-cart:disabled,
+#products .product-card .add-to-cart:disabled {
+  background: #EBCBD3 !important;
+  color: #79523D !important;
+}
+
+/* Tombol lihat semua produk */
+#show-all-products {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin: 22px auto 8px;
+  padding: 13px 18px;
+  border: 1px solid #D98299;
+  border-radius: 14px;
+  background: #D98299;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(180, 94, 122, 0.13);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#show-all-products:hover {
+  background: #B45E7A;
+  border-color: #B45E7A;
+  transform: translateY(-2px);
+}
+
+
+
 
 
 
