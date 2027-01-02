@@ -690,6 +690,12 @@ async function loadOrders() {
 
         if (updateError) throw updateError;
 
+        await logAdminActivity(
+          "Perubahan Status Pesanan",
+          "Pesanan #" + order.id +
+          " diubah menjadi " + statusSelect.value
+        );
+
         if (!updated || updated.length === 0) {
           throw new Error("Periksa izin UPDATE pesanan.");
         }
