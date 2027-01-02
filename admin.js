@@ -155,10 +155,20 @@ async function loadPurchaseReport() {
 }
 
 // Tombol muat ulang
-document.getElementById("refresh-report")?.addEventListener(
-  "click",
-  loadPurchaseReport
-);
+const refreshReportButton =
+  document.getElementById("refresh-report");
+
+if (refreshReportButton) {
+  refreshReportButton.onclick = async function () {
+    this.disabled = true;
+    this.textContent = "Memuat...";
+
+    await loadPurchaseReport();
+
+    this.disabled = false;
+    this.textContent = "Muat Ulang Rekap";
+  };
+}
 
 // Muat rekap saat menu dibuka
 document.querySelector('a[href="#purchase-report"]')
