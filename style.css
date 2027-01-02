@@ -3080,6 +3080,24 @@ main > section > h2::after {
   border: 1px solid #EBCBD3 !important;
 }
 
+/* YUPISTORE — LOGOUT BUTTON */
+#admin-dashboard #logout-button {
+  background: #D98299 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #D98299 !important;
+  border-radius: 14px !important;
+  padding: 12px 26px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(180, 94, 122, 0.15);
+  transition: all 0.2s ease;
+}
+
+#admin-dashboard #logout-button:hover {
+  background: #B45E7A !important;
+  border-color: #B45E7A !important;
+  transform: translateY(-2px);
+}
+
 
 
 
