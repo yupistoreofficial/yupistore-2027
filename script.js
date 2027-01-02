@@ -482,8 +482,9 @@ if (checkoutButton) {
     }
 
     const form = document.getElementById("checkout-form");
-
+    
     if (form) {
+      updateCheckoutFields();
       form.hidden = false;
       form.scrollIntoView({ behavior: "smooth" });
     }
