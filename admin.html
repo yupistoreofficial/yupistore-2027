@@ -123,16 +123,6 @@
     <h2>Daftar Pesanan ♡</h2>
     <p>Kelola pesanan pelanggan YupiStore.</p>
 
-    <div class="report-period">
-      <label for="report-period">Periode Rekap</label>
-      <select id="report-period">
-        <option value="week">7 Hari Terakhir</option>
-        <option value="month">Bulan Ini</option>
-        <option value="year">Tahun Ini</option>
-      </select>
-    </div>
-
-    <button
       type="button"
       id="refresh-report"
       onclick="loadPurchaseReport()"
@@ -147,6 +137,15 @@
 <section id="purchase-report">
   <h2>Rekap Pembelian ♡</h2>
   <p>Ringkasan transaksi dan penjualan YupiStore.</p>
+
+  <div class="report-period">
+    <label for="report-period">Periode Rekap</label>
+    <select id="report-period">
+      <option value="week">7 Hari Terakhir</option>
+      <option value="month">Bulan Ini</option>
+      <option value="year">Tahun Ini</option>
+    </select>
+  </div>
 
   <button type="button" id="refresh-report">
     Muat Ulang Rekap
