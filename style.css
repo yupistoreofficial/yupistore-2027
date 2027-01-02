@@ -3816,52 +3816,5 @@ footer p {
   }
 }
 
-/* WELCOME — REFINED MOBILE */
-
-@media (max-width: 480px) {
-  .welcome {
-    padding: 14px 15px !important;
-    margin: 9px 4px !important;
-    gap: 5px !important;
-    border-radius: 17px !important;
-  }
-
-  .welcome-content {
-    padding: 0 !important;
-  }
-
-  .welcome-tag {
-    font-size: 8px !important;
-    padding: 4px 8px !important;
-  }
-
-  .welcome h2 {
-    font-size: 20px !important;
-    line-height: 1.15 !important;
-    margin: 7px 0 !important;
-  }
-
-  .welcome-content p {
-    font-size: 11px !important;
-    line-height: 1.35 !important;
-    margin: 5px 0 !important;
-  }
-
-  .welcome-button {
-    margin-top: 7px !important;
-    padding: 7px 13px !important;
-    font-size: 11px !important;
-  }
-
-  .welcome-decoration {
-    padding: 0 !important;
-    gap: 4px !important;
-  }
-
-  .welcome-sheep {
-    font-size: 65px !important;
-  }
-}
-
 
 
