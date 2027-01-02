@@ -88,39 +88,50 @@
         Lanjut Checkout
       </button>
 
-      <!-- FORM CHECKOUT -->
-      <form id="checkout-form" hidden>
+      
+<!-- FORM CHECKOUT -->
+<form id="checkout-form" hidden>
 
-        <h3>Data Pemesan ♡</h3>
+  <h3>Data Pemesan ♡</h3>
 
-        <label for="customer-name">Nama Pembeli</label>
-        <input
-          type="text"
-          id="customer-name"
-          placeholder="Masukkan nama kamu"
-          required
-        >
+  <label for="customer-name">Nama Game / Nickname Game</label>
+  <input
+    type="text"
+    id="customer-name"
+    placeholder="Masukkan nama game"
+    required
+  >
 
-        <label for="customer-phone">Nomor WhatsApp</label>
-        <input
-          type="tel"
-          id="customer-phone"
-          placeholder="08xxxxxxxxxx"
-          required
-        >
+  <div id="email-field" hidden>
+    <label for="customer-email">Email</label>
+    <input
+      type="email"
+      id="customer-email"
+      placeholder="Masukkan email akun game"
+    >
+  </div>
 
-        <label for="customer-note">Catatan Pesanan</label>
-        <textarea
-          id="customer-note"
-          placeholder="Catatan tambahan (opsional)"
-          rows="3"
-        ></textarea>
+  <div id="tag-field" hidden>
+    <label for="customer-tag">Tagar</label>
+    <input
+      type="text"
+      id="customer-tag"
+      placeholder="Masukkan tagar game"
+    >
+  </div>
 
-        <button type="submit" id="send-order">
-          Kirim Pesanan ke WhatsApp
-        </button>
+  <label for="customer-note">Catatan Pesanan</label>
+  <textarea
+    id="customer-note"
+    placeholder="Catatan tambahan (opsional)"
+    rows="3"
+  ></textarea>
 
-      </form>
+  <button type="submit" id="send-order">
+    Kirim Pesanan ke WhatsApp
+  </button>
+
+</form>
     </section>
 
     <!-- PRODUK PILIHAN -->
