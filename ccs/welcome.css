@@ -1,13 +1,16 @@
-/* YUPISTORE — WELCOME FINAL FIX */
+/* YUPISTORE — COMPACT WELCOME MOBILE */
 
 @media (max-width: 480px) {
+
 .welcome {
 display: flex !important;
 flex-direction: column !important;
 align-items: center !important;
 justify-content: center !important;
-gap: 12px !important;
-padding: 18px 15px !important;
+gap: 4px !important;
+padding: 18px 15px 12px !important;
+margin: 12px 4px !important;
+border-radius: 22px !important;
 }
 
 .welcome-content {
@@ -16,39 +19,62 @@ max-width: 100% !important;
 text-align: center !important;
 }
 
+.welcome-tag {
+font-size: 9px !important;
+padding: 5px 9px !important;
+}
+
+.welcome h2 {
+font-size: 23px !important;
+line-height: 1.2 !important;
+margin: 10px 0 !important;
+}
+
+.welcome-content p {
+font-size: 12px !important;
+line-height: 1.5 !important;
+margin: 8px 0 !important;
+}
+
+.welcome-button {
+display: inline-block !important;
+margin: 8px 0 0 !important;
+padding: 9px 17px !important;
+font-size: 12px !important;
+}
+
 .welcome-decoration {
-  position: relative !important;
-  display: flex !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 140px !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 20px 0 0 !important;
-  margin: 12px 0 0 !important;
-  gap: 0 !important;
+display: flex !important;
+position: relative !important;
+width: 100% !important;
+min-width: 0 !important;
+min-height: 95px !important;
+align-items: center !important;
+justify-content: center !important;
+padding: 0 !important;
+margin: 0 !important;
+gap: 0 !important;
 }
 
 .welcome-sheep {
-display: block !important;
-font-size: 100px !important;
+display: inline-block !important;
+font-size: 78px !important;
 min-width: 0 !important;
 line-height: 1 !important;
-position: relative !important;
-animation: none !important;
+animation: sheep-float 2s ease-in-out infinite !important;
 }
 
 .welcome-flower {
 position: absolute !important;
-left: 65% !important;
+left: 68% !important;
 top: 10px !important;
-font-size: 19px !important;
+font-size: 18px !important;
 }
 
 .welcome-leaf {
 position: absolute !important;
-left: 75% !important;
+left: 78% !important;
 bottom: 5px !important;
-font-size: 25px !important;
+font-size: 23px !important;
 }
 }
