@@ -398,6 +398,40 @@ function removeFromCart(productId) {
   renderCart();
 }
 
+
+function updateCheckoutFields() {
+  const emailField = document.getElementById("email-field");
+  const tagField = document.getElementById("tag-field");
+  const emailInput = document.getElementById("customer-email");
+  const tagInput = document.getElementById("customer-tag");
+
+  const cartCategories = cart.map(item =>
+    (categoryNamesById[item.category_id] || "").trim().toLowerCase()
+  );
+
+  const needsEmail = cartCategories.some(category =>
+    ["diamond", "coin", "voucher", "farmpass"].includes(category)
+  );
+
+  const needsTag = cartCategories.some(category =>
+    ["set", "badas"].includes(category)
+  );
+
+  if (emailField) emailField.hidden = !needsEmail;
+  if (tagField) tagField.hidden = !needsTag;
+
+  if (emailInput) {
+    emailInput.required = needsEmail;
+    if (!needsEmail) emailInput.value = "";
+  }
+
+  if (tagInput) {
+    tagInput.required = needsTag;
+    if (!needsTag) tagInput.value = "";
+  }
+}
+
+
 // =====================================
 // STATUS TOMBOL CHECKOUT
 // =====================================
