@@ -285,8 +285,14 @@ function addToCart(productId) {
 
   if (!product) return;
 
-  if (Number(product.stock) <= 0) {
-    alert("Maaf, stok produk sedang habis.");
+  const categoryName =
+    (categoryNamesById[product.category_id] || "").toLowerCase();
+
+  const isBadas = categoryName.includes("badas");
+  const step = isBadas ? 10 : 1;
+
+  if (Number(product.stock) < step) {
+    alert("Stok tidak mencukupi jumlah minimum pembelian.");
     return;
   }
 
@@ -295,16 +301,16 @@ function addToCart(productId) {
   );
 
   if (existing) {
-    if (existing.quantity >= Number(product.stock)) {
+    if (existing.quantity + step > Number(product.stock)) {
       alert("Jumlah melebihi stok tersedia.");
       return;
     }
 
-    existing.quantity++;
+    existing.quantity += step;
   } else {
     cart.push({
       ...product,
-      quantity: 1
+      quantity: step
     });
   }
 
