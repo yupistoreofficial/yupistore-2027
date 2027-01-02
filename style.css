@@ -28,7 +28,6 @@ body {
 
 /* HEADER */
 
-
 header {
   text-align: center;
   padding: 28px 16px 24px;
@@ -42,8 +41,6 @@ header {
   box-shadow: 0 3px 12px rgba(121, 82, 61, 0.05);
 }
 
-
-
 header h1 {
   font-family: Georgia, serif;
   font-size: 38px;
@@ -54,8 +51,6 @@ header h1 {
   margin: 0 0 8px;
   text-shadow: 1px 2px 3px rgba(121, 82, 61, 0.08);
 }
-
-
 
 header p {
   color: #986575;
@@ -79,7 +74,6 @@ section {
   margin-bottom: 32px;
 }
 
-
 section h2 {
   font-family: Georgia, serif;
   font-size: 24px;
@@ -100,7 +94,6 @@ section h2::after {
   background: #D98299;
   border-radius: 10px;
 }
-
 
 /* PREMIUM HERO BANNER */
 .welcome {
@@ -153,9 +146,7 @@ section h2::after {
   margin: 0 auto;
 }
 
-
 /* CATEGORY */
-
 
 #categories {
   display: grid;
@@ -201,7 +192,6 @@ section h2::after {
   transform: translateY(-3px);
   box-shadow: 0 8px 18px rgba(121, 82, 61, 0.11);
 }
-
 
 /* PRODUCT MESSAGE */
 
@@ -266,7 +256,6 @@ section h2::after {
 }
 
 /* FOOTER */
-
 
 footer {
   text-align: center;
@@ -3631,6 +3620,19 @@ header.main-header #cart-toggle {
   .welcome-sheep {
     font-size: 30px !important;
   }
+}
+
+/* FOOTER COMPACT */
+
+footer {
+  padding: 12px 12px;
+  margin-top: 16px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+footer p {
+  margin: 0;
 }
 
 
