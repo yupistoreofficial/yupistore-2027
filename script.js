@@ -56,18 +56,6 @@ async function loadCategories() {
 
   container.innerHTML = "";
 
-  const allButton = document.createElement("button");
-  allButton.textContent = "Semua Produk";
-  allButton.className = "category-button active";
-
-  allButton.onclick = () => {
-    selectedCategory = "all";
-    updateCategoryButtons(container, allButton);
-    renderProducts();
-  };
-
-  container.appendChild(allButton);
-
   (data || []).forEach(category => {
     const button = document.createElement("button");
 
