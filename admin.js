@@ -60,7 +60,6 @@ function formatPrice(value) {
 // REKAP PEMBELIAN YUPISTORE
 // ========================================
 
-
 async function loadPurchaseReport() {
   const list = document.getElementById("purchase-report-list");
   if (!list) return;
@@ -883,6 +882,9 @@ async function loadOrders() {
         );
 
         order.status = statusSelect.value;
+        
+        await loadPurchaseReport();
+        
         alert("Status berhasil diperbarui! ♡");
 
       } catch (error) {
