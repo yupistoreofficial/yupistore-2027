@@ -1,5 +1,5 @@
 
-/* YUPISTORE — WELCOME ANIMAL CHASE */
+/* YUPISTORE — ANIMAL CHASE */
 
 .welcome {
   display: flex !important;
@@ -26,54 +26,40 @@
   flex-wrap: nowrap !important;
   gap: 3px !important;
   white-space: nowrap !important;
+
+  animation: animal-group-run 1.4s ease-in-out infinite !important;
+  will-change: transform;
 }
 
 .welcome-animals .animal {
   display: inline-block !important;
   font-size: 34px !important;
   line-height: 1 !important;
-  animation: yupi-running 0.65s ease-in-out infinite !important;
-  transform-origin: center bottom;
-  will-change: transform;
+  animation: animal-bounce 0.35s ease-in-out infinite alternate !important;
 }
 
-/* Gerakan bergantian */
-.welcome-animals .animal:nth-child(1) {
-  animation-delay: 0s !important;
+.welcome-animals .animal:nth-child(even) {
+  animation-delay: 0.17s !important;
 }
 
-.welcome-animals .animal:nth-child(2) {
-  animation-delay: .10s !important;
-}
-
-.welcome-animals .animal:nth-child(3) {
-  animation-delay: .20s !important;
-}
-
-.welcome-animals .animal:nth-child(4) {
-  animation-delay: .30s !important;
-}
-
-.welcome-animals .animal:nth-child(5) {
-  animation-delay: .40s !important;
-}
-
-.welcome-animals .animal:nth-child(6) {
-  animation-delay: .50s !important;
-}
-
-/* Lari menyamping dan sedikit melompat */
-@keyframes yupi-running {
+@keyframes animal-group-run {
   0%, 100% {
-    transform: translateX(-8px) translateY(0) rotate(-3deg);
+    transform: translateX(-15px);
   }
-
   50% {
-    transform: translateX(8px) translateY(-5px) rotate(3deg);
+    transform: translateX(15px);
   }
 }
 
-/* Tampilan HP */
+@keyframes animal-bounce {
+  from {
+    transform: translateY(0) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
 @media (max-width: 600px) {
   .welcome {
     flex-direction: column !important;
