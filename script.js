@@ -127,13 +127,119 @@ async function loadProducts() {
 // MENAMPILKAN PRODUK
 // =====================================
 
-function renderProducts() {
-  const container = document.getElementById("products");
-  const message = document.getElementById("product-message");
 
+function createProductCard(product) {
+  const card = document.createElement("div");
+  card.className = "product-card";
+
+  if (product.label) {
+    const badge = document.createElement("span");
+    badge.className = "product-label";
+    badge.textContent = product.label;
+    card.appendChild(badge);
+  }
+
+  if (product.image_url) {
+    const img = document.createElement("img");
+    img.src = product.image_url;
+    img.alt = product.name;
+    img.loading = "lazy";
+    card.appendChild(img);
+  }
+
+  const name = document.createElement("h3");
+  name.textContent = product.name;
+  card.appendChild(name);
+
+  if (product.description) {
+    const description = document.createElement("p");
+    description.textContent = product.description;
+    card.appendChild(description);
+  }
+
+  if (product.subcategory || product.server) {
+    const detail = document.createElement("p");
+    detail.textContent = [
+      product.subcategory,
+      product.server
+    ].filter(Boolean).join(" • ");
+    card.appendChild(detail);
+  }
+
+  const price = document.createElement("p");
+  price.className = "price";
+  price.textContent = formatPrice(product.price);
+  card.appendChild(price);
+
+  const stock = document.createElement("p");
+  stock.className = "product-stock";
+  const isOutOfStock = Number(product.stock) <= 0;
+
+  if (isOutOfStock) {
+    card.classList.add("out-of-stock");
+    stock.textContent = "♡ Stok habis";
+  } else {
+    stock.textContent = "♡ Stok tersedia: " + product.stock;
+  }
+
+  card.appendChild(stock);
+
+  const addButton = document.createElement("button");
+  addButton.className = "add-to-cart";
+
+  if (!isStoreOpen) {
+    addButton.textContent = "Toko Sedang Tutup";
+    addButton.disabled = true;
+  } else if (isOutOfStock) {
+    addButton.textContent = "Stok Habis";
+    addButton.disabled = true;
+  } else {
+    addButton.textContent = "Tambah ke Keranjang";
+    addButton.onclick = () => addToCart(product.id);
+  }
+
+  card.appendChild(addButton);
+  return card;
+}
+
+function renderProductList(container, products, message, emptyText) {
   if (!container || !message) return;
 
   container.innerHTML = "";
+
+  if (products.length === 0) {
+    message.textContent = emptyText;
+    return;
+  }
+
+  message.textContent = "";
+
+  products.forEach(product => {
+    container.appendChild(createProductCard(product));
+  });
+}
+
+function renderFeaturedProducts() {
+  const container = document.getElementById("featured-products");
+  const message = document.getElementById("featured-message");
+
+  const featured = allProducts.filter(product =>
+    ["terlaris", "favorit"].includes(
+      String(product.label || "").trim().toLowerCase()
+    )
+  );
+
+  renderProductList(
+    container,
+    featured,
+    message,
+    "Belum ada produk berlabel TERLARIS atau FAVORIT ♡"
+  );
+}
+
+function renderProducts() {
+  const container = document.getElementById("products");
+  const message = document.getElementById("product-message");
 
   let filteredProducts = allProducts;
 
@@ -143,88 +249,27 @@ function renderProducts() {
     );
   }
 
-  if (filteredProducts.length === 0) {
-    message.textContent = "Belum ada produk di kategori ini.";
-    return;
-  }
-
-  message.textContent = "";
-
-  filteredProducts.forEach(product => {
-    const card = document.createElement("div");
-    card.className = "product-card";
-
-    if (product.label) {
-      const badge = document.createElement("span");
-      badge.className = "product-label";
-      badge.textContent = product.label;
-      card.appendChild(badge);
-    }
-
-    if (product.image_url) {
-      const img = document.createElement("img");
-      img.src = product.image_url;
-      img.alt = product.name;
-      img.loading = "lazy";
-      card.appendChild(img);
-    }
-
-    const name = document.createElement("h3");
-    name.textContent = product.name;
-    card.appendChild(name);
-
-    if (product.description) {
-      const description = document.createElement("p");
-      description.textContent = product.description;
-      card.appendChild(description);
-    }
-
-    if (product.subcategory || product.server) {
-      const detail = document.createElement("p");
-      detail.textContent = [
-        product.subcategory,
-        product.server
-      ].filter(Boolean).join(" • ");
-      card.appendChild(detail);
-    }
-
-    const price = document.createElement("p");
-    price.className = "price";
-    price.textContent = formatPrice(product.price);
-    card.appendChild(price);
-
-    const stock = document.createElement("p");
-    stock.className = "product-stock";
-
-    const isOutOfStock = Number(product.stock) <= 0;
-
-    if (isOutOfStock) {
-      card.classList.add("out-of-stock");
-      stock.textContent = "♡ Stok habis";
-    } else {
-      stock.textContent = "♡ Stok tersedia: " + product.stock;
-    }
-
-    card.appendChild(stock);
-
-    const addButton = document.createElement("button");
-    addButton.className = "add-to-cart";
-
-    if (!isStoreOpen) {
-      addButton.textContent = "Toko Sedang Tutup";
-      addButton.disabled = true;
-    } else if (isOutOfStock) {
-      addButton.textContent = "Stok Habis";
-      addButton.disabled = true;
-    } else {
-      addButton.textContent = "Tambah ke Keranjang";
-      addButton.onclick = () => addToCart(product.id);
-    }
-
-    card.appendChild(addButton);
-    container.appendChild(card);
-  });
+  renderProductList(
+    container,
+    filteredProducts,
+    message,
+    "Belum ada produk di kategori ini."
+  );
 }
+
+const showAllButton = document.getElementById("show-all-products");
+
+if (showAllButton) {
+  showAllButton.onclick = () => {
+    document.getElementById("category-section").hidden = false;
+    document.getElementById("product-section").hidden = false;
+
+    document.getElementById("product-section").scrollIntoView({
+      behavior: "smooth"
+    });
+  };
+}
+
 
 // =====================================
 // KERANJANG BELANJA
