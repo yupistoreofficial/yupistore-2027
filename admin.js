@@ -867,12 +867,16 @@ async function loadOrders() {
           .from("orders")
           .update({ status: statusSelect.value })
           .eq("id", order.id)
-          .select("id");
-
+          .select("id, status")
+          .single();
+        
         if (updateError) throw updateError;
-
-        if (!updated || updated.length === 0) {
-          throw new Error("Periksa izin UPDATE pesanan.");
+        
+        if (!updated || updated.status !== statusSelect.value) {
+          throw new Error(
+            "Status database tidak sesuai. Terbaca: " +
+            (updated?.status || "tidak ditemukan")
+          );
         }
 
         await logAdminActivity(
