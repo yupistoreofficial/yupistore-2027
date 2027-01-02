@@ -559,6 +559,11 @@ async function editProduct(product) {
       overlay.remove();
       await loadProducts();
 
+      await logAdminActivity(
+        "Edit Produk",
+        "Produk berhasil diperbarui"
+      );
+
       alert("Produk berhasil diperbarui! ♡");
 
     } catch (error) {
