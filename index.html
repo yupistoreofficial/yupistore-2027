@@ -13,6 +13,182 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="css/welcome.css?v=5">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header">
+    <div class="header-brand">
+      <h1>YupiStore <span>♡</span></h1>
+      <p>Shop • Enjoy • Be Happy</p>
+    </div>
+
+    <button id="cart-toggle" type="button">
+      🛒 Keranjang
+      (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <!-- PENGUMUMAN TOKO -->
+  <section id="store-announcement" class="store-announcement" hidden>
+    <div class="announcement-icon">📢</div>
+    <p id="store-announcement-text"></p>
+  </section>
+
+  <!-- STATUS TOKO -->
+  <section id="store-status-banner" class="store-status-banner" hidden>
+    <p id="store-status-text"></p>
+  </section>
+
+  <main>
+
+    <!-- WELCOME -->
+    <section class="welcome">
+      <div class="welcome-content">
+        <span class="welcome-tag">♡ YOUR COZY FARM SHOP ♡</span>
+
+        <h2>
+          Little Things,<br>
+          Happy Farming!
+        </h2>
+
+        <p>
+          Temukan kebutuhan farm favoritmu dengan mudah.
+          Belanja nyaman, praktis, dan menyenangkan bersama YupiStore.
+        </p>
+
+        <a href="#featured-section" class="welcome-button">
+          Jelajahi Produk ♡
+        </a>
+      </div>
+
+      <div class="welcome-decoration">
+        <span class="welcome-sheep">🐑</span>
+        <span class="welcome-flower">🌷</span>
+        <span class="welcome-leaf">🌿</span>
+      </div>
+    </section>
+
+    <!-- KERANJANG -->
+    <section id="cart-section" hidden>
+      <h2>Keranjang Belanja 🛒</h2>
+
+      <div id="cart-items"></div>
+
+      <p id="cart-empty">
+        Keranjang kamu masih kosong.
+      </p>
+
+      <h3>
+        Total: <span id="cart-total">Rp 0</span>
+      </h3>
+
+      <button id="checkout-button" type="button">
+        Lanjut Checkout
+      </button>
+
+      
+<!-- FORM CHECKOUT -->
+<form id="checkout-form" hidden>
+
+  <h3>Data Pemesan ♡</h3>
+
+  <label for="customer-name">Nama Game / Nickname Game</label>
+  <input
+    type="text"
+    id="customer-name"
+    placeholder="Masukkan nama game"
+    required
+  >
+
+  <div id="email-field" hidden>
+    <label for="customer-email">Email</label>
+    <input
+      type="email"
+      id="customer-email"
+      placeholder="Masukkan email akun game"
+    >
+  </div>
+
+  <div id="tag-field" hidden>
+    <label for="customer-tag">Tagar</label>
+    <input
+      type="text"
+      id="customer-tag"
+      placeholder="Masukkan tagar game"
+    >
+  </div>
+
+  <label for="customer-note">Catatan Pesanan</label>
+  <textarea
+    id="customer-note"
+    placeholder="Catatan tambahan (opsional)"
+    rows="3"
+  ></textarea>
+
+  <button type="submit" id="send-order">
+    Kirim Pesanan ke WhatsApp
+  </button>
+
+</form>
+    </section>
+
+    <!-- PRODUK PILIHAN -->
+<section id="featured-section">
+  <h2>Produk Pilihan ♡</h2>
+  <p id="featured-message">
+    Produk unggulan YupiStore akan segera hadir!
+  </p>
+  <div id="featured-products"></div>
+
+  <button type="button" id="show-all-products">
+    Lihat Semua Produk ♡
+  </button>
+</section>
+
+<!-- KATEGORI -->
+<section id="category-section">
+  <h2>Kategori Produk</h2>
+  <div id="categories"></div>
+</section>
+
+<!-- SEMUA PRODUK -->
+<section id="product-section" hidden>
+  <h2>Semua Produk ♡</h2>
+  <p id="product-message"></p>
+  <div id="products"></div>
+</section>
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>YupiStore ♡ 2027</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js?v=20270105"></script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFF8ED">
+
+  <title>YupiStore — Shop • Enjoy • Be Happy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=11">
   <link rel="stylesheet" href="css/welcome.css?v=4">
 </head>
 
