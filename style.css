@@ -3060,6 +3060,26 @@ main > section > h2::after {
   margin-top: 12px;
 }
 
+/* FIX WARNA PENGATURAN TOKO */
+#admin-dashboard #settings {
+  background: #FCE8ED !important;
+  border: 1px solid #EBCBD3 !important;
+}
+
+#admin-dashboard #settings .settings-card {
+  background: #FFFAF7 !important;
+  border: 1px solid #EBCBD3 !important;
+  border-radius: 20px !important;
+  padding: 24px !important;
+}
+
+#admin-dashboard #settings .settings-card input,
+#admin-dashboard #settings .settings-card select,
+#admin-dashboard #settings .settings-card textarea {
+  background: #FFFFFF !important;
+  border: 1px solid #EBCBD3 !important;
+}
+
 
 
 
