@@ -3099,6 +3099,50 @@ main > section > h2::after {
 }
 
 
+/* YUPISTORE — KARTU PRODUK MINI */
+#featured-products,
+#products {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+#featured-products .product-card,
+#products .product-card {
+  min-width: 0 !important;
+  padding: 10px !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+
+#featured-products .product-card img,
+#products .product-card img {
+  width: 100% !important;
+  height: 105px !important;
+  object-fit: contain !important;
+}
+
+#featured-products .product-card h3,
+#products .product-card h3 {
+  font-size: 13px !important;
+  line-height: 1.4;
+}
+
+#featured-products .product-card p,
+#products .product-card p {
+  font-size: 11px !important;
+  line-height: 1.4;
+}
+
+#featured-products .product-card button,
+#products .product-card button {
+  width: 100%;
+  padding: 9px 5px !important;
+  font-size: 11px !important;
+}
+
+
+
 
 
 
