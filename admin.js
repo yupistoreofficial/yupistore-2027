@@ -344,6 +344,11 @@ addProductForm.addEventListener("submit", async function(event) {
 
     if (error) throw error;
 
+    await logAdminActivity(
+      "Tambah Produk",
+      "Produk baru berhasil ditambahkan"
+    );
+
     addProductMessage.textContent =
       "Produk berhasil ditambahkan! ♡";
 
