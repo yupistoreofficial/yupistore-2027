@@ -183,6 +183,10 @@ const allOrders = (orders || []).filter(order =>
 const refreshReportButton =
   document.getElementById("refresh-report");
 
+document
+  .getElementById("report-period")
+  ?.addEventListener("change", loadPurchaseReport);
+
 if (refreshReportButton) {
   refreshReportButton.onclick = async function () {
     this.disabled = true;
