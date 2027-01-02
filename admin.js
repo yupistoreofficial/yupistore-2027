@@ -222,49 +222,67 @@ function renderProducts() {
 
   products.forEach(product => {
     const card = document.createElement("div");
-    card.className = "admin-product-card";
+    card.className = "admin-product-card product-card-premium";
+
+    // FOTO PRODUK
+    const imageWrap = document.createElement("div");
+    imageWrap.className = "product-card-image";
 
     if (product.image_url) {
       const image = document.createElement("img");
       image.src = product.image_url;
       image.alt = product.name;
-      image.style.width = "100px";
-      image.style.height = "100px";
-      image.style.objectFit = "cover";
-      card.appendChild(image);
+      image.loading = "lazy";
+      imageWrap.appendChild(image);
+    } else {
+      imageWrap.textContent = "♡";
+      imageWrap.classList.add("no-product-image");
     }
+
+    // INFORMASI PRODUK
+    const info = document.createElement("div");
+    info.className = "product-card-info";
 
     const name = document.createElement("h3");
     name.textContent = product.name;
 
-    const price = document.createElement("p");
+    const price = document.createElement("div");
+    price.className = "product-card-price";
     price.textContent = formatPrice(product.price);
 
-    const stock = document.createElement("p");
+    const meta = document.createElement("div");
+    meta.className = "product-card-meta";
+
+    const stock = document.createElement("span");
+    stock.className = "product-stock-badge";
     stock.textContent = "Stok: " + product.stock;
 
-    const label = document.createElement("p");
-    label.textContent = product.label || "Tanpa label";
+    const label = document.createElement("span");
+    label.className = "product-label-badge";
+    label.textContent = product.label || "Tanpa Label";
+
+    meta.append(stock, label);
+    info.append(name, price, meta);
+
+    // TOMBOL AKSI
+    const actions = document.createElement("div");
+    actions.className = "product-card-actions";
 
     const editButton = document.createElement("button");
     editButton.type = "button";
+    editButton.className = "product-edit-button";
     editButton.textContent = "Edit";
     editButton.onclick = () => editProduct(product);
 
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
+    deleteButton.className = "product-delete-button";
     deleteButton.textContent = "Hapus";
     deleteButton.onclick = () => deleteProduct(product);
 
-    card.append(
-      name,
-      price,
-      stock,
-      label,
-      editButton,
-      deleteButton
-    );
+    actions.append(editButton, deleteButton);
 
+    card.append(imageWrap, info, actions);
     productList.appendChild(card);
   });
 }
