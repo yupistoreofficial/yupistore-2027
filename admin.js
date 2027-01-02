@@ -57,6 +57,114 @@ function formatPrice(value) {
 }
 
 // ========================================
+// REKAP PEMBELIAN YUPISTORE
+// ========================================
+
+async function loadPurchaseReport() {
+  const list = document.getElementById("purchase-report-list");
+  if (!list) return;
+
+  list.textContent = "Memuat rekap pembelian...";
+
+  try {
+    const { data: orders, error } = await db
+      .from("orders")
+      .select("id, order_number, customer_name, total, status, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const allOrders = orders || [];
+    const completed = allOrders.filter(
+      order => order.status === "Selesai"
+    );
+
+    let income = 0;
+
+    completed.forEach(order => {
+      income += Number(order.total || 0);
+    });
+
+    let soldProducts = 0;
+
+    if (completed.length > 0) {
+      const ids = completed.map(order => order.id);
+
+      const { data: items, error: itemError } = await db
+        .from("order_items")
+        .select("quantity")
+        .in("order_id", ids);
+
+      if (itemError) throw itemError;
+
+      soldProducts = (items || []).reduce(
+        (sum, item) => sum + Number(item.quantity || 0),
+        0
+      );
+    }
+
+    document.getElementById("report-total-orders").textContent =
+      allOrders.length;
+
+    document.getElementById("report-total-income").textContent =
+      formatPrice(income);
+
+    document.getElementById("report-total-products").textContent =
+      soldProducts;
+
+    document.getElementById("report-completed-orders").textContent =
+      completed.length;
+
+    list.innerHTML = "";
+
+    if (allOrders.length === 0) {
+      list.textContent = "Belum ada pembelian ♡";
+      return;
+    }
+
+    allOrders.forEach(order => {
+      const card = document.createElement("div");
+      card.className = "admin-product-card admin-order-card";
+
+      const title = document.createElement("h3");
+      title.textContent = "Pesanan #" + order.order_number;
+
+      const customer = document.createElement("p");
+      customer.textContent =
+        "Nickname Game: " + (order.customer_name || "-");
+
+      const total = document.createElement("p");
+      total.textContent = "Total: " + formatPrice(order.total);
+
+      const date = document.createElement("p");
+      date.textContent =
+        "Tanggal: " +
+        new Date(order.created_at).toLocaleString("id-ID");
+
+      const status = document.createElement("p");
+      status.textContent = "Status: " + (order.status || "-");
+
+      card.append(title, customer, total, date, status);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    list.textContent = "Gagal memuat rekap: " + error.message;
+    console.error("Rekap pembelian:", error);
+  }
+}
+
+// Tombol muat ulang
+document.getElementById("refresh-report")?.addEventListener(
+  "click",
+  loadPurchaseReport
+);
+
+// Muat rekap saat menu dibuka
+document.querySelector('a[href="#purchase-report"]')
+  ?.addEventListener("click", loadPurchaseReport);
+
+// ========================================
 // RIWAYAT AKTIVITAS ADMIN
 // ========================================
 
@@ -1265,7 +1373,6 @@ if (saveStoreSettingsButton) {
     saveStoreSettings
   );
 }
-
 
 // ========================================
 // NOTIFIKASI PESANAN BARU
