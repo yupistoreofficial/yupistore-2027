@@ -2942,6 +2942,47 @@ main > section > h2::after {
   cursor: not-allowed;
 }
 
+/* PESAN NOTIFIKASI */
+#order-notification-panel {
+  background: #FFFAF7 !important;
+  border: 1px solid #EBCBD3 !important;
+  border-radius: 18px !important;
+  padding: 18px !important;
+  box-shadow: 0 5px 16px rgba(180, 94, 122, 0.08);
+}
+
+#order-notification-message {
+  color: #79523D !important;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 16px !important;
+}
+
+/* BARIS TOMBOL */
+#order-notification-panel > div {
+  display: flex !important;
+  gap: 10px !important;
+  flex-wrap: wrap;
+}
+
+/* TOMBOL TANDAI DILIHAT */
+#order-notification-panel button:first-child {
+  background: #EBCBD3 !important;
+  color: #79523D !important;
+  border: 1px solid #DFAFBD !important;
+  border-radius: 12px !important;
+  padding: 11px 15px !important;
+}
+
+/* TOMBOL NOTIFIKASI BROWSER */
+#order-notification-panel button:last-child {
+  background: #D98299 !important;
+  color: white !important;
+  border: 1px solid #D98299 !important;
+  border-radius: 12px !important;
+  padding: 11px 15px !important;
+}
+
 
 
 
