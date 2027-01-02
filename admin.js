@@ -382,6 +382,8 @@ async function editProduct(product) {
 
   const overlay = document.createElement("div");
 
+  overlay.className = "edit-product-overlay";
+
   overlay.style.cssText = `
     position: fixed;
     inset: 0;
@@ -394,6 +396,8 @@ async function editProduct(product) {
   `;
 
   const panel = document.createElement("form");
+
+  panel.className = "edit-product-form";
 
   panel.style.cssText = `
     background: #FFF8ED;
