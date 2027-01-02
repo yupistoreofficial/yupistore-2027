@@ -60,6 +60,7 @@ function formatPrice(value) {
 // REKAP PEMBELIAN YUPISTORE
 // ========================================
 
+
 async function loadPurchaseReport() {
   const list = document.getElementById("purchase-report-list");
   if (!list) return;
@@ -75,40 +76,46 @@ async function loadPurchaseReport() {
     if (error) throw error;
 
     const selectedPeriod =
-  document.getElementById("report-period")?.value || "week";
+      document.getElementById("report-period")?.value || "week";
 
-const now = new Date();
-let startDate = new Date(now);
+    const now = new Date();
+    let startDate = new Date(now);
 
-if (selectedPeriod === "week") {
-  startDate.setDate(now.getDate() - 7);
-} else if (selectedPeriod === "month") {
-  startDate = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    1
-  );
-} else if (selectedPeriod === "year") {
-  startDate = new Date(
-    now.getFullYear(),
-    0,
-    1
-  );
-}
+    if (selectedPeriod === "week") {
+      startDate.setDate(now.getDate() - 7);
+    } else if (selectedPeriod === "month") {
+      startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+    } else if (selectedPeriod === "year") {
+      startDate = new Date(now.getFullYear(), 0, 1);
+    }
 
-const allOrders = (orders || []).filter(order =>
-  new Date(order.created_at) >= startDate &&
-  new Date(order.created_at) <= now
-);
-    const completed = allOrders.filter(order =>
-      String(order.status || "").trim().toLowerCase() === "selesai"
-);
-
-    let income = 0;
-
-    completed.forEach(order => {
-      income += Number(order.total || 0);
+    const allOrders = (orders || []).filter(order => {
+      const date = new Date(order.created_at);
+      return date >= startDate && date <= now;
     });
+
+    const completed = allOrders.filter(order => {
+      const status = String(order.status || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[\s_-]+/g, "");
+
+      return [
+        "selesai",
+        "completed",
+        "complete",
+        "done",
+        "success",
+        "berhasil"
+      ].includes(status);
+    });
+
+    const income = completed.reduce((sum, order) => {
+      const amount = Number(
+        String(order.total || 0).replace(/[^\d-]/g, "")
+      );
+      return sum + (Number.isFinite(amount) ? amount : 0);
+    }, 0);
 
     let soldProducts = 0;
 
@@ -178,7 +185,7 @@ const allOrders = (orders || []).filter(order =>
     console.error("Rekap pembelian:", error);
   }
 }
-
+      
 // Tombol muat ulang
 const refreshReportButton =
   document.getElementById("refresh-report");
