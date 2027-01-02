@@ -121,3 +121,65 @@
   transform: none !important;
   animation: none !important;
 }
+
+/* FORCE CENTER ADMIN WELCOME */
+
+#admin-dashboard > section.welcome {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 24px 12px !important;
+  box-sizing: border-box !important;
+}
+
+#admin-dashboard > section.welcome > .welcome-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+#admin-dashboard > section.welcome .welcome-tag,
+#admin-dashboard > section.welcome h2 {
+  text-align: center !important;
+  width: 100% !important;
+}
+
+#admin-dashboard > section.welcome #logout-button {
+  align-self: center !important;
+  margin: 12px auto !important;
+}
+
+#admin-dashboard > section.welcome > .welcome-decoration {
+  position: static !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+#admin-dashboard > section.welcome .welcome-animals {
+  position: static !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  gap: 8px !important;
+}
+
+#admin-dashboard > section.welcome .welcome-animals .animal {
+  position: static !important;
+  flex: 0 0 auto !important;
+  transform: none !important;
+  animation: none !important;
+}
