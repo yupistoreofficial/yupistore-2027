@@ -121,6 +121,7 @@ async function loadProducts() {
   }
 
   allProducts = data || [];
+  renderFeaturedProducts();
   renderProducts();
 }
 // =====================================
@@ -606,6 +607,7 @@ async function loadStoreSettings() {
     }
   }
 
+  renderFeaturedProducts();
   renderProducts();
   updateCheckoutButton();
 }
