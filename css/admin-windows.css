@@ -68,3 +68,56 @@
     transform: translateY(0);
   }
 }
+
+/* ADMIN WELCOME — CENTERED LAYOUT */
+
+#admin-dashboard .welcome {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 16px !important;
+}
+
+#admin-dashboard .welcome-content {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+#admin-dashboard .welcome-content h2 {
+  text-align: center !important;
+}
+
+#admin-dashboard .welcome-button {
+  margin: 12px auto 0 !important;
+}
+
+#admin-dashboard .welcome-decoration {
+  position: static !important;
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+#admin-dashboard .welcome-animals {
+  display: flex !important;
+  position: static !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+#admin-dashboard .welcome-animals .animal {
+  position: static !important;
+  display: inline-block !important;
+  font-size: clamp(22px, 4vw, 32px) !important;
+  transform: none !important;
+  animation: none !important;
+}
