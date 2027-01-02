@@ -3326,6 +3326,42 @@ main > section > h2::after {
   font-size: 9px !important;
 }
 
+/* PENGUMUMAN YUPISTORE — COMPACT & READABLE */
+
+#store-announcement {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: calc(100% - 24px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 8px 10px !important;
+  margin: 5px auto !important;
+  box-sizing: border-box !important;
+}
+
+#store-announcement img,
+#store-announcement svg {
+  width: 26px !important;
+  height: 26px !important;
+  max-width: 26px !important;
+  flex-shrink: 0 !important;
+}
+
+#store-announcement h2,
+#store-announcement h3 {
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  margin: 0 0 3px !important;
+}
+
+#store-announcement-text {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 
 
 
