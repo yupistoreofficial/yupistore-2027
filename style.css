@@ -2467,6 +2467,98 @@ main > section > h2::after {
 }
 
 
+/* YUPISTORE — ORDER CARD PREMIUM */
+
+#order-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+#order-list .admin-order-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid #EBCBD3;
+  border-radius: 20px;
+  background: #FFFAF7;
+  color: #79523D;
+  box-shadow: 0 5px 18px rgba(121, 82, 61, .07);
+  min-width: 0;
+}
+
+#order-list .admin-order-card h3 {
+  margin: 0 0 5px;
+  color: #B45E7A;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+#order-list .admin-order-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#order-list .admin-order-card label {
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#order-list .admin-order-card select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #EBCBD3;
+  border-radius: 12px;
+  background: white;
+  color: #79523D;
+  font: inherit;
+}
+
+#order-list .admin-order-card button {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background: #D98299;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#order-list .admin-order-card button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#order-list .admin-order-card button:last-of-type {
+  background: #F5E6E8;
+  color: #A65370;
+}
+
+#order-list .admin-order-card [hidden] {
+  display: none !important;
+}
+
+#order-list .admin-order-card > div:not([hidden]) {
+  padding: 12px;
+  border-radius: 12px;
+  background: #F9E8EC;
+}
+
+@media (max-width: 600px) {
+  #order-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
    
    
 
