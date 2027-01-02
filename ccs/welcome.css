@@ -1,80 +1,84 @@
-/* YUPISTORE — COMPACT WELCOME MOBILE */
-
-@media (max-width: 480px) {
+/* YUPISTORE — WELCOME ANIMALS */
 
 .welcome {
-display: flex !important;
-flex-direction: column !important;
-align-items: center !important;
-justify-content: center !important;
-gap: 4px !important;
-padding: 18px 15px 12px !important;
-margin: 12px 4px !important;
-border-radius: 22px !important;
-}
-
-.welcome-content {
-width: 100% !important;
-max-width: 100% !important;
-text-align: center !important;
-}
-
-.welcome-tag {
-font-size: 9px !important;
-padding: 5px 9px !important;
-}
-
-.welcome h2 {
-font-size: 23px !important;
-line-height: 1.2 !important;
-margin: 10px 0 !important;
-}
-
-.welcome-content p {
-font-size: 12px !important;
-line-height: 1.5 !important;
-margin: 8px 0 !important;
-}
-
-.welcome-button {
-display: inline-block !important;
-margin: 8px 0 0 !important;
-padding: 9px 17px !important;
-font-size: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
 }
 
 .welcome-decoration {
-display: flex !important;
-position: relative !important;
-width: 100% !important;
-min-width: 0 !important;
-min-height: 95px !important;
-align-items: center !important;
-justify-content: center !important;
-padding: 0 !important;
-margin: 0 !important;
-gap: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
-.welcome-sheep {
-display: inline-block !important;
-font-size: 78px !important;
-min-width: 0 !important;
-line-height: 1 !important;
-animation: sheep-float 2s ease-in-out infinite !important;
+.welcome-animals {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 3px;
+  white-space: nowrap;
 }
 
-.welcome-flower {
-position: absolute !important;
-left: 68% !important;
-top: 10px !important;
-font-size: 18px !important;
+.welcome-animals .animal {
+  display: inline-block;
+  font-size: 34px !important;
+  line-height: 1 !important;
+  animation: animal-chase 1.2s ease-in-out infinite;
 }
 
-.welcome-leaf {
-position: absolute !important;
-left: 78% !important;
-bottom: 5px !important;
-font-size: 23px !important;
+.welcome-animals .animal:nth-child(2) {
+  animation-delay: .12s;
 }
+
+.welcome-animals .animal:nth-child(3) {
+  animation-delay: .24s;
+}
+
+.welcome-animals .animal:nth-child(4) {
+  animation-delay: .36s;
+}
+
+.welcome-animals .animal:nth-child(5) {
+  animation-delay: .48s;
+}
+
+.welcome-animals .animal:nth-child(6) {
+  animation-delay: .60s;
+}
+
+@keyframes animal-chase {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-5px) translateX(2px);
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome {
+    flex-direction: column !important;
+    gap: 5px !important;
+    padding: 15px 14px 10px !important;
+  }
+
+  .welcome-decoration {
+    margin: 0 !important;
+  }
+
+  .welcome-animals {
+    gap: 2px;
+  }
+
+  .welcome-animals .animal {
+    font-size: clamp(24px, 6.5vw, 30px) !important;
+  }
 }
