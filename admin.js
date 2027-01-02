@@ -74,7 +74,32 @@ async function loadPurchaseReport() {
 
     if (error) throw error;
 
-    const allOrders = orders || [];
+    const selectedPeriod =
+  document.getElementById("report-period")?.value || "week";
+
+const now = new Date();
+let startDate = new Date(now);
+
+if (selectedPeriod === "week") {
+  startDate.setDate(now.getDate() - 7);
+} else if (selectedPeriod === "month") {
+  startDate = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    1
+  );
+} else if (selectedPeriod === "year") {
+  startDate = new Date(
+    now.getFullYear(),
+    0,
+    1
+  );
+}
+
+const allOrders = (orders || []).filter(order =>
+  new Date(order.created_at) >= startDate &&
+  new Date(order.created_at) <= now
+);
     const completed = allOrders.filter(
       order => order.status === "Selesai"
     );
