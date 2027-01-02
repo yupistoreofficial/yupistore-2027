@@ -3565,6 +3565,74 @@ header.main-header #cart-toggle {
   }
 }
 
+/* WELCOME — EXTRA COMPACT */
+.welcome {
+  min-height: 0 !important;
+  padding: 12px 14px !important;
+  margin: 8px 4px !important;
+  gap: 6px !important;
+}
+
+.welcome-content {
+  padding: 0 !important;
+}
+
+.welcome-tag {
+  font-size: 8px !important;
+  padding: 3px 7px !important;
+}
+
+.welcome h2 {
+  font-size: 18px !important;
+  line-height: 1.15 !important;
+  margin: 6px 0 !important;
+}
+
+.welcome-content p {
+  font-size: 10px !important;
+  line-height: 1.3 !important;
+  margin: 5px 0 !important;
+}
+
+.welcome-button {
+  font-size: 10px !important;
+  padding: 6px 12px !important;
+  margin-top: 6px !important;
+}
+
+.welcome-decoration {
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 3px !important;
+}
+
+.welcome-sheep {
+  font-size: 35px !important;
+  line-height: 1 !important;
+}
+
+.welcome-flower,
+.welcome-leaf {
+  font-size: 16px !important;
+}
+
+@media (max-width: 600px) {
+  .welcome {
+    padding: 10px 12px !important;
+    margin: 7px 4px !important;
+    gap: 5px !important;
+  }
+
+  .welcome h2 {
+    font-size: 17px !important;
+  }
+
+  .welcome-sheep {
+    font-size: 30px !important;
+  }
+}
+
 
 
 
