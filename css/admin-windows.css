@@ -183,3 +183,41 @@
   transform: none !important;
   animation: none !important;
 }
+
+/* ADMIN WELCOME — MOBILE SPACING FIX */
+
+@media (max-width: 600px) {
+  #admin-dashboard > section.welcome {
+    padding: 22px 14px 16px !important;
+    gap: 8px !important;
+    overflow: hidden !important;
+  }
+
+  #admin-dashboard .welcome-content {
+    gap: 5px !important;
+  }
+
+  #admin-dashboard .welcome-tag {
+    position: relative !important;
+    z-index: 5 !important;
+    display: block !important;
+    width: 100% !important;
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+    margin: 0 auto 4px !important;
+    text-align: center !important;
+  }
+
+  #admin-dashboard .welcome-content h2 {
+    margin: 3px 0 5px !important;
+    line-height: 1.25 !important;
+  }
+
+  #admin-dashboard #logout-button {
+    margin: 5px auto 4px !important;
+  }
+
+  #admin-dashboard .welcome-decoration {
+    margin-top: 2px !important;
+  }
+}
