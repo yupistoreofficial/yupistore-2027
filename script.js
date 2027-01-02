@@ -262,15 +262,21 @@ const showAllButton = document.getElementById("show-all-products");
 
 if (showAllButton) {
   showAllButton.onclick = () => {
-    document.getElementById("category-section").hidden = false;
-    document.getElementById("product-section").hidden = false;
+    const productSection =
+      document.getElementById("product-section");
 
-    document.getElementById("product-section").scrollIntoView({
-      behavior: "smooth"
+    productSection.hidden = false;
+
+    renderProducts();
+
+    productSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
+
+    showAllButton.textContent = "Semua Produk Sudah Ditampilkan ♡";
   };
 }
-
 
 // =====================================
 // KERANJANG BELANJA
