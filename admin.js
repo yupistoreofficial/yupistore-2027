@@ -1259,6 +1259,77 @@ function stopOrderNotifications() {
   }
 }
 
+// ========================================
+// RIWAYAT AKTIVITAS ADMIN
+// ========================================
+
+async function logAdminActivity(activity, description) {
+  try {
+    const {
+      data: { user },
+      error: userError
+    } = await db.auth.getUser();
+
+    if (userError) throw userError;
+    if (!user) return;
+
+    const { error } = await db
+      .from("admin_activity_logs")
+      .insert({
+        admin_id: user.id,
+        activity,
+        description
+      });
+
+    if (error) throw error;
+
+  } catch (error) {
+    console.error("Gagal mencatat aktivitas:", error);
+  }
+}
+
+async function loadActivity() {
+  const list = document.getElementById("activity-list");
+  if (!list) return;
+
+  list.textContent = "Memuat riwayat...";
+
+  const { data, error } = await db
+    .from("admin_activity_logs")
+    .select("activity, description, created_at")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (error) {
+    list.textContent = "Gagal memuat riwayat: " + error.message;
+    return;
+  }
+
+  list.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    list.textContent = "Belum ada aktivitas.";
+    return;
+  }
+
+  data.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "admin-product-card";
+
+    const title = document.createElement("h3");
+    title.textContent = item.activity;
+
+    const description = document.createElement("p");
+    description.textContent = item.description || "";
+
+    const date = document.createElement("small");
+    date.textContent =
+      new Date(item.created_at).toLocaleString("id-ID");
+
+    card.append(title, description, date);
+    list.appendChild(card);
+  });
+}
 
 // ========================================
 // CEK SESSION
