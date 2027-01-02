@@ -2895,6 +2895,55 @@ main > section > h2::after {
 }
 
 
+/* =================================
+   YUPISTORE — NOTIFICATION PREMIUM
+================================= */
+
+#admin-dashboard #orders #order-notification-panel {
+  background: #FFFAF7 !important;
+  border: 1px solid #EBCBD3 !important;
+  border-radius: 20px !important;
+  padding: 22px !important;
+  margin: 20px 0 !important;
+  box-shadow: 0 5px 18px rgba(180, 94, 122, 0.09);
+  color: #79523D !important;
+}
+
+#order-notification-message {
+  color: #79523D !important;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 16px !important;
+}
+
+#order-notification-panel > div {
+  gap: 10px !important;
+}
+
+#order-notification-panel button {
+  flex: 1 1 180px;
+  min-height: 44px;
+  padding: 12px 16px !important;
+  border: none !important;
+  border-radius: 13px !important;
+  background: #D98299 !important;
+  color: white !important;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#order-notification-panel button:hover {
+  background: #B45E7A !important;
+}
+
+#order-notification-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+
 
 
 
