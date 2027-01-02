@@ -371,7 +371,6 @@ footer {
   }
 }
 
-
 /* =================================
    YUPISTORE CHECKOUT FORM
 ================================= */
@@ -434,7 +433,6 @@ footer {
   cursor: pointer;
 }
 
-
 /* YUPISTORE ADMIN DASHBOARD */
 
 #admin-menu .admin-grid {
@@ -490,7 +488,6 @@ footer {
     grid-template-columns: 1fr;
   }
 }
-
 
 /* YUPISTORE ADMIN LOGIN */
 
@@ -612,7 +609,6 @@ footer {
   }
 }
 
-
 /* PRODUCT LABEL */
 
 .product-label {
@@ -679,7 +675,6 @@ footer {
     font-size: 11px;
   }
 }
-
 
 /* PREMIUM HERO BANNER */
 
@@ -1171,9 +1166,7 @@ footer {
   .welcome h2 {
     font-size: 24px;
   }
-}
-
-   
+}   
 
 /* =================================
    YUPISTORE — WOLLI FARM MASCOT
@@ -1262,7 +1255,6 @@ footer {
   border: none !important;
 }
 
-
 /* =================================
    YUPISTORE 2027 — PRODUCT CARD
    PREMIUM FINAL STYLE
@@ -1337,7 +1329,6 @@ footer {
     font-size: 16px;
   }
 }
-
 
 /* =================================
    YUPISTORE — PREMIUM CATEGORY
@@ -1514,6 +1505,7 @@ footer p {
   font-weight: 800;
   letter-spacing: 0.5px;
 }
+
 /* =================================
    YUPISTORE — PAGE LAYOUT
 ================================= */
@@ -1734,6 +1726,7 @@ button:focus-visible,
   font-weight: 800;
   cursor: pointer;
 }
+
 /* =================================
    YUPISTORE — MESSAGE STYLE
 ================================= */
@@ -2455,7 +2448,6 @@ main > section > h2::after {
   padding: 10px 14px;
 }
 
-
 /* YUPISTORE — ORDER CARD PREMIUM */
 
 #order-list {
@@ -2592,7 +2584,6 @@ main > section > h2::after {
   font-weight: 800 !important;
 }
 
-
 /* YUPISTORE — MANAJEMEN STOK PREMIUM */
 
 #stock-list,
@@ -2673,7 +2664,6 @@ main > section > h2::after {
   }
 }
 
-
 /* YUPISTORE — SECTION PREMIUM */
 #stock,
 #activity {
@@ -2722,7 +2712,6 @@ main > section > h2::after {
     border-radius: 19px;
   }
 }
-
 
 /* =================================
    YUPISTORE — STOCK PREMIUM
@@ -2780,7 +2769,6 @@ main > section > h2::after {
   opacity: 0.6;
 }
 
-
 /* =================================
    YUPISTORE — ACTIVITY PREMIUM
 ================================= */
@@ -2820,7 +2808,6 @@ main > section > h2::after {
   border-top: 1px solid #EBCBD3;
   padding-top: 12px;
 }
-
 
 /* =================================
    YUPISTORE — ORDER EMPTY STATE
@@ -2865,7 +2852,6 @@ main > section > h2::after {
   font-weight: 600;
 }
 
-
 /* ORDER EMPTY STATE */
 #admin-dashboard #orders #order-list:empty {
   display: block;
@@ -2882,7 +2868,6 @@ main > section > h2::after {
   line-height: 1.8;
   font-size: 14px;
 }
-
 
 /* =================================
    YUPISTORE — NOTIFICATION PREMIUM
@@ -2971,7 +2956,6 @@ main > section > h2::after {
   border-radius: 12px !important;
   padding: 11px 15px !important;
 }
-
 
 /* =================================
    YUPISTORE — PENGATURAN TOKO
@@ -3087,7 +3071,6 @@ main > section > h2::after {
   transform: translateY(-2px);
 }
 
-
 /* YUPISTORE — KARTU PRODUK MINI */
 #featured-products,
 #products {
@@ -3129,7 +3112,6 @@ main > section > h2::after {
   padding: 9px 5px !important;
   font-size: 11px !important;
 }
-
 
 /* YUPISTORE — FIX FOTO & TOMBOL CUSTOMER */
 
@@ -3478,7 +3460,6 @@ header.main-header #cart-toggle {
     margin-top: 5px !important;
   }
 }
-
 
 /* WELCOME BANNER — COMPACT */
 .welcome {
