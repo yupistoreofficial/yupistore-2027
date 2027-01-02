@@ -653,7 +653,7 @@ async function loadOrders() {
 
   data.forEach(order => {
     const card = document.createElement("div");
-    card.className = "admin-product-card";
+    card.className = "admin-product-card admin-order-card";
 
     const title = document.createElement("h3");
     title.textContent = "Pesanan #" + order.order_number;
