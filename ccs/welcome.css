@@ -125,3 +125,39 @@
     transform: translateY(-4px) rotate(5deg);
   }
 }
+
+/* ANIMAL CHASING SIDEWAYS */
+
+.welcome-animals .animal {
+  animation: yupi-chase-side 0.9s ease-in-out infinite !important;
+  will-change: transform;
+}
+
+.welcome-animals .animal:nth-child(2) {
+  animation-delay: .12s !important;
+}
+
+.welcome-animals .animal:nth-child(3) {
+  animation-delay: .24s !important;
+}
+
+.welcome-animals .animal:nth-child(4) {
+  animation-delay: .36s !important;
+}
+
+.welcome-animals .animal:nth-child(5) {
+  animation-delay: .48s !important;
+}
+
+.welcome-animals .animal:nth-child(6) {
+  animation-delay: .60s !important;
+}
+
+@keyframes yupi-chase-side {
+  0%, 100% {
+    transform: translateX(-7px) translateY(0);
+  }
+  50% {
+    transform: translateX(7px) translateY(-3px);
+  }
+}
