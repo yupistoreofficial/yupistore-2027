@@ -79,3 +79,17 @@
     font-size: clamp(24px, 6.5vw, 30px) !important;
   }
 }
+
+/* TES ANIMASI */
+.welcome-animals {
+  animation: test-gerak 2s linear infinite !important;
+}
+
+@keyframes test-gerak {
+  from {
+    transform: translateX(-30px);
+  }
+  to {
+    transform: translateX(30px);
+  }
+}
