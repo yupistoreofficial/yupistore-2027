@@ -3491,6 +3491,82 @@ header.main-header #cart-toggle {
 }
 
 
+/* WELCOME BANNER — COMPACT */
+.welcome {
+  gap: 12px !important;
+  margin: 14px auto !important;
+  padding: 24px 22px !important;
+  border-radius: 20px !important;
+}
+
+.welcome-tag {
+  padding: 5px 10px !important;
+  font-size: 9px !important;
+}
+
+.welcome h2 {
+  font-size: 25px !important;
+  line-height: 1.2 !important;
+  margin: 10px 0 !important;
+}
+
+.welcome-content p {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.welcome-button {
+  margin-top: 12px !important;
+  padding: 9px 17px !important;
+  font-size: 12px !important;
+}
+
+.welcome-decoration {
+  min-width: 0 !important;
+  padding: 5px !important;
+  gap: 6px !important;
+}
+
+.welcome-sheep {
+  font-size: 65px !important;
+  min-width: 0 !important;
+}
+
+.welcome-flower,
+.welcome-leaf {
+  font-size: 20px !important;
+}
+
+/* KHUSUS HP */
+@media (max-width: 600px) {
+  .welcome {
+    flex-direction: column !important;
+    gap: 10px !important;
+    margin: 12px 4px !important;
+    padding: 18px 15px !important;
+  }
+
+  .welcome h2 {
+    font-size: 21px !important;
+  }
+
+  .welcome-content p {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+
+  .welcome-decoration {
+    padding: 0 !important;
+    gap: 5px !important;
+  }
+
+  .welcome-sheep {
+    font-size: 45px !important;
+  }
+}
+
+
+
 
 
 
