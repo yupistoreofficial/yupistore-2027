@@ -3354,6 +3354,35 @@ main > section > h2::after {
   padding: 0 !important;
 }
 
+/* KHUSUS HP — PENGUMUMAN YUPISTORE */
+@media screen and (max-width: 600px) {
+  #store-announcement {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: calc(100% - 32px) !important;
+    max-width: 420px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 7px 10px !important;
+    margin: 4px auto !important;
+  }
+
+  #store-announcement .announcement-icon {
+    font-size: 21px !important;
+    line-height: 1 !important;
+    flex: 0 0 22px !important;
+    width: 22px !important;
+  }
+
+  #store-announcement-text {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
 
 
 
