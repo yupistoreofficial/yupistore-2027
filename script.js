@@ -120,7 +120,6 @@ async function loadProducts() {
 // MENAMPILKAN PRODUK
 // =====================================
 
-
 function createProductCard(product) {
   const card = document.createElement("div");
   card.className = "product-card";
