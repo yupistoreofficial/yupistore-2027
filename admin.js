@@ -843,6 +843,12 @@ async function loadStock() {
         }
 
         product.stock = newStock;
+        
+        await logAdminActivity(
+          "Perubahan Stok",
+          "Stok " + product.name + " diperbarui menjadi " + newStock
+        );
+        
         currentStock.textContent = "Stok saat ini: " + newStock;
         alert("Stok berhasil diperbarui! ♡");
 
