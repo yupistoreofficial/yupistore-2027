@@ -1,14 +1,22 @@
-/* WELCOME — MOBILE */
+/* YUPISTORE — WELCOME MOBILE FINAL */
 
 @media (max-width: 480px) {
+
   .welcome {
-    padding: 14px 15px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 18px 15px 12px !important;
     margin: 9px 4px !important;
-    gap: 5px !important;
-    border-radius: 17px !important;
+    border-radius: 20px !important;
   }
 
   .welcome-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
     padding: 0 !important;
   }
 
@@ -18,29 +26,54 @@
   }
 
   .welcome h2 {
-    font-size: 20px !important;
+    font-size: 21px !important;
     line-height: 1.15 !important;
-    margin: 7px 0 !important;
+    margin: 8px 0 !important;
   }
 
   .welcome-content p {
     font-size: 11px !important;
-    line-height: 1.35 !important;
-    margin: 5px 0 !important;
+    line-height: 1.4 !important;
+    margin: 7px 0 !important;
   }
 
   .welcome-button {
-    margin-top: 7px !important;
-    padding: 7px 13px !important;
+    display: inline-block !important;
+    margin: 7px 0 0 !important;
+    padding: 8px 15px !important;
     font-size: 11px !important;
   }
 
   .welcome-decoration {
+    position: relative !important;
+    width: 100% !important;
+    min-height: 125px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     padding: 0 !important;
-    gap: 4px !important;
+    margin: 0 !important;
+    gap: 0 !important;
   }
 
   .welcome-sheep {
-    font-size: 65px !important;
+    font-size: 72px !important;
+    line-height: 1 !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  .welcome-flower {
+    position: absolute !important;
+    left: 65% !important;
+    top: 22px !important;
+    font-size: 19px !important;
+  }
+
+  .welcome-leaf {
+    position: absolute !important;
+    left: 77% !important;
+    bottom: 8px !important;
+    font-size: 25px !important;
   }
 }
