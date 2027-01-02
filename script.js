@@ -67,13 +67,25 @@ async function loadCategories() {
     button.className = "category-button";
 
     button.onclick = () => {
-      selectedCategory = category.id;
-      updateCategoryButtons(container, button);
-      renderProducts();
-    };
+  selectedCategory = category.id;
+  updateCategoryButtons(container, button);
 
-    container.appendChild(button);
-  });
+  const productSection =
+    document.getElementById("product-section");
+
+  if (productSection) {
+    productSection.hidden = false;
+    renderProducts();
+
+    productSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+};
+
+container.appendChild(button);
+});
 }
 
 // =====================================
