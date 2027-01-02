@@ -2685,6 +2685,57 @@ main > section > h2::after {
 }
 
 
+/* YUPISTORE — SECTION PREMIUM */
+#stock,
+#activity {
+  margin: 25px 0;
+  padding: 25px;
+  border: 1px solid #EBCBD3;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #FFFAF7, #FCECF0);
+  box-shadow: 0 8px 25px rgba(121,82,61,.07);
+}
+
+#stock h2,
+#activity h2 {
+  color: #B45E7A;
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+#stock > p,
+#activity > p {
+  color: #927466;
+  font-size: 14px;
+}
+
+#stock > button,
+#activity > button {
+  margin: 12px 0;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #D98299;
+  color: white;
+  font-weight: 800;
+}
+
+#stock-list,
+#activity-list {
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  #stock,
+  #activity {
+    padding: 17px;
+    border-radius: 19px;
+  }
+}
+
+
+
 
 
    
