@@ -3863,4 +3863,154 @@ footer p {
 }
 
 
+/* =====================================
+   YUPISTORE — PURCHASE REPORT PREMIUM
+===================================== */
+
+#purchase-report {
+  background: linear-gradient(145deg, #FFFAF7, #FFF0F3) !important;
+  border: 1px solid #EBCBD3 !important;
+  border-radius: 22px !important;
+  padding: 24px !important;
+  box-shadow: 0 8px 22px rgba(121, 82, 61, 0.07);
+}
+
+#purchase-report h2 {
+  color: #79523D !important;
+  font-size: 25px !important;
+  font-weight: 800 !important;
+  margin-bottom: 8px !important;
+}
+
+#purchase-report > p {
+  color: #987789 !important;
+  font-size: 13px !important;
+  margin-bottom: 20px !important;
+}
+
+/* PERIODE REKAP */
+
+#purchase-report .report-period {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin-bottom: 14px !important;
+}
+
+#purchase-report .report-period label {
+  color: #79523D !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+
+#purchase-report .report-period select {
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 10px 13px !important;
+  border: 1px solid #EBC5D0 !important;
+  border-radius: 12px !important;
+  background: #FFFAF7 !important;
+  color: #79523D !important;
+}
+
+/* TOMBOL MUAT ULANG */
+
+#purchase-report #refresh-report {
+  width: 100% !important;
+  min-height: 44px !important;
+  border: none !important;
+  border-radius: 12px !important;
+  background: #D98299 !important;
+  color: white !important;
+  font-weight: 700 !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 4px 10px rgba(217, 130, 153, 0.18);
+}
+
+/* KARTU RINGKASAN */
+
+#purchase-report .report-summary {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 8px 0 24px !important;
+}
+
+#purchase-report .report-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  min-height: 105px !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #EBCBD3 !important;
+  border-radius: 17px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(121, 82, 61, 0.05);
+}
+
+#purchase-report .report-card span {
+  color: #987789 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+#purchase-report .report-card strong {
+  color: #B45E7A !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* RIWAYAT PEMBELIAN */
+
+#purchase-report h3 {
+  color: #79523D !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  margin: 20px 0 14px !important;
+}
+
+#purchase-report #purchase-report-list {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  color: #79523D !important;
+}
+
+/* TAMPILAN HP */
+
+@media (max-width: 600px) {
+  #purchase-report {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  #purchase-report h2 {
+    font-size: 21px !important;
+  }
+
+  #purchase-report .report-summary {
+    gap: 9px !important;
+  }
+
+  #purchase-report .report-card {
+    min-height: 95px !important;
+    padding: 12px !important;
+    border-radius: 14px !important;
+  }
+
+  #purchase-report .report-card span {
+    font-size: 11px !important;
+  }
+
+  #purchase-report .report-card strong {
+    font-size: 19px !important;
+  }
+}
+
+
+
 
