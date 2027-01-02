@@ -3235,6 +3235,38 @@ main > section > h2::after {
   text-align: center !important;
 }
 
+/* PENGUMUMAN & STATUS SUPER COMPACT */
+
+#store-announcement,
+#store-status-banner {
+  width: calc(100% - 40px) !important;
+  max-width: 320px !important;
+  min-height: 0 !important;
+  padding: 5px 8px !important;
+  margin: 4px auto !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+}
+
+#store-announcement h2,
+#store-announcement h3 {
+  font-size: 10px !important;
+  margin: 0 0 2px !important;
+  line-height: 1.2 !important;
+}
+
+#store-announcement-text,
+#store-status-text {
+  font-size: 9px !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#store-status-banner {
+  text-align: center !important;
+}
+
 
 
 
